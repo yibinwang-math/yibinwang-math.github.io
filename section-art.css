@@ -1,0 +1,152 @@
+/* Keep illustrations outside the text column and out of print. */
+@media screen {
+  [data-page="research"] {
+    --illustration: url("assets/sections/sky.jpg");
+    --focus: 52% 14%;
+  }
+  [data-page="seminars"] {
+    --illustration: url("assets/sections/lantern.jpg");
+    --focus: 47% 16%;
+  }
+  [data-page="teaching"] {
+    --illustration: url("assets/sections/teacher.jpg");
+    --focus: 50% 0%;
+    --width: 1.55;
+    --inset: 5%;
+    --edge: none;
+  }
+  [data-page="notes"], .recent, .reader, .spread {
+    --illustration: url("assets/reading.jpg");
+    --focus: 50% 17%;
+    --scale: 115%;
+    --width: 1.4;
+    --inset: 6%;
+    --edge: radial-gradient(ellipse 51% 115% at 50% 70%, black 53%, transparent 100%);
+  }
+  .inner:has(> .pagehead) {padding-top: 12px}
+  .inner .pagehead {
+    --height: clamp(132px, 12vw, 164px);
+    display: grid;
+    grid-template-columns: max-content minmax(0,1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    align-items: center;
+    justify-items: start;
+    gap: 0 12px;
+    margin-bottom: 0;
+  }
+  .pagehead h1 {grid-area: 2 / 1}
+  .pagehead > :is(button,a) {grid-area: 3 / 1}
+  .empty-archive a {margin-top: 8px}
+  .archive-tools {padding-top: 24px; border-top: 1px solid var(--line)}
+  .pagehead::after, .recent h2::after, .seminar-page::after,
+  .reader article::after, .spread article::after {
+    content: "";
+    display: block;
+    pointer-events: none;
+    background: var(--illustration) var(--focus) / var(--scale,cover) no-repeat;
+    width: min(100%, calc(var(--height) * var(--width,2.6)));
+    height: var(--height);
+    opacity: .78;
+    filter: saturate(.8);
+    --fade: radial-gradient(ellipse 50% 102% at 50% 99%, black 38%, #000c 57%, transparent 100%);
+    -webkit-mask-image: var(--edge,var(--fade));
+    mask-image: var(--edge,var(--fade));
+  }
+  .pagehead::after {
+    grid-area: 1 / 2 / -1;
+    justify-self: end;
+    align-self: end;
+    margin-right: var(--inset,0%);
+  }
+  /* Small versions of the same motifs mark the start and end of a reading. */
+  .recent h2::after {
+    --height: 46px;
+    width: 62px;
+    margin: -7px 0 -3px;
+    --edge: radial-gradient(ellipse closest-side, black 59%, transparent);
+  }
+  .seminar-page::after, .reader article::after, .spread article::after {
+    --height: 72px;
+    margin: 36px 0 0 auto;
+    opacity: .58;
+  }
+  .inner.seminar-page, .wrap.reader {padding-bottom: 0}
+  .spread footer {margin-top: 0}
+  /* Title illustrations stay in the flow, so even long titles wrap clear of them. */
+  [data-detail="categorical-deligne-langlands-2027"] {
+    --portrait: url("assets/sections/lantern.jpg") 98% 96% / 328%;
+  }
+  [data-detail="eigenvarieties-2026"] {
+    --portrait: url("assets/sections/sunglasses.jpg") 3% 1% / 238%;
+  }
+  [data-detail="p-adic-periods-2026"] {
+    --portrait: url("assets/sections/rose.jpg") 62% 5% / 144%;
+  }
+  [data-detail="shimura-varieties-2026"] {
+    --portrait: url("assets/sections/festival.jpg") 52% 0% / 149%;
+  }
+  [data-detail="spin-geometry-2025"] {
+    --portrait: url("assets/sections/checks.jpg") 50% 12% / 124%;
+  }
+  [data-detail="deligne-lusztig-2025"] {
+    --portrait: url("assets/sections/tea.jpg") 60% 6% / 291%;
+  }
+  [data-detail="honor-algebra-i-2026"] {
+    --portrait: url("assets/sections/sailor.jpg") 15% 85% / 106%;
+  }
+  [data-detail="competition-number-theory-2025"] {
+    --portrait: url("assets/sections/smile.jpg") 50% 39% / cover;
+  }
+  .opening {
+    --portrait: url("assets/sections/archer.jpg") 50% 13% / 159%;
+  }
+  .reader article > h1 {
+    --portrait: url("assets/sections/teacher.jpg") 50% 0% / 148%;
+  }
+  [data-detail]::before, .opening::before, .reader article > h1::before {
+    content: "";
+    float: right;
+    pointer-events: none;
+    width: clamp(84px, 12vw, 126px);
+    aspect-ratio: 1.1;
+    margin: 0 0 6px 20px;
+    background: var(--portrait, url("assets/sections/sky.jpg") center / cover) no-repeat;
+    opacity: .84;
+    filter: saturate(.78);
+    --soft-edge: radial-gradient(ellipse closest-side, black 49%, #000c 68%, transparent 100%);
+    -webkit-mask-image: var(--soft-edge);
+    mask-image: var(--soft-edge);
+  }
+  [data-theme="dark"] :is([data-detail], .opening, .reader article > h1)::before {
+    filter: brightness(.81) saturate(.75);
+  }
+  .reader article > h1 {display: flow-root}
+  .seminar-page > header {display: flow-root}
+  [data-detail] h1 .compound {display: inline-block; max-width: 100%}
+  [data-detail] h1 {text-wrap: pretty}
+  [data-theme="dark"] :is(.pagehead,.recent h2,.seminar-page,.reader article,.spread article)::after {
+    --edge: radial-gradient(ellipse 50% 94% at 50% 76%, black 22%, #0009 47%, transparent 84%);
+    filter: brightness(.88) saturate(.78);
+  }
+  @media (max-width: 730px) {
+    [data-detail]::before, .opening::before, .reader article > h1::before {
+      width: clamp(58px, 18vw, 84px);
+      margin: 0 0 4px 10px;
+    }
+    [data-detail]::before, .opening::before {margin-top: -13px}
+    [data-detail] h1, .opening h1 {clear: right}
+    .inner:has(> .pagehead) {padding-top: 6px}
+    .inner .pagehead {--height: 112px; --inset: 0%; column-gap: 4px}
+    .pagehead h1 {font-size: min(2.15rem, 7.8vw)}
+    .seminar-page::after, .reader article::after, .spread article::after {--height: 58px}
+    .recent h2::after {--height: 38px; width: 49px}
+  }
+  @media (max-width: 600px) {
+    .inner.research .pagehead {--height: 99px; --scale: auto 169%; --focus: 53% 10%}
+    .research .pagehead h1 {font-size: min(2.15rem, 7.35vw)}
+  }
+  @media (max-width: 520px) {
+    .inner.archive .pagehead {--height: 100px}
+    .recent h2::after {display: none}
+  }
+}
