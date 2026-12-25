@@ -31,7 +31,16 @@ button:hover,nav a:hover,nav summary:hover,.hit:hover,.hit:focus-visible{backgro
 [data-theme=dark] .sun{display:block}
 .spread{display:grid;grid-template-columns:minmax(220px,279px) minmax(0,758px);gap:clamp(34px,6vw,80px);align-items:start;padding:50px 0 64px}
 aside{position:sticky;top:calc(var(--bar) + 38px);max-height:calc(100dvh - var(--bar) - 60px);display:flex;flex-direction:column;min-width:0}
-aside h2{margin:0 0 13px 9px;color:var(--ink);font-size:1.08rem}
+aside h2{margin:0 0 7px;color:var(--ink);font-size:1.08rem}
+#rail-toggle{width:auto;padding-inline:9px;gap:9px;font-weight:inherit}
+#rail-toggle svg{color:var(--accent);flex:none}
+@media screen and (width > 900px){
+  .spread.collapsed{grid-template-columns:40px minmax(0,1fr) 40px;column-gap:16px}
+  .collapsed main{width:100%;max-width:880px;justify-self:center}
+  .collapsed #chapter-list,.collapsed #rail-toggle span{display:none}
+  .collapsed #rail-toggle{background:var(--wash)}
+  .collapsed #rail-toggle .chevron{transform:translateX(30px) scaleX(-1)}
+}
 nav{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain;font-size:.94rem;line-height:1.39;font-weight:580;padding-right:6px}
 nav summary,nav a{display:flex;gap:.6rem;padding:9px 8px;border-radius:6px;align-items:baseline}
 nav summary{font-weight:700;position:relative;padding-right:23px}

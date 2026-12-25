@@ -16,6 +16,42 @@ theme.onclick = () => {
 }
 updateTheme()
 
+// The desktop sidebar and the small-screen popup have independent states.
+const spread = rail.closest('.spread')
+const railToggle = get('rail-toggle')
+const railKey = 'math:notes:collapsed'
+function setCollapsed(collapsed){
+  spread.classList.toggle('collapsed',collapsed)
+  railToggle.setAttribute('aria-expanded',String(!collapsed))
+  railToggle.title=collapsed?'Expand table of contents':'Collapse table of contents'
+  railToggle.setAttribute('aria-label',railToggle.title)
+}
+try { setCollapsed(localStorage.getItem(railKey)==='1') } catch {}
+
+// Anchor the first visible block while text and formulas reflow.
+function readingAnchor(){
+  if(!scrollY)return null
+  const page=get('overview').getBoundingClientRect()
+  const x=page.left+page.width/2
+  const top=document.querySelector('.toolbar').getBoundingClientRect().bottom
+  for(let y=top+12;y<innerHeight;y+=24){
+    const block=document.elementFromPoint(x,y)?.closest('p,li,h1,h2,h3,h4,.label,.display,summary,footer')
+    if(block)return block
+  }
+  return null
+}
+railToggle.onclick=()=>{
+  const anchor=readingAnchor()
+  const before=anchor?.getBoundingClientRect().top
+  const collapsed=!spread.classList.contains('collapsed')
+  setCollapsed(collapsed)
+  try { localStorage.setItem(railKey,collapsed?'1':'0') } catch {}
+  sizeMath()
+  if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-before)
+  track()
+  if(!collapsed)revealCurrent()
+}
+
 function showContents(open){
   rail.classList.toggle('open',open)
   get('contents-toggle').setAttribute('aria-expanded',open)
@@ -23,7 +59,7 @@ function showContents(open){
 }
 get('contents-toggle').onclick = () => showContents(!rail.classList.contains('open'))
 document.addEventListener('click',e=>{
-  if(!e.target.closest('#contents-toggle') && (!rail.contains(e.target)||e.target.closest('a'))) showContents(false)
+  if(small.matches && !e.target.closest('#contents-toggle') && (!rail.contains(e.target)||e.target.closest('a'))) showContents(false)
 })
 small.addEventListener('change',()=>showContents(false))
 
