@@ -175,12 +175,15 @@ function home(){
     </div></section>
     ${recent.length?`<div class="wrap recent"><div class="section-heading"><h2>Recent notes</h2>
     <a href="#notes" class="more">${icon('grid',17)}All notes</a></div>
-    <div class="cards">${recent.map(noteCard).join('')}</div></div>`:''}`
+    <div class="cards">${recent.map(n=>noteCard(n)).join('')}</div></div>`:''}`
 }
-function noteCard(n){
-  return `<a class="note-card" href="${noteUrl(n)}">${cover(n.art)}
+function noteCard(n,heading='h3'){
+  const artwork=n.cover
+    ?`<div class="art illustrated"><img src="${safeUrl(n.cover)}" alt=""></div>`
+    :cover(n.art)
+  return `<a class="note-card" href="${noteUrl(n)}">${artwork}
   <div class="card-copy"><div class="meta">${noteDesignation(n)||noteTags(n)}<time>${noteDate(n)}</time></div>
-  <h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p>${n.designation?noteTags(n):''}</div></a>`
+  <${heading} class="card-title">${esc(n.title)}</${heading}><p>${esc(n.summary)}</p>${n.designation?noteTags(n):''}</div></a>`
 }
 const paperStatus=p=>p.status||(p.arxiv?'Preprint':'In progress')
 const arxivLabel=p=>p.arxiv?'arXiv:'+p.arxiv:''

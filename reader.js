@@ -127,7 +127,10 @@ function archive(){
     $$('.filters button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.topic===noteTopic))
     const matches=list.filter(n=>(!noteTopic||noteTopics(n).includes(noteTopic))&&noteMatch(n,noteQuery))
     $('#count').textContent=matches.length+(matches.length===1?' note':' notes')
-    $('#note-list').innerHTML=matches.map(n=>'<a class="list-row" href="'+noteUrl(n)+'"><time>'+noteDate(n)+'</time><div>'+noteDesignation(n)+'<h2>'+esc(n.title)+' '+(n.sample?sampleTag:'')+localMark(n)+'</h2><p>'+esc(n.summary)+'</p></div>'+noteTags(n)+'</a>').join('')||empty
+    $('#note-list').innerHTML=matches.map(n=>n.cover
+      ? '<div class="cards">'+noteCard(n,'h2')+'</div>'
+      : '<a class="list-row" href="'+noteUrl(n)+'"><time>'+noteDate(n)+'</time><div>'+noteDesignation(n)+'<h2>'+esc(n.title)+' '+(n.sample?sampleTag:'')+localMark(n)+'</h2><p>'+esc(n.summary)+'</p></div>'+noteTags(n)+'</a>'
+    ).join('')||empty
   }
   input.oninput=()=>{noteQuery=input.value;refresh()}
   $('.filters').onclick=e=>{if(e.target.matches('button')){noteTopic=e.target.dataset.topic;refresh()}}
