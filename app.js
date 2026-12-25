@@ -35,6 +35,7 @@ const sampleTag='<span class="example">Sample</span>'
 const courses=()=>profile.lectures.filter(l=>!l.sample)
 const courseId=l=>l.id||l.title.toLowerCase().trim().replace(/\s+/g,'-')
 const coursePath=l=>'teaching/'+encodeURIComponent(courseId(l))
+const fullName=profile.chineseName?`${profile.name} (${profile.chineseName})`:profile.name
 const brand=`<a class="brand" href="#home"><img width="44" height="44" src="${esc(profile.avatar)}" alt=""><span lang="zh-Hans">${esc(profile.nickname||profile.name)}</span></a>`
 const affiliation=`<a href="${safeUrl(profile.institutionUrl)}" target="_blank" rel="noopener noreferrer">${esc(profile.institution)}</a>, ${esc(profile.university)}`
 const advisor=profile.advisorUrl
@@ -167,7 +168,7 @@ function home(){
   return `<section class="hero"><img src="${esc(profile.cover)}" class="cover" alt="">
     <div class="wrap intro">${album()}
     <div class="greeting">
-      <h1>Hi, I’m <em>${esc(profile.name)}</em></h1>
+      <h1><span>Hi, I’m <em>${esc(profile.name)}</em></span>${profile.chineseName?` <span class="chinese-name" lang="zh-Hans">${esc(profile.chineseName)}</span>`:''}</h1>
       <div class="bio"><p>I’m a ${esc(profile.role)} at the ${affiliation}.${profile.advisor?` My advisor is ${advisor}.`:''}</p>
         ${profile.bio.map(b=>'<p>'+esc(b).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')+'</p>').join('')}</div>
       <div class="contact"><a href="mailto:${esc(profile.email)}" class="action primary">${icon('mail',19)}${esc(profile.email)}</a>${cv}</div>
@@ -413,7 +414,7 @@ function render(){
   const active=['edit','note'].includes(page)?'notes':Object.hasOwn(navNames,page)?page:'home'
   headerBar(active)
   const pageTitle=page==='misc'?miscTitle:page==='note'?findNote(id)?.title||'Notes':navNames[active]
-  document.title=active==='home'?profile.name+' · Mathematics':pageTitle+' · '+profile.name
+  document.title=active==='home'?fullName+' · Mathematics':pageTitle+' · '+profile.name
   document.body.dataset.page=page||'home'
   if(page==='edit') editor(id)
   else if(page==='note') readNote(id)

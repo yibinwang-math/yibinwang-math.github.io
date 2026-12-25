@@ -1,5 +1,6 @@
 @font-face{font-family:Caveat;src:url(vendor/caveat.woff2);font-weight:400 700;font-display:swap}
 @font-face{font-family:Nunito;src:url(vendor/nunito.woff2);font-weight:200 1000;font-display:swap}
+@font-face{font-family:'Homepage Xingkai';src:url(vendor/homepage-xingkai.woff2) format('woff2');font-weight:400;font-display:swap}
 :root{--ink:#1d344f;--body:#344c65;--muted:#62758d;--blue:#286681;--tint:#e9f3ff;--page:#fff;--panel:#f6faff;--line:#dee8f2;--shadow:rgba(43,69,99,.09);--bar:80px;--serif:Georgia,'Songti SC','Noto Serif CJK SC',serif;--hand:Caveat,'Kaiti SC',cursive;color-scheme:light}
 [data-theme=dark]{color-scheme:dark;--ink:#ecf4ff;--body:#d6e3f6;--muted:#a3b9d2;--blue:#8ac0ff;--tint:#233c59;--page:#131e30;--panel:#1c2b40;--line:#30445f;--shadow:#0002}
 *{box-sizing:border-box}
@@ -22,7 +23,8 @@ main{min-height:calc(100vh - var(--bar) - 110px);outline:none}
 .bar,.brand,nav,.utilities,.contact,.action,.section-heading,.section-heading h2,.more,.meta,footer,.pagehead{display:flex;align-items:center}
 .bar{height:var(--bar);justify-content:space-between}
 .brand{gap:9px;font:700 1.65rem/1 var(--serif);letter-spacing:-1px;white-space:nowrap;color:var(--ink)}
-.brand span:lang(zh-Hans){font:700 clamp(1.06rem,1.55vw,1.3rem)/1.3 'Kaiti SC',STKaiti,KaiTi,'Songti SC',serif;letter-spacing:.04em}
+.brand span:lang(zh-Hans),.greeting .chinese-name{font-family:'Homepage Xingkai','Xingkai SC',STXingkai,'华文行楷','Kaiti SC',KaiTi,serif;font-weight:400;line-height:1.25;white-space:nowrap}
+.brand span:lang(zh-Hans){font-size:clamp(1.2rem,1.73vw,1.55rem);letter-spacing:0}
 .brand img{width:44px;height:44px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
 [data-theme=dark] .brand img{filter:drop-shadow(0 0 2px #fff)}
 #nav{margin-left:auto;gap:clamp(23px,2.45vw,38px);font-weight:665;font-size:1rem;color:var(--ink)}
@@ -37,7 +39,8 @@ main{min-height:calc(100vh - var(--bar) - 110px);outline:none}
 .intro{display:flex;align-items:flex-start;position:relative;justify-content:space-between;padding-bottom:46px;border-bottom:1px solid var(--line)}
 .greeting{width:54%;max-width:600px;margin-block:auto;padding-top:clamp(31px,3vw,48px)}
 .greeting:only-child{width:100%;max-width:720px}
-.greeting h1{font:700 clamp(2rem,4.35vw,3.9rem)/1.12 var(--serif);letter-spacing:-.047em;text-wrap:balance}
+.greeting h1{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2em .52em;font:700 clamp(1.7rem,3.68vw,3.08rem)/1.12 var(--serif);letter-spacing:-.047em}
+.greeting .chinese-name{font-size:max(1.35rem,.78em);letter-spacing:0;color:var(--blue);position:relative;bottom:.045em}
 .bio{font-weight:500;font-size:clamp(1.07rem,1.36vw,1.21rem);line-height:1.6;margin:18px 0 24px;color:var(--body);text-wrap:pretty}
 .bio p+p{margin-top:.65em}
 .bio a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--blue) 36%,transparent);text-underline-offset:.18em}
@@ -375,7 +378,7 @@ select{width:100%;appearance:none}
   .intro{padding-bottom:32px}
   .section-heading h2{font-size:1.86rem}
 }
-@media(max-width:860px){
+@media(max-width:885px){
   .course-contents a{grid-template-columns:4.7rem 1fr auto;gap:8px;font-size:.95rem}
   #nav{display:none;position:absolute;background:var(--page);box-shadow:0 15px 18px var(--shadow);left:0;top:var(--bar);right:0;padding:10px 5% 22px;align-items:stretch;gap:0}
   #nav.open{display:flex;flex-direction:column}
@@ -401,7 +404,7 @@ select{width:100%;appearance:none}
   .intro{flex-direction:column;align-items:center;gap:24px;padding:0 0 31px}
   .cover{height:220px;object-position:68% 23%}
   .greeting{text-align:center;width:100%;padding:0}
-  .greeting h1{font-size:clamp(1.75rem,8.9vw,3.35rem)}
+  .greeting h1{justify-content:center;font-size:clamp(1.6rem,7.35vw,3.08rem)}
   .bio{margin:17px 0 22px;line-height:1.55;font-size:1.04rem;text-wrap:balance}
   .contact{justify-content:center;gap:12px}
   .action,.contact .action{font-size:.95rem;padding:9px 19px;min-height:40px}
@@ -478,6 +481,7 @@ select{width:100%;appearance:none}
 }
 @media(max-width:370px){
   .brand{font-size:1.3rem}
+  .brand span:lang(zh-Hans){font-size:1.05rem}
 
   .pick-label{font-size:.9rem;padding:8px 11px}
   .section-heading h2{font-size:1.4rem}

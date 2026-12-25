@@ -1,6 +1,7 @@
 // Edit this file, then refresh index.html. No build is needed for profile changes.
 const profile = {
   name: 'Yibin Wang',
+  chineseName: '王逸彬',
   nickname: '爱作死的闪闪君',
   misc: {
     zhihu: 'https://www.zhihu.com/people/wang-yi-bin-83-27',

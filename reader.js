@@ -70,7 +70,7 @@ function searchSite(){
     const items=[
       ...profile.papers.filter(p=>matchText([navNames.research,'Research',p.title,paperCredit(p),paperSummary(p),p.abstract].join(' '),q))
         .map(p=>result('research/'+p.id,p.title,navNames.research+' · '+paperSummary(p),paperCredit(p))),
-      ...(q && matchText([profile.name,profile.nickname,profile.email,profile.institution,profile.university,profile.advisor,bio].join(' '),q)?[result('home',profile.name,'Home','PhD advisor · '+profile.advisor+' · '+bio)]:[]),
+      ...(q && matchText([fullName,profile.nickname,profile.email,profile.institution,profile.university,profile.advisor,bio].join(' '),q)?[result('home',fullName,'Home','PhD advisor · '+profile.advisor+' · '+bio)]:[]),
       ...(q && matchText([navNames.misc,miscTitle,'我的知乎主页 Zhihu',profile.misc.body].join(' '),q)
         ?[result('misc',miscTitle,navNames.misc,'我的知乎主页')]:[]),
       ...allNotes().filter(n=>noteMatch(n,q)).map(n=>{
