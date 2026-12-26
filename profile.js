@@ -130,6 +130,18 @@ We initially worked on this problem independently. In this joint work, we extend
         page: 'notes/honor-algebra-i/alternative-final-2022/index.html',
         count: 18,
         pdf: 'https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf'
+      }, {
+        title: 'Midterm exam',
+        subject: 'Fall 2025',
+        page: 'notes/honor-algebra-i/midterm-2025/index.html',
+        count: 8,
+        pdf: 'assets/honor-algebra-i-midterm-2025.pdf'
+      }, {
+        title: 'Final exam',
+        subject: 'Fall 2025',
+        page: 'notes/honor-algebra-i/final-2025/index.html',
+        count: 8,
+        pdf: 'assets/honor-algebra-i-final-2025.pdf'
       }]
     },
     {

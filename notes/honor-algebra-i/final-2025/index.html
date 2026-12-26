@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Final Exam · Fall 2025 · Honor Algebra I · Peking University · Unofficial exam solutions.">
+<meta name="referrer" content="no-referrer">
+<title>Final Exam · Fall 2025 · Honor Algebra I · Peking University</title>
+<link rel="icon" href="../../../assets/logo.svg">
+<link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../../section-art.css">
+<link rel="stylesheet" href="../tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../../vendor/katex/katex.min.js"></script>
+<script defer src="../macros.js"></script>
+<script defer src="../../categorical-local-langlands/note.js?v=answers-1"></script>
+<link rel="stylesheet" href="../homework.css">
+<script defer src="../homework.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Peking University</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<details name="chapters"><summary><span>1</span>Problems</summary><div class="branch">
+<a class="section-start" href="#s-1">Section 1</a>
+<a href="#q-F.1.1"><span>1</span> Subgroups of a direct product</a>
+<a href="#q-F.1.2"><span>2</span> A direct sum of submodules</a>
+<a href="#q-F.1.3"><span>3</span> A finite-dimensional domain</a>
+<a href="#q-F.1.4"><span>4</span> Two Galois closures</a>
+<a href="#q-F.1.5"><span>5</span> Realizing a symmetric group on the roots</a>
+<a href="#q-F.1.6"><span>6</span> Embedding a field in a matrix ring</a>
+<a href="#q-F.1.7"><span>7</span> A polynomial of prime degree</a>
+<a href="#q-F.1.8"><span>8</span> A cubic in two variables</a>
+</div></details></nav></aside><main id="overview" tabindex="-1"><article>
+<header class="opening">
+<span class="kicker">Honor Algebra I · Peking University · Fall 2025</span>
+<h1>Final Exam</h1>
+<p class="credit">Unofficial solutions to the Fall 2025 final exam.</p>
+<div class="reading-links"><a href="solutions.pdf" target="_blank" rel="noopener noreferrer">Solutions (PDF)</a><a href="../../../assets/honor-algebra-i-final-2025.pdf" target="_blank" rel="noopener noreferrer">Problem sheet (PDF)</a><a href="../../../index.html#teaching/honor-algebra-i-2026/exams">All exams</a></div>
+<div class="answer-controls"><span>8 problems</span><button type="button" id="toggle-answers" hidden>Expand all solutions</button></div>
+</header>
+<section class="chapter hw-group" id="s-1"><h2><a href="#s-1"><span class="number">1</span> Problems</a></h2>
+<div class="exercise">
+<h3 id="q-F.1.1"><a href="#q-F.1.1"><span class="number">1</span> Subgroups of a direct product</a></h3>
+<p>Let <span class="tex">G=G_1\times G_2</span>, where <span class="tex">G_1,G_2</span> are finite and <span class="tex">\gcd(|G_1|,|G_2|)=1</span>. Prove that every <span class="tex">H\le G</span> is of the form <span class="tex">H_1\times H_2</span> with <span class="tex">H_i\le G_i</span>. (10 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>Put <span class="tex">H_i=\operatorname{pr}_i(H)</span>. Choose integers <span class="tex">a,b</span> with <span class="tex">a|G_1|+b|G_2|=1</span>. For every <span class="tex">(x,y)\in H</span>,</p><div class="display"><span class="tex">(x,y)^{b|G_2|}=(x,1)\in H,\qquad (x,y)^{a|G_1|}=(1,y)\in H.</span></div><p>Thus <span class="tex">H</span> contains <span class="tex">H_1\times\{1\}</span> and <span class="tex">\{1\}\times H_2</span>, so <span class="tex">H_1\times H_2\subseteq H</span>. The reverse inclusion follows from the definition of <span class="tex">H_i</span>.</p></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-final-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-F.1.2"><a href="#q-F.1.2"><span class="number">2</span> A direct sum of submodules</a></h3>
+<p>Let <span class="tex">R</span> be a commutative ring and let <span class="tex">a,b\in R</span> satisfy <span class="tex">a+b=1</span> and <span class="tex">ab=0</span>. Prove that <span class="tex">M\simeq aM\oplus bM</span> for every <span class="tex">R</span>-module <span class="tex">M</span>. (10 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>For every <span class="tex">m\in M</span> we have <span class="tex">m=am+bm</span>. If <span class="tex">u=ax=by</span>, then</p><div class="display"><span class="tex">u=(a+b)u=aby+bax=0.</span></div><p>Thus <span class="tex">M=aM+bM</span> and <span class="tex">aM\cap bM=0</span>. The isomorphism and its inverse are</p><div class="display"><span class="tex">m\longmapsto(am,bm),\qquad (u,v)\longmapsto u+v.</span></div></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-final-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-F.1.3"><a href="#q-F.1.3"><span class="number">3</span> A finite-dimensional domain</a></h3>
+<p>Let <span class="tex">R</span> be a domain containing a field <span class="tex">F</span>. If <span class="tex">\dim_F R&lt;\infty</span>, prove that <span class="tex">R</span> is a field. (10 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>For <span class="tex">0\ne a\in R</span>, multiplication by <span class="tex">a</span> is an injective <span class="tex">F</span>-linear map</p><div class="display"><span class="tex">m_a:R\longrightarrow R,\qquad x\longmapsto ax.</span></div><p>Since <span class="tex">R</span> is finite-dimensional, <span class="tex">m_a</span> is surjective. In particular <span class="tex">ax=1</span> for some <span class="tex">x\in R</span>.</p></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-final-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-F.1.4"><a href="#q-F.1.4"><span class="number">4</span> Two Galois closures</a></h3>
+<p>For each extension below, determine the Galois group of its Galois closure over <span class="tex">\mathbb Q</span>. Describe the abstract group and give generators as field automorphisms. (20 points)</p>
+<p class="prompt" id="q-F.1.4-1"><a class="part-num" href="#q-F.1.4-1">(1)</a> <span class="tex">\mathbb Q\bigl(\sqrt{2+\sqrt3}\bigr)/\mathbb Q</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>Put <span class="tex">\alpha=\sqrt{2+\sqrt3}</span>. Since <span class="tex">(2+\sqrt3)(2-\sqrt3)=1</span>,</p><div class="display"><span class="tex">\alpha^{-1}=\sqrt{2-\sqrt3},\qquad \alpha-\alpha^{-1}=\sqrt2,\qquad \alpha^2-2=\sqrt3.</span></div><p>Conversely, <span class="tex">\alpha=(\sqrt6+\sqrt2)/2</span>. Thus</p><div class="display"><span class="tex">\mathbb Q(\alpha)=\mathbb Q(\sqrt2,\sqrt3).</span></div><p>This biquadratic field is already Galois. The two independent sign changes</p><div class="display"><span class="tex">\sigma:(\sqrt2,\sqrt3)\mapsto(-\sqrt2,\sqrt3),\qquad \tau:(\sqrt2,\sqrt3)\mapsto(\sqrt2,-\sqrt3)</span></div><p>generate its Galois group <span class="tex">C_2\times C_2</span>.</p></div></details>
+<p class="prompt" id="q-F.1.4-2"><a class="part-num" href="#q-F.1.4-2">(2)</a> <span class="tex">\mathbb Q\bigl(\sqrt{4+\sqrt3}\bigr)/\mathbb Q</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>Put <span class="tex">E=\mathbb Q(\sqrt3)</span>, <span class="tex">u=\sqrt{4+\sqrt3}</span> and <span class="tex">v=\sqrt{4-\sqrt3}</span>. Then</p><div class="display"><span class="tex">(X^2-u^2)(X^2-v^2)=X^4-8X^2+13,\qquad uv=\sqrt{13}.</span></div><p>Neither <span class="tex">4+\sqrt3</span> nor <span class="tex">4-\sqrt3</span> is a square in <span class="tex">E</span>, since each has norm <span class="tex">13</span>, a nonsquare in <span class="tex">\mathbb Q</span>. Thus <span class="tex">[\mathbb Q(u):\mathbb Q]=4</span> as <span class="tex">\sqrt3=u^2-4</span>. The quartic is irreducible, so its splitting field <span class="tex">L=E(u,v)</span> is the Galois closure.</p><p>If <span class="tex">v=a+bu</span> with <span class="tex">a,b\in E</span>, then <span class="tex">v^2\in E</span> gives <span class="tex">2ab=0</span>. As <span class="tex">v\notin E</span>, we get <span class="tex">a=0</span> and <span class="tex">\sqrt{13}=uv=bu^2\in E</span>, impossible since neither <span class="tex">13</span> nor <span class="tex">13/3</span> is a rational square. Hence</p><div class="display"><span class="tex">[L:E]=4,\qquad [L:\mathbb Q]=8.</span></div><p>We may change the signs of <span class="tex">u,v</span> independently over <span class="tex">E</span>, and conjugation on <span class="tex">E</span> extends by interchanging <span class="tex">u,v</span>. Take</p><div class="display"><span class="tex">r:(u,v)\longmapsto(v,-u),\qquad s:(u,v)\longmapsto(u,-v).</span></div><p>Then <span class="tex">r</span> has order <span class="tex">4</span>, <span class="tex">s^2=1</span>, <span class="tex">srs=r^{-1}</span> and <span class="tex">s\notin\langle r\rangle</span>. Thus</p><div class="display"><span class="tex">\operatorname{Gal}(L/\mathbb Q)=\langle r,s\rangle\simeq D_8,</span></div><p>the dihedral group of order <span class="tex">8</span>.</p></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-final-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-F.1.5"><a href="#q-F.1.5"><span class="number">5</span> Realizing a symmetric group on the roots</a></h3>
+<p>Suppose <span class="tex">K/\mathbb Q</span> is Galois with <span class="tex">\operatorname{Gal}(K/\mathbb Q)\simeq S_n</span>. Prove that <span class="tex">K</span> is the splitting field of an irreducible polynomial of degree <span class="tex">n</span> over <span class="tex">\mathbb Q</span>. (10 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>Identify <span class="tex">G=\operatorname{Gal}(K/\mathbb Q)</span> with <span class="tex">S_n</span> and take <span class="tex">H=\operatorname{Stab}_G(1)</span>. By the primitive element theorem, write</p><div class="display"><span class="tex">K^H=\mathbb Q(\alpha),\qquad [\mathbb Q(\alpha):\mathbb Q]=[G:H]=n.</span></div><p>The minimal polynomial of <span class="tex">\alpha</span> has degree <span class="tex">n</span>. Its roots are the <span class="tex">g(\alpha)</span> for <span class="tex">g\in G</span>. If <span class="tex">L</span> is its splitting field in <span class="tex">K</span>, then</p><div class="display"><span class="tex">\operatorname{Gal}(K/L)=\bigcap_{g\in G}gHg^{-1}=\bigcap_{i=1}^n\operatorname{Stab}_G(i)=\{1\}.</span></div><p>Hence <span class="tex">L=K</span>.</p></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-final-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-F.1.6"><a href="#q-F.1.6"><span class="number">6</span> Embedding a field in a matrix ring</a></h3>
+<p>Let <span class="tex">K/\mathbb Q</span> be a field extension. The paper asks to prove that the following conditions are equivalent. (15 points)</p><p>(1) <span class="tex">[K:\mathbb Q]\le n</span>.</p><p>(2) There is a ring homomorphism <span class="tex">f:K\to M_n(\mathbb Q)</span> with <span class="tex">f(a)=aI_n</span> for every <span class="tex">a\in\mathbb Q</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>The implication <span class="tex">(1)\Rightarrow(2)</span> is false. The correct equivalence is</p><div class="display"><span class="tex">(2)\quad\Longleftrightarrow\quad d=[K:\mathbb Q]&lt;\infty\quad\text{and}\quad d\mid n.</span></div><p>Indeed, (2) makes <span class="tex">V=\mathbb Q^n</span> a <span class="tex">K</span>-vector space by <span class="tex">\lambda v=f(\lambda)v</span>. For <span class="tex">0\ne v\in V</span>, the map <span class="tex">\lambda\mapsto\lambda v</span> embeds <span class="tex">K</span> in <span class="tex">V</span> over <span class="tex">\mathbb Q</span>. Hence <span class="tex">d</span> is finite and</p><div class="display"><span class="tex">n=\dim_{\mathbb Q}V=d\dim_K V.</span></div><p>For example, <span class="tex">K=\mathbb Q(\sqrt2)</span> and <span class="tex">n=3</span> satisfy (1), but <span class="tex">2\nmid3</span> rules out (2).</p><p>Conversely, if <span class="tex">n=dm</span>, choose a <span class="tex">\mathbb Q</span>-basis of <span class="tex">K^m</span>. Scalar multiplication gives</p><div class="display"><span class="tex">K\longrightarrow\operatorname{End}_{\mathbb Q}(K^m)\simeq M_n(\mathbb Q),\qquad \lambda\longmapsto(v\mapsto\lambda v).</span></div><p>Each <span class="tex">a\in\mathbb Q</span> acts by <span class="tex">aI_n</span>, as required.</p></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-final-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-F.1.7"><a href="#q-F.1.7"><span class="number">7</span> A polynomial of prime degree</a></h3>
+<p>Let <span class="tex">p</span> be prime and let <span class="tex">f\in\mathbb Q[x]</span> be irreducible of degree <span class="tex">p</span> with exactly two nonreal roots. Prove that its Galois group is isomorphic to <span class="tex">S_p</span>. (10 points)</p><div class="annotation"><strong>Note on the problem sheet</strong><p>The paper writes <span class="tex">S_n</span>. The degree here is <span class="tex">p</span>.</p></div>
+<details class="proof"><summary>Solution</summary><div><p>The group <span class="tex">G\le S_p</span> acts transitively on the roots, so <span class="tex">p\mid |G|</span>. By Cauchy&#x27;s theorem <span class="tex">G</span> contains a <span class="tex">p</span>-cycle <span class="tex">\sigma</span>. Complex conjugation is a transposition <span class="tex">\tau=(a\,b)</span>.</p><p>Choose <span class="tex">k</span> with <span class="tex">\sigma^k(a)=b</span>. Since <span class="tex">p</span> is prime, <span class="tex">\rho=\sigma^k</span> is still a <span class="tex">p</span>-cycle. Label the roots in the order <span class="tex">a,\rho(a),\ldots,\rho^{p-1}(a)</span>. Then</p><div class="display"><span class="tex">\rho^i\tau\rho^{-i}=(\rho^i(a)\ \rho^{i+1}(a)),\qquad 0\le i\le p-2.</span></div><p>These adjacent transpositions generate <span class="tex">S_p</span>. Hence <span class="tex">G=S_p</span>.</p></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-final-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-F.1.8"><a href="#q-F.1.8"><span class="number">8</span> A cubic in two variables</a></h3>
+<p>Let <span class="tex">f(x,y)=xy+x^3+y^3</span>. (15 points)</p>
+<p class="prompt" id="q-F.1.8-1"><a class="part-num" href="#q-F.1.8-1">(1)</a> Is <span class="tex">f</span> irreducible in <span class="tex">\mathbb Q[x,y]</span>? Prove your answer.</p><details class="proof"><summary>Solution (1)</summary><div><p>Yes. A reducible cubic has a linear factor. Its leading form must divide</p><div class="display"><span class="tex">x^3+y^3=(x+y)(x^2-xy+y^2).</span></div><p>The quadratic has discriminant <span class="tex">-3y^2</span>, so the factor must be <span class="tex">x+y+c</span> up to a scalar. Setting <span class="tex">x=0</span> gives <span class="tex">-c^3=f(0,-c)=0</span>, hence <span class="tex">c=0</span>. But <span class="tex">f(x,-x)=-x^2\ne0</span>.</p></div></details>
+<p class="prompt" id="q-F.1.8-2"><a class="part-num" href="#q-F.1.8-2">(2)</a> Is <span class="tex">f</span> irreducible in <span class="tex">\mathbb Q[[x,y]]</span>? Prove your answer.</p><details class="proof"><summary>Solution (2)</summary><div><p>No. Put <span class="tex">s=x+y</span> and <span class="tex">t=x-y</span>. Then</p><div class="display"><span class="tex">4f=s^2(1+s)-t^2(1-3s).</span></div><p>Both square roots below exist by the binomial series with constant term <span class="tex">1</span>. Thus</p><div class="display"><span class="tex">f=\frac{s\sqrt{1+s}+t\sqrt{1-3s}}{2}\cdot\frac{s\sqrt{1+s}-t\sqrt{1-3s}}{2}.</span></div><p>The factors have linear terms <span class="tex">x</span> and <span class="tex">y</span>, respectively, so neither is a unit.</p></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-final-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+</section></article><div class="sequence"><a href="../../../index.html#teaching/honor-algebra-i-2026/exams">All exams</a><a href="../practice-final-2021/index.html" rel="next">Practice Final · Fall 2021</a></div><footer><a href="#overview">Back to top</a><a href="../../../index.html#teaching/honor-algebra-i-2026">Course page</a></footer></main></div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>

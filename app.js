@@ -408,8 +408,8 @@ function courseHomework(l){
     </div>
     ${solutionList(l.homework)}
   </section>${l.exams?.length?`<section class="course-homework course-exams">
-    <h2 class="course-contents-title">Practice and alternative finals</h2>
-    <p>Unofficial solutions to two papers from the course archive.</p>
+    <h2 class="course-contents-title">Exam solutions</h2>
+    <p>Unofficial solutions to past midterm and final exams at Peking University.</p>
     ${solutionList(l.exams)}
   </section>`:''}`
 }

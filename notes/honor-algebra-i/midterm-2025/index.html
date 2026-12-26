@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Midterm Exam · Fall 2025 · Honor Algebra I · Peking University · Unofficial exam solutions.">
+<meta name="referrer" content="no-referrer">
+<title>Midterm Exam · Fall 2025 · Honor Algebra I · Peking University</title>
+<link rel="icon" href="../../../assets/logo.svg">
+<link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../../section-art.css">
+<link rel="stylesheet" href="../tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../../vendor/katex/katex.min.js"></script>
+<script defer src="../macros.js"></script>
+<script defer src="../../categorical-local-langlands/note.js?v=answers-1"></script>
+<link rel="stylesheet" href="../homework.css">
+<script defer src="../homework.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Peking University</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<details name="chapters"><summary><span>1</span>Problems</summary><div class="branch">
+<a class="section-start" href="#s-1">Section 1</a>
+<a href="#q-M.1.1"><span>1</span> Counting cyclic subgroups</a>
+<a href="#q-M.1.2"><span>2</span> Groups of order 455</a>
+<a href="#q-M.1.3"><span>3</span> Finite subgroups and roots of unity</a>
+<a href="#q-M.1.4"><span>4</span> Subgroups of a direct product</a>
+<a href="#q-M.1.5"><span>5</span> Automorphisms of the polynomial ring</a>
+<a href="#q-M.1.6"><span>6</span> Prime ideals of the polynomial ring</a>
+<a href="#q-M.1.7"><span>7</span> The power map on a group of order p³</a>
+<a href="#q-M.1.8"><span>8</span> The core of a subgroup</a>
+</div></details></nav></aside><main id="overview" tabindex="-1"><article>
+<header class="opening">
+<span class="kicker">Honor Algebra I · Peking University · Fall 2025</span>
+<h1>Midterm Exam</h1>
+<p class="credit">Unofficial solutions to the Fall 2025 midterm exam.</p>
+<div class="reading-links"><a href="solutions.pdf" target="_blank" rel="noopener noreferrer">Solutions (PDF)</a><a href="../../../assets/honor-algebra-i-midterm-2025.pdf" target="_blank" rel="noopener noreferrer">Problem sheet (PDF)</a><a href="../../../index.html#teaching/honor-algebra-i-2026/exams">All exams</a></div>
+<div class="answer-controls"><span>8 problems</span><button type="button" id="toggle-answers" hidden>Expand all solutions</button></div>
+</header>
+<section class="chapter hw-group" id="s-1"><h2><a href="#s-1"><span class="number">1</span> Problems</a></h2>
+<div class="exercise">
+<h3 id="q-M.1.1"><a href="#q-M.1.1"><span class="number">1</span> Counting cyclic subgroups</a></h3>
+<p>Let <span class="tex">p</span> be a prime. How many cyclic subgroups does <span class="tex">G=(\mathbb Z/p^2\mathbb Z)^2</span> have? (10 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>The elements killed by <span class="tex">p</span> form <span class="tex">pG</span>, of order <span class="tex">p^2</span>. Thus <span class="tex">p^2-1</span> elements have order <span class="tex">p</span>, and <span class="tex">p^4-p^2</span> have order <span class="tex">p^2</span>. Each cyclic subgroup of order <span class="tex">d</span> has <span class="tex">\varphi(d)</span> generators. Including the trivial subgroup, we get</p><div class="display"><span class="tex">1+\frac{p^2-1}{p-1}+\frac{p^4-p^2}{p^2-p}=1+(p+1)+p(p+1)=\boxed{p^2+2p+2}.</span></div></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-midterm-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-M.1.2"><a href="#q-M.1.2"><span class="number">2</span> Groups of order 455</a></h3>
+<p>Find all groups <span class="tex">G</span> of order <span class="tex">455=5\cdot7\cdot13</span> up to isomorphism. (10 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>Let <span class="tex">P_q</span> be a Sylow <span class="tex">q</span>-subgroup and let <span class="tex">n_q</span> be the number of such subgroups. By Sylow&#x27;s theorem,</p><div class="display"><span class="tex">\begin{aligned}n_{13}\mid35,\quad n_{13}&amp;\equiv1\pmod{13} &amp;&amp;\Longrightarrow n_{13}=1,\\ n_7\mid65,\quad n_7&amp;\equiv1\pmod7 &amp;&amp;\Longrightarrow n_7=1.\end{aligned}</span></div><p>Thus <span class="tex">P_7</span> and <span class="tex">P_{13}</span> are normal and commute, since their intersection is trivial. Conjugation by <span class="tex">P_5</span> on each is trivial as well, since</p><div class="display"><span class="tex">|\operatorname{Aut}(P_7)|=6,\qquad |\operatorname{Aut}(P_{13})|=12.</span></div><p>Neither order is divisible by <span class="tex">5</span>. Hence</p><div class="display"><span class="tex">G=P_5\times P_7\times P_{13}\simeq C_{455}.</span></div></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-midterm-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-M.1.3"><a href="#q-M.1.3"><span class="number">3</span> Finite subgroups and roots of unity</a></h3>
+<p>Let <span class="tex">G=\mathbb Q/\mathbb Z</span> under addition. (15 points)</p>
+<p class="prompt" id="q-M.1.3-1"><a class="part-num" href="#q-M.1.3-1">(1)</a> Determine all finite subgroups of <span class="tex">G</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>If <span class="tex">|H|=n</span>, then <span class="tex">nh=0</span> for every <span class="tex">h\in H</span>. Hence</p><div class="display"><span class="tex">H\subseteq\ker(n:G\to G)=\tfrac1n\mathbb Z/\mathbb Z.</span></div><p>The right side has order <span class="tex">n</span>, so equality holds. This gives exactly one subgroup for each <span class="tex">n\ge1</span>.</p></div></details>
+<p class="prompt" id="q-M.1.3-2"><a class="part-num" href="#q-M.1.3-2">(2)</a> Prove that <span class="tex">G</span> is isomorphic to a subgroup of <span class="tex">\mathbb C^\times</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>The homomorphism <span class="tex">q\mapsto e^{2\pi i q}</span> on <span class="tex">\mathbb Q</span> has kernel <span class="tex">\mathbb Z</span>. Thus</p><div class="display"><span class="tex">\mathbb Q/\mathbb Z\xrightarrow{\ \sim\ }\bigcup_{n\ge1}\mu_n(\mathbb C),\qquad q+\mathbb Z\longmapsto e^{2\pi i q}.</span></div></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-midterm-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-M.1.4"><a href="#q-M.1.4"><span class="number">4</span> Subgroups of a direct product</a></h3>
+<p>Let <span class="tex">G=G_1\times G_2</span>, where <span class="tex">G_1,G_2</span> are finite and <span class="tex">\gcd(|G_1|,|G_2|)=1</span>. Prove that every <span class="tex">H\le G</span> is of the form <span class="tex">H_1\times H_2</span> with <span class="tex">H_i\le G_i</span>. (10 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>Put <span class="tex">H_i=\operatorname{pr}_i(H)</span>. Choose integers <span class="tex">a,b</span> with <span class="tex">a|G_1|+b|G_2|=1</span>. For every <span class="tex">(x,y)\in H</span>,</p><div class="display"><span class="tex">(x,y)^{b|G_2|}=(x,1)\in H,\qquad (x,y)^{a|G_1|}=(1,y)\in H.</span></div><p>Thus <span class="tex">H</span> contains <span class="tex">H_1\times\{1\}</span> and <span class="tex">\{1\}\times H_2</span>, so <span class="tex">H_1\times H_2\subseteq H</span>. The reverse inclusion follows from the definition of <span class="tex">H_i</span>.</p></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-midterm-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-M.1.5"><a href="#q-M.1.5"><span class="number">5</span> Automorphisms of the polynomial ring</a></h3>
+<p>Find all ring automorphisms of <span class="tex">\mathbb Z[x]</span>. (10 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>Every automorphism <span class="tex">\sigma</span> fixes <span class="tex">\mathbb Z</span>. Write <span class="tex">f=\sigma(x)</span> and <span class="tex">g=\sigma^{-1}(x)</span>. Then</p><div class="display"><span class="tex">g(f(x))=x,\qquad \deg g\cdot\deg f=1.</span></div><p>Thus <span class="tex">f=ax+b</span> and <span class="tex">g=cx+d</span> with <span class="tex">ac=1</span> in <span class="tex">\mathbb Z</span>. The automorphisms are precisely</p><div class="display"><span class="tex">x\longmapsto\varepsilon x+b,\qquad \varepsilon\in\{1,-1\},\quad b\in\mathbb Z.</span></div><p>Indeed the inverse sends <span class="tex">x</span> to <span class="tex">\varepsilon(x-b)</span>.</p></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-midterm-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-M.1.6"><a href="#q-M.1.6"><span class="number">6</span> Prime ideals of the polynomial ring</a></h3>
+<p>Find all prime ideals of <span class="tex">\mathbb Z[x]</span>. (15 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>For a prime ideal <span class="tex">P</span>, the contraction <span class="tex">P\cap\mathbb Z</span> is either <span class="tex">(p)</span> for a prime <span class="tex">p</span> or <span class="tex">(0)</span>.</p><p>If <span class="tex">P\cap\mathbb Z=(p)</span>, then <span class="tex">P/(p)</span> is prime in <span class="tex">\mathbb F_p[x]</span>. Hence</p><div class="display"><span class="tex">P=(p)\quad\text{or}\quad P=(p,f),\qquad \bar f\text{ irreducible in }\mathbb F_p[x].</span></div><p>If <span class="tex">P\cap\mathbb Z=(0)</span>, localize at <span class="tex">\mathbb Z\setminus\{0\}</span>. Then</p><div class="display"><span class="tex">P=\bigl(P\mathbb Q[x]\bigr)\cap\mathbb Z[x].</span></div><p>The extended prime is zero or generated by an irreducible polynomial. In the latter case choose a primitive generator <span class="tex">g\in\mathbb Z[x]</span> by clearing denominators and removing the content. By Gauss&#x27;s lemma,</p><div class="display"><span class="tex">P=(0)\quad\text{or}\quad P=g\mathbb Q[x]\cap\mathbb Z[x]=(g).</span></div><p>Conversely, all the ideals listed are prime by the same quotient and contraction arguments.</p></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-midterm-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-M.1.7"><a href="#q-M.1.7"><span class="number">7</span> The power map on a group of order p³</a></h3>
+<p>Let <span class="tex">p&gt;2</span> be prime and <span class="tex">|G|=p^3</span>. Prove that <span class="tex">f(g)=g^p</span> defines a homomorphism <span class="tex">G\to G</span> with image in <span class="tex">Z(G)</span>. (15 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>The result is clear if <span class="tex">G</span> is abelian. Otherwise <span class="tex">Z=Z(G)</span> is nontrivial and <span class="tex">G/Z</span> cannot be cyclic. Hence</p><div class="display"><span class="tex">|Z|=p,\qquad G/Z\simeq C_p\times C_p.</span></div><p>In particular <span class="tex">g^p\in Z</span> for all <span class="tex">g</span>, and <span class="tex">[y,x]=y^{-1}x^{-1}yx</span> lies in <span class="tex">Z</span>. Moving each <span class="tex">y</span> past the subsequent copies of <span class="tex">x</span> gives</p><div class="display"><span class="tex">(xy)^p=x^py^p[y,x]^{1+2+\cdots+(p-1)}=x^py^p,</span></div><p>since <span class="tex">[y,x]^p=1</span> and <span class="tex">p\mid\binom p2</span> for odd <span class="tex">p</span>.</p></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-midterm-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-M.1.8"><a href="#q-M.1.8"><span class="number">8</span> The core of a subgroup</a></h3>
+<p>Let <span class="tex">H\le G</span> have finite index <span class="tex">n</span>. (15 points)</p>
+<p class="prompt" id="q-M.1.8-1"><a class="part-num" href="#q-M.1.8-1">(1)</a> Prove that <span class="tex">M=\bigcap_{g\in G}gHg^{-1}</span> is the largest normal subgroup of <span class="tex">G</span> contained in <span class="tex">H</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>The term <span class="tex">g=1</span> gives <span class="tex">M\subseteq H</span>. For <span class="tex">x\in G</span>,</p><div class="display"><span class="tex">xMx^{-1}=\bigcap_{g\in G}(xg)H(xg)^{-1}=M.</span></div><p>If <span class="tex">N\trianglelefteq G</span> and <span class="tex">N\subseteq H</span>, then <span class="tex">N=gNg^{-1}\subseteq gHg^{-1}</span> for every <span class="tex">g</span>. Thus <span class="tex">N\subseteq M</span>.</p></div></details>
+<p class="prompt" id="q-M.1.8-2"><a class="part-num" href="#q-M.1.8-2">(2)</a> Prove that <span class="tex">G/M</span> is isomorphic to a subgroup of <span class="tex">S_n</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>Let <span class="tex">\rho:G\to S_n</span> be the action by left multiplication on the <span class="tex">n</span> left cosets of <span class="tex">H</span>. Then</p><div class="display"><span class="tex">\begin{aligned}x\in\ker\rho&amp;\iff xgH=gH\quad\text{for all }g\in G\\&amp;\iff g^{-1}xg\in H\quad\text{for all }g\in G\\&amp;\iff x\in M.\end{aligned}</span></div><p>Consequently <span class="tex">G/M\simeq\rho(G)\le S_n</span>.</p></div></details>
+<div class="sheet-ref"><a href="../../../assets/honor-algebra-i-midterm-2025.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+</section></article><div class="sequence"><a href="../../../index.html#teaching/honor-algebra-i-2026/exams">All exams</a><a href="../final-2025/index.html" rel="next">Final Exam · Fall 2025</a></div><footer><a href="#overview">Back to top</a><a href="../../../index.html#teaching/honor-algebra-i-2026">Course page</a></footer></main></div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>
