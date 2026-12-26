@@ -28,6 +28,8 @@ mathMD.renderer.rules.image=(tokens,i)=>{
   return /^(\.\/)?assets\//.test(src)?'<img src="'+esc(src)+'" alt="'+esc(tokens[i].content)+'">':esc(tokens[i].content)
 }
 const mdHtml=body=>mathMD.render(body)
+const canEditNotes=location.protocol==='file:' ||
+  (['http:','https:'].includes(location.protocol) && ['localhost','127.0.0.1','[::1]'].includes(location.hostname))
 const draftKey='aoi-math:notes:v1'
 let localNotes=[]
 try {localNotes=JSON.parse(localStorage.getItem(draftKey))||[]} catch{}
@@ -117,7 +119,7 @@ function searchSite(){
 let noteTopic='',noteQuery=''
 function archive(){
   const list=allNotes()
-  const newNote='<a class="action primary" href="#edit">'+icon('edit',18)+'New note</a>'
+  const newNote=canEditNotes?'<a class="action primary" href="#edit">'+icon('edit',18)+'New note</a>':''
   if(!list.length){
     main.innerHTML='<div class="wrap inner archive"><div class="pagehead empty-archive"><h1>Notes</h1>'+newNote+'</div></div>'
     return
@@ -147,10 +149,11 @@ function readNote(id){
   const n=findNote(id)
   if(!n){main.innerHTML='<div class="wrap inner"><h1>Note not found</h1><a class="more" href="#notes">All notes</a></div>';return}
   const minutes=Math.max(1,Math.ceil(n.body.split(/\s+/).length/165))
+  const editNote=canEditNotes?'<a class="more" href="#edit/'+n.id+'">'+icon('edit',17)+'Edit</a>':''
   const related=allNotes().filter(v=>v.id!==id).sort((a,b)=>Number(noteTopics(b).includes(n.topic))-Number(noteTopics(a).includes(n.topic))).slice(0,3)
   main.innerHTML='<div class="wrap reader"><aside><a class="more back" href="#notes">'+icon('book',18)+'All notes</a><details id="toc" open><summary>'+icon('list',18)+'On this page</summary><nav aria-label="On this page"></nav></details></aside>'+
     '<article><div class="meta"><span class="category '+n.art+'">'+esc(n.topic)+'</span>'+localMark(n)+
-    '<div class="article-actions"><a class="more" href="#edit/'+n.id+'">'+icon('edit',17)+'Edit</a><button class="more" data-act="print">'+icon('print',17)+'Print</button></div></div>'+
+    '<div class="article-actions">'+editNote+'<button class="more" data-act="print">'+icon('print',17)+'Print</button></div></div>'+
     '<h1>'+esc(n.title)+'</h1><div class="meta"><span>'+esc(n.sample?'Sample note':profile.name)+'</span><span>'+icon('calendar',16)+formatDate(n.date)+'</span><span>'+icon('clock',16)+minutes+' min read</span></div>'+
     '<div class="abstract"><b>Abstract</b><p>'+esc(n.summary)+'</p></div>'+
     '<section class="prose">'+mdHtml(n.body)+'</section>'+
@@ -208,6 +211,10 @@ function exportNote(n){
   setTimeout(()=>URL.revokeObjectURL(url),1500)
 }
 function editor(id){
+  if(!canEditNotes){
+    location.replace(id && findNote(id)?'#note/'+id:'#notes')
+    return
+  }
   const n=findNote(id)||{title:'',topic:'',summary:'',date:isoToday(),body:'',art:'surface'}
   const key=n.id||'note-'+Date.now()
   const arts={surface:'Surface',diagram:'Diagram',torus:'Torus'}
