@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The matrix exponential, Lie algebras, the adjoint representation, root systems and Weyl groups.">
+<meta name="referrer" content="no-referrer">
+<title>Lie Algebra · Honor Algebra I · Yibin Wang</title>
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../section-art.css">
+<link rel="stylesheet" href="tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../vendor/katex/katex.min.js"></script>
+<script defer src="macros.js"></script>
+<script defer src="../categorical-local-langlands/note.js?v=toc-1"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Fall 2026</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<details name="chapters"><summary><span>32.1</span>The Matrix Exponential</summary><div class="branch">
+<a class="section-start" href="#s-32-1">Section 32.1</a>
+<a class="l3" href="#s-32-1-1"><span>32.1.1</span>The Product Formula</a>
+<a class="l3" href="#s-32-1-2"><span>32.1.2</span>Determinant of the Exponential</a>
+<a class="l3" href="#s-32-1-3"><span>32.1.3</span>Jordan Decomposition</a>
+<a class="l3" href="#s-32-1-4"><span>32.1.4</span>Polar Decomposition</a>
+</div></details>
+<details name="chapters"><summary><span>32.2</span>Lie Algebras</summary><div class="branch">
+<a class="section-start" href="#s-32-2">Section 32.2</a>
+<a class="l3" href="#s-32-2-1"><span>32.2.1</span>Examples</a>
+<a class="l3" href="#s-32-2-2"><span>32.2.2</span>The Heisenberg Group</a>
+</div></details>
+<a class="toc-root" href="#s-32-3"><span>32.3</span>The Exponential Map and the Lie Algebra</a>
+<a class="toc-root" href="#s-32-4"><span>32.4</span>One-Parameter Subgroups</a>
+<a class="toc-root" href="#s-32-5"><span>32.5</span>Homomorphisms of Lie Groups</a>
+<a class="toc-root" href="#s-32-6"><span>32.6</span>The Adjoint Representation</a>
+<details name="chapters"><summary><span>32.7</span>Root Systems and Weyl Groups</summary><div class="branch">
+<a class="section-start" href="#s-32-7">Section 32.7</a>
+<a class="l3" href="#s-32-7-1"><span>32.7.1</span>The Character and Cocharacter Groups</a>
+<a class="l3" href="#s-32-7-2"><span>32.7.2</span>The Weight Decomposition of the Lie Algebra</a>
+<a class="l3" href="#s-32-7-3"><span>32.7.3</span>Basic Properties of Roots</a>
+<a class="l3" href="#s-32-7-4"><span>32.7.4</span>The Weyl Group</a>
+<a class="l3" href="#s-32-7-5"><span>32.7.5</span>The Reflection Associated to a Root</a>
+<a class="l3" href="#s-32-7-6"><span>32.7.6</span>The SL₂-Construction</a>
+<a class="l3" href="#s-32-7-7"><span>32.7.7</span>The Weyl Group is Generated by Root Reflections</a>
+<a class="l3" href="#s-32-7-8"><span>32.7.8</span>Example: G=GLₙ(ℂ)</a>
+<a class="l3" href="#s-32-7-9"><span>32.7.9</span>Positive Roots and Simple Roots</a>
+<a class="l3" href="#s-32-7-10"><span>32.7.10</span>The Simple Reflections</a>
+<a class="l3" href="#s-32-7-11"><span>32.7.11</span>The Cartan Integers</a>
+<a class="l3" href="#s-32-7-12"><span>32.7.12</span>The Coxeter Relations</a>
+<a class="l3" href="#s-32-7-13"><span>32.7.13</span>Why These Are the Only Relations</a>
+<a class="l3" href="#s-32-7-14"><span>32.7.14</span>Length Function</a>
+<a class="l3" href="#s-32-7-15"><span>32.7.15</span>Example: GLₙ and the Coxeter Group Sₙ</a>
+</div></details></nav>
+  </aside>
+  <main id="overview" tabindex="-1">
+    <article>
+      <header class="opening">
+        <span class="kicker">Selected topics · §32</span>
+        <h1>Lie Algebra</h1>
+        <div class="reading-links">
+          <a href="../../assets/honor-algebra-i-tutorials-fall-2026.pdf?v=111" target="_blank" rel="noopener">Full notes (PDF)</a>
+          <a href="../../index.html#notes">All notes</a>
+        </div>
+        
+      </header>
+<section class="chapter" id="s-32-1">
+<h2><span class="kicker">Section 32.1</span><a href="#s-32-1">The Matrix Exponential</a></h2>
+<p>For a complex matrix <span class="tex">X\in M_n(\mathbb C)</span>, define the matrix exponential by</p>
+<div class="display"><span class="tex">e^X=\exp(X)
+    :=\sum_{m=0}^{\infty}\frac{X^m}{m!}.</span></div>
+<p>Since this power series converges absolutely for every <span class="tex">X\in M_n(\mathbb C)</span>, it defines a continuous, and in fact smooth, function <span class="tex">\exp:M_n(\mathbb C)\longrightarrow GL_n(\mathbb C).</span></p>
+<div class="statement prop" id="result-32-1"><div class="label"><a href="#result-32-1">Proposition 32.1</a></div>
+<p>Let <span class="tex">X\in M_n(\mathbb C)</span>. Then</p>
+<div class="display"><span class="tex">\frac{d}{dt}e^{tX}
+    =
+    Xe^{tX}
+    =
+    e^{tX}X.</span></div>
+<p>In particular,</p>
+<div class="display"><span class="tex">\left.\frac{d}{dt}e^{tX}\right|_{t=0}=X.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>By differentiating the power series term by term, we obtain</p>
+<div class="display"><span class="tex">\begin{aligned}
+    \frac{d}{dt}e^{tX}
+    &amp;=\frac{d}{dt}
+      \sum_{m=0}^{\infty}\frac{t^mX^m}{m!}  \\
+    &amp;=\sum_{m=1}^{\infty}
+      \frac{mt^{m-1}X^m}{m!} \\
+    &amp;=X\sum_{m=1}^{\infty}
+      \frac{t^{m-1}X^{m-1}}{(m-1)!} \\
+    &amp;=Xe^{tX}.
+\end{aligned}</span></div>
+<p>Since <span class="tex">X</span> commutes with every power of <span class="tex">X</span>, we also have <span class="tex">Xe^{tX}=e^{tX}X</span>.</p>
+</div></details>
+<div class="statement rmk" id="result-32-2"><div class="label"><a href="#result-32-2">Remark 32.2</a></div>
+<p>The exponential map is particularly simple for matrices because the powers of a single matrix commute with one another. For two arbitrary matrices <span class="tex">X</span> and <span class="tex">Y</span>, however, one generally does not have <span class="tex">e^{X+Y}=e^Xe^Y.</span></p>
+</div>
+<h3 id="s-32-1-1"><span class="number">32.1.1</span> <a href="#s-32-1-1">The Product Formula</a></h3>
+<p>For <span class="tex">X,Y\in M_n(\mathbb C)</span>, one has the product formula</p>
+<div class="display"><span class="tex">e^{X+Y}
+    =
+    \lim_{m\to\infty}
+    \left(
+        e^{X/m}e^{Y/m}
+    \right)^m.</span></div>
+<div class="statement rmk" id="result-32-3"><div class="label"><a href="#result-32-3">Remark 32.3</a></div>
+<p>The product formula is valid without assuming that <span class="tex">X</span> and <span class="tex">Y</span> commute. If <span class="tex">XY=YX</span>, then the usual identity <span class="tex">e^{X+Y}=e^Xe^Y</span> holds.</p>
+</div>
+<h3 id="s-32-1-2"><span class="number">32.1.2</span> <a href="#s-32-1-2">Determinant of the Exponential</a></h3>
+<div class="statement thm" id="result-32-4"><div class="label"><a href="#result-32-4">Theorem 32.4</a></div>
+<p>For every <span class="tex">X\in M_n(\mathbb C)</span>,</p>
+<div class="display"><span class="tex">\det(e^X)=e^{\tr(X)}.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>By triangularizing <span class="tex">X</span>, there exists <span class="tex">P\in GL_n(\mathbb C)</span> such that <span class="tex">P^{-1}XP=T</span> is upper triangular. Hence <span class="tex">e^X=Pe^TP^{-1},</span> and therefore <span class="tex">\det(e^X)=\det(e^T).</span> If the diagonal entries of <span class="tex">T</span> are <span class="tex">\lambda_1,\dots,\lambda_n</span>, then <span class="tex">e^T</span> is upper triangular with diagonal entries <span class="tex">e^{\lambda_1},\dots,e^{\lambda_n}.</span> Thus</p>
+<div class="display"><span class="tex">\det(e^X)
+    =
+    \prod_{i=1}^n e^{\lambda_i}
+    =
+    e^{\lambda_1+\cdots+\lambda_n}
+    =
+    e^{\tr(X)}.</span></div>
+</div></details>
+<h3 id="s-32-1-3"><span class="number">32.1.3</span> <a href="#s-32-1-3">Jordan Decomposition</a></h3>
+<p>Every matrix <span class="tex">X\in M_n(\mathbb C)</span> admits a decomposition <span class="tex">X=S+N,</span> where <span class="tex">S</span> is diagonalizable, <span class="tex">N</span> is nilpotent, and <span class="tex">SN=NS.</span> This is the Jordan decomposition of <span class="tex">X</span>.</p>
+<p>Since <span class="tex">S</span> and <span class="tex">N</span> commute, we have <span class="tex">e^X=e^{S+N}=e^Se^N.</span></p>
+<h3 id="s-32-1-4"><span class="number">32.1.4</span> <a href="#s-32-1-4">Polar Decomposition</a></h3>
+<p>The exponential map also gives a convenient description of several classical matrix groups.</p>
+<ol>
+<li>
+<p>If <span class="tex">A\in GL_n(\mathbb R)</span>, then</p>
+<div class="display"><span class="tex">A=Re^X,
+        \qquad
+        R\in O(n),
+        \qquad
+        X=X^t\in M_n(\mathbb R).</span></div>
+</li><li>
+<p>If <span class="tex">A\in SL_n(\mathbb C)</span>, then</p>
+<div class="display"><span class="tex">A=Ue^X,
+        \qquad
+        U\in SU(n),
+        \qquad
+        X=X^*,
+        \qquad
+        \tr(X)=0.</span></div>
+</li><li>
+<p>If <span class="tex">A\in SL_n(\mathbb R)</span>, then</p>
+<div class="display"><span class="tex">A=Re^X,
+        \qquad
+        R\in SO(n),
+        \qquad
+        X=X^t,
+        \qquad
+        \tr(X)=0.</span></div>
+</li></ol>
+</section>
+<section class="chapter" id="s-32-2">
+<h2><span class="kicker">Section 32.2</span><a href="#s-32-2">Lie Algebras</a></h2>
+<p>Let <span class="tex">G</span> be a matrix Lie group.</p>
+<div class="statement df" id="result-32-5"><div class="label"><a href="#result-32-5">Definition 32.5</a></div>
+<p>The Lie algebra of <span class="tex">G</span> is</p>
+<div class="display"><span class="tex">\mathfrak g
+    :=
+    \left\{
+        X\in M_n(\mathbb C)
+        \;\middle|\;
+        e^{tX}\in G
+        \text{ for all }t\in\mathbb R
+    \right\}.</span></div>
+<p>We will see that</p>
+<div class="display"><span class="tex">\mathfrak g=T_eG.</span></div>
+</div>
+<div class="statement prop" id="result-32-6"><div class="label"><a href="#result-32-6">Proposition 32.6</a></div>
+<p>If <span class="tex">X\in\mathfrak g</span>, then</p>
+<div class="display"><span class="tex">e^X\in G.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>By definition, <span class="tex">e^{tX}\in G</span> for every <span class="tex">t\in\mathbb R</span>. Taking <span class="tex">t=1</span> gives <span class="tex">e^X\in G</span>.</p>
+</div></details>
+<div class="statement thm" id="result-32-7"><div class="label"><a href="#result-32-7">Theorem 32.7</a></div>
+<p>Let <span class="tex">G</span> be a matrix Lie group and <span class="tex">\mathfrak g</span> its Lie algebra. Then:</p>
+<ol>
+<li>
+<p>if <span class="tex">X\in\mathfrak g</span> and <span class="tex">s\in\mathbb R</span>, then</p>
+<div class="display"><span class="tex">sX\in\mathfrak g;</span></div>
+</li><li>
+<p>if <span class="tex">X,Y\in\mathfrak g</span>, then</p>
+<div class="display"><span class="tex">X+Y\in\mathfrak g;</span></div>
+</li><li>
+<p>if <span class="tex">X,Y\in\mathfrak g</span>, then</p>
+<div class="display"><span class="tex">XY-YX=[X,Y]\in\mathfrak g.</span></div>
+</li></ol>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>The first statement follows immediately from <span class="tex">e^{t(sX)}=e^{(ts)X}\in G.</span> For the second statement, the product formula gives</p>
+<div class="display"><span class="tex">e^{t(X+Y)}
+    =
+    \lim_{m\to\infty}
+    \left(
+        e^{tX/m}e^{tY/m}
+    \right)^m.</span></div>
+<p>Since <span class="tex">G</span> is a matrix Lie group, it is closed in the relevant matrix topology, and hence <span class="tex">e^{t(X+Y)}\in G</span>.</p>
+<p>For the third statement, consider <span class="tex">e^{tX}Ye^{-tX}.</span> Since <span class="tex">e^{tX}\in G</span>, conjugation by <span class="tex">e^{tX}</span> preserves the Lie algebra. Differentiating at <span class="tex">t=0</span> gives</p>
+<div class="display"><span class="tex">\begin{aligned}
+    \left.
+    \frac{d}{dt}
+    \left(
+        e^{tX}Ye^{-tX}
+    \right)
+    \right|_{t=0}
+    &amp;=
+    XY-YX.
+\end{aligned}</span></div>
+<p>Thus <span class="tex">[X,Y]=XY-YX\in\mathfrak g.</span></p>
+</div></details>
+<div class="statement df" id="result-32-8"><div class="label"><a href="#result-32-8">Definition 32.8</a></div>
+<p>A Lie group <span class="tex">G</span> is called <em>complex</em> if its Lie algebra <span class="tex">\mathfrak g</span> is a complex vector subspace of <span class="tex">M_n(\mathbb C)</span>; that is,</p>
+<div class="display"><span class="tex">iX\in\mathfrak g
+    \qquad
+    \text{for every }X\in\mathfrak g.</span></div>
+</div>
+<div class="statement prop" id="result-32-9"><div class="label"><a href="#result-32-9">Proposition 32.9</a></div>
+<p>If <span class="tex">G</span> is commutative, then its Lie algebra <span class="tex">\mathfrak g</span> is commutative. In other words,</p>
+<div class="display"><span class="tex">[X,Y]=0
+    \qquad
+    \text{for all }X,Y\in\mathfrak g.</span></div>
+</div>
+<h3 id="s-32-2-1"><span class="number">32.2.1</span> <a href="#s-32-2-1">Examples</a></h3>
+<p>The following table gives some standard examples of Lie groups and their Lie algebras.</p>
+<div class="display"><span class="tex">\begin{array}{c|c}
+\text{Lie group} &amp; \text{Lie algebra} \\[4pt]
+\hline
+GL_n(\mathbb C)
+&amp;
+\mathfrak{gl}_n(\mathbb C)=M_n(\mathbb C)
+\\[4pt]
+GL_n(\mathbb R)
+&amp;
+\mathfrak{gl}_n(\mathbb R)=M_n(\mathbb R)
+\\[4pt]
+SL_n(\mathbb C)
+&amp;
+\mathfrak{sl}_n(\mathbb C)
+=
+\left\{
+X\in M_n(\mathbb C):\tr X=0
+\right\}
+\\[4pt]
+SL_n(\mathbb R)
+&amp;
+\mathfrak{sl}_n(\mathbb R)
+=
+\left\{
+X\in M_n(\mathbb R):\tr X=0
+\right\}
+\\[4pt]
+U(n)
+&amp;
+\mathfrak u(n)
+=
+\left\{
+X\in M_n(\mathbb C):X^*=-X
+\right\}
+\\[4pt]
+SU(n)
+&amp;
+\mathfrak{su}(n)
+=
+\left\{
+X\in M_n(\mathbb C):
+X^*=-X,\ \tr X=0
+\right\}
+\\[4pt]
+O(n)
+&amp;
+\mathfrak o(n)
+=
+\left\{
+X\in M_n(\mathbb R):X^t=-X
+\right\}
+\\[4pt]
+SO(n)
+&amp;
+\mathfrak{so}(n)
+=
+\left\{
+X\in M_n(\mathbb R):X^t=-X
+\right\}
+\end{array}</span></div>
+<p>For the symplectic group, let</p>
+<div class="display"><span class="tex">J=
+    \begin{pmatrix}
+        0&amp;I_n\\
+        -I_n&amp;0
+    \end{pmatrix}.</span></div>
+<p>Then</p>
+<div class="display"><span class="tex">Sp_{2n}(\mathbb R)
+    =
+    \left\{
+        g\in GL_{2n}(\mathbb R)
+        :
+        g^tJg=J
+    \right\},</span></div>
+<p>and</p>
+<div class="display"><span class="tex">\mathfrak{sp}_{2n}(\mathbb R)
+    =
+    \left\{
+        X\in M_{2n}(\mathbb R):
+        X^tJ+JX=0
+    \right\}.</span></div>
+<p>Similarly,</p>
+<div class="display"><span class="tex">Sp_{2n}(\mathbb C)
+    =
+    \left\{
+        g\in GL_{2n}(\mathbb C):
+        g^tJg=J
+    \right\},</span></div>
+<p>with</p>
+<div class="display"><span class="tex">\mathfrak{sp}_{2n}(\mathbb C)
+    =
+    \left\{
+        X\in M_{2n}(\mathbb C):
+        X^tJ+JX=0
+    \right\}.</span></div>
+<h3 id="s-32-2-2"><span class="number">32.2.2</span> <a href="#s-32-2-2">The Heisenberg Group</a></h3>
+<p>The Heisenberg group is the matrix Lie group</p>
+<div class="display"><span class="tex">H=
+\left\{
+\begin{pmatrix}
+1&amp;a&amp;b\\
+0&amp;1&amp;c\\
+0&amp;0&amp;1
+\end{pmatrix}
+:
+a,b,c\in\mathbb R
+\right\}.</span></div>
+<p>Its Lie algebra is</p>
+<div class="display"><span class="tex">\mathfrak h
+=
+\left\{
+\begin{pmatrix}
+0&amp;a&amp;b\\
+0&amp;0&amp;c\\
+0&amp;0&amp;0
+\end{pmatrix}
+:
+a,b,c\in\mathbb R
+\right\}.</span></div>
+</section>
+<section class="chapter" id="s-32-3">
+<h2><span class="kicker">Section 32.3</span><a href="#s-32-3">The Exponential Map and the Lie Algebra</a></h2>
+<p>We first show that the Lie algebra can be recovered from the exponential map near the identity.</p>
+<div class="statement lem" id="result-32-10"><div class="label"><a href="#result-32-10">Lemma 32.10</a></div>
+<p>Suppose that <span class="tex">G\subseteq GL_n(\mathbb C)</span> is a matrix Lie group and</p>
+<div class="display"><span class="tex">B_m\in G,
+    \qquad
+    B_m\longrightarrow I.</span></div>
+<p>For <span class="tex">m</span> sufficiently large, let</p>
+<div class="display"><span class="tex">Y_m=\log B_m,</span></div>
+<p>where <span class="tex">\log</span> is the local inverse of the exponential map near <span class="tex">I</span>. If</p>
+<div class="display"><span class="tex">Y_m\neq 0
+    \qquad\text{for all }m,</span></div>
+<p>and</p>
+<div class="display"><span class="tex">\frac{Y_m}{\|Y_m\|}
+    \longrightarrow Y,</span></div>
+<p>then</p>
+<div class="display"><span class="tex">Y\in\mathfrak g.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Fix <span class="tex">t\in\mathbb R</span>. Since <span class="tex">\|Y_m\|\longrightarrow0,</span> we may choose integers <span class="tex">k_m</span> such that <span class="tex">k_m\|Y_m\|\longrightarrow t.</span> For example, one may take</p>
+<div class="display"><span class="tex">k_m=
+    \left\lfloor
+        \frac{t}{\|Y_m\|}
+    \right\rfloor</span></div>
+<p>when <span class="tex">t\geq0</span>, with the obvious modification for <span class="tex">t&lt;0</span>.</p>
+<p>Since <span class="tex">B_m=e^{Y_m}</span>, we have</p>
+<div class="display"><span class="tex">\begin{aligned}
+    B_m^{k_m}
+    &amp;=
+    e^{k_mY_m} \\
+    &amp;=
+    \exp\left(
+        k_m\|Y_m\|
+        \frac{Y_m}{\|Y_m\|}
+    \right).
+\end{aligned}</span></div>
+<p>By assumption,</p>
+<div class="display"><span class="tex">k_m\|Y_m\|
+    \frac{Y_m}{\|Y_m\|}
+    \longrightarrow tY.</span></div>
+<p>Therefore <span class="tex">B_m^{k_m}\longrightarrow e^{tY}.</span> Since <span class="tex">B_m^{k_m}\in G</span> and <span class="tex">G</span> is closed in <span class="tex">GL_n(\mathbb C)</span>, we obtain <span class="tex">e^{tY}\in G.</span> This holds for every <span class="tex">t\in\mathbb R</span>. Hence, by definition, <span class="tex">Y\in\mathfrak g.</span></p>
+</div></details>
+<details class="proof" open><summary>Proof of the local inverse statement</summary><div>
+<p>Identify</p>
+<div class="display"><span class="tex">M_n(\mathbb C)\cong\mathbb C^{n^2}\cong\mathbb R^{2n^2}.</span></div>
+<p>Consider <span class="tex">\exp:M_n(\mathbb C)\longrightarrow GL_n(\mathbb C).</span> Its differential at <span class="tex">0</span> is <span class="tex">d\exp_0=\id_{M_n(\mathbb C)}.</span> Indeed,</p>
+<div class="display"><span class="tex">\left.
+    \frac{d}{dt}\exp(tX)
+    \right|_{t=0}
+    =X.</span></div>
+<p>Hence, by the inverse function theorem, <span class="tex">\exp</span> has a smooth local inverse near <span class="tex">I</span>.</p>
+<p>We denote this local inverse by <span class="tex">\log:V_I\longrightarrow U_0,</span> where <span class="tex">U_0</span> is a neighborhood of <span class="tex">0</span> and <span class="tex">V_I</span> is a neighborhood of <span class="tex">I</span>.</p>
+</div></details>
+<div class="statement rmk" id="result-32-11"><div class="label"><a href="#result-32-11">Remark 32.11</a></div>
+<p>In particular, after shrinking <span class="tex">V_I</span> if necessary, if <span class="tex">A\in V_I\cap G,</span> then <span class="tex">\log A\in\mathfrak g.</span> Indeed, otherwise there would exist a sequence <span class="tex">A_m\in V_I\cap G</span> with <span class="tex">A_m\longrightarrow I, \qquad \log A_m\notin\mathfrak g.</span> Writing</p>
+<div class="display"><span class="tex">A_m=e^{X_m}e^{Y_m},
+    \qquad
+    X_m\in\mathfrak g,
+    \quad
+    Y_m\in D,</span></div>
+<p>for a complementary subspace <span class="tex">M_n(\mathbb C)=\mathfrak g\oplus D,</span> the local inverse theorem gives <span class="tex">X_m\longrightarrow0, \qquad Y_m\longrightarrow0.</span> Since <span class="tex">Y_m\neq0</span>, after passing to a subsequence we may assume</p>
+<div class="display"><span class="tex">\frac{Y_m}{\|Y_m\|}
+    \longrightarrow Y,
+    \qquad
+    \|Y\|=1.</span></div>
+<p>The previous lemma gives <span class="tex">Y\in\mathfrak g.</span> On the other hand, <span class="tex">Y\in D,</span> contradicting <span class="tex">\mathfrak g\cap D=\{0\}.</span> Thus, after shrinking <span class="tex">V_I</span>,</p>
+<div class="display"><span class="tex">A\in V_I\cap G
+    \quad\Longrightarrow\quad
+    \log A\in\mathfrak g.</span></div>
+</div>
+<p>We can now obtain the fundamental local description of a matrix Lie group.</p>
+<div class="statement thm" id="result-32-12"><div class="label"><a href="#result-32-12">Theorem 32.12</a></div>
+<p>Let <span class="tex">G\subseteq GL_n(\mathbb C)</span> be a matrix Lie group with Lie algebra <span class="tex">\mathfrak g</span>. Then there exists a neighborhood <span class="tex">U</span> of <span class="tex">0</span> in <span class="tex">\mathfrak g</span> such that</p>
+<div class="display"><span class="tex">\exp:U\longrightarrow G</span></div>
+<p>is a diffeomorphism onto an open neighborhood of <span class="tex">I</span> in <span class="tex">G</span>.</p>
+<p>In particular,</p>
+<div class="display"><span class="tex">\mathfrak g=T_I G.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>The differential <span class="tex">d\exp_0=\id</span> is an isomorphism. Hence the inverse function theorem gives a local diffeomorphism <span class="tex">\exp:U_0\longrightarrow V_I</span> between neighborhoods of <span class="tex">0</span> and <span class="tex">I</span>.</p>
+<p>By the preceding discussion, after shrinking <span class="tex">V_I</span> we have</p>
+<div class="display"><span class="tex">A\in V_I\cap G
+    \quad\Longleftrightarrow\quad
+    \log A\in\mathfrak g.</span></div>
+<p>Thus <span class="tex">V_I\cap G=\exp(U_0\cap\mathfrak g).</span> Taking <span class="tex">U=U_0\cap\mathfrak g</span> gives the desired local diffeomorphism.</p>
+<p>Finally, <span class="tex">d\exp_0=\id</span> identifies the tangent space at the identity with the Lie algebra:</p>
+<div class="display"><span class="tex">T_I G\simeq\mathfrak g.</span></div>
+</div></details>
+<div class="statement cor" id="result-32-13"><div class="label"><a href="#result-32-13">Corollary 32.13</a></div>
+<p>There exists an open neighborhood <span class="tex">V_I</span> of <span class="tex">I</span> in <span class="tex">G</span> such that</p>
+<div class="display"><span class="tex">A\in V_I
+    \quad\Longrightarrow\quad
+    A=e^X</span></div>
+<p>for some <span class="tex">X\in\mathfrak g</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>This follows immediately from the theorem.</p>
+</div></details>
+</section>
+<section class="chapter" id="s-32-4">
+<h2><span class="kicker">Section 32.4</span><a href="#s-32-4">One-Parameter Subgroups</a></h2>
+<p>The preceding discussion has the following useful interpretation.</p>
+<div class="statement prop" id="result-32-14"><div class="label"><a href="#result-32-14">Proposition 32.14</a></div>
+<p>For every <span class="tex">X\in\mathfrak g</span>, the map</p>
+<div class="display"><span class="tex">\gamma_X:\mathbb R\longrightarrow G,
+    \qquad
+    \gamma_X(t)=e^{tX},</span></div>
+<p>is a smooth curve satisfying</p>
+<div class="display"><span class="tex">\gamma_X(0)=I,
+    \qquad
+    \gamma_X(s+t)
+    =
+    \gamma_X(s)\gamma_X(t).</span></div>
+<p>Moreover,</p>
+<div class="display"><span class="tex">\gamma_X'(0)=X.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Since <span class="tex">X\in\mathfrak g</span>, <span class="tex">e^{tX}\in G</span> for every <span class="tex">t\in\mathbb R</span>.</p>
+<p>Furthermore, <span class="tex">e^{(s+t)X} = e^{sX}e^{tX},</span> because <span class="tex">sX</span> and <span class="tex">tX</span> commute. Finally,</p>
+<div class="display"><span class="tex">\gamma_X'(0)
+    =
+    \left.
+    \frac{d}{dt}e^{tX}
+    \right|_{t=0}
+    =
+    X.</span></div>
+</div></details>
+<div class="statement cor" id="result-32-15"><div class="label"><a href="#result-32-15">Corollary 32.15</a></div>
+<p>The Lie algebra can be identified with the tangent space at the identity:</p>
+<div class="display"><span class="tex">\mathfrak g=T_I G.</span></div>
+<p>Indeed, every <span class="tex">X\in\mathfrak g</span> is the velocity vector at <span class="tex">t=0</span> of the one-parameter subgroup <span class="tex">t\mapsto e^{tX}</span>.</p>
+</div>
+</section>
+<section class="chapter" id="s-32-5">
+<h2><span class="kicker">Section 32.5</span><a href="#s-32-5">Homomorphisms of Lie Groups</a></h2>
+<p>Let <span class="tex">\Phi:G\longrightarrow H</span> be a smooth homomorphism of matrix Lie groups.</p>
+<p>The differential of <span class="tex">\Phi</span> at the identity is a linear map <span class="tex">d\Phi_I:\mathfrak g\longrightarrow\mathfrak h.</span> We denote it by <span class="tex">\phi=d\Phi_I.</span></p>
+<div class="statement thm" id="result-32-16"><div class="label"><a href="#result-32-16">Theorem 32.16</a></div>
+<p>Let</p>
+<div class="display"><span class="tex">\Phi:G\longrightarrow H</span></div>
+<p>be a smooth homomorphism of Lie groups, and let</p>
+<div class="display"><span class="tex">\phi=d\Phi_I:\mathfrak g\longrightarrow\mathfrak h</span></div>
+<p>be its differential at the identity. Then <span class="tex">\phi</span> is a Lie algebra homomorphism. Moreover, for every <span class="tex">X\in\mathfrak g</span>,</p>
+<div class="display"><span class="tex">\Phi(e^X)=e^{\phi(X)}.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Consider the curve <span class="tex">\gamma_X(t)=e^{tX}.</span> Since <span class="tex">\Phi</span> is a group homomorphism, <span class="tex">\Phi(e^{tX})</span> is a one-parameter subgroup of <span class="tex">H</span>. Its derivative at <span class="tex">t=0</span> is</p>
+<div class="display"><span class="tex">\left.
+    \frac{d}{dt}\Phi(e^{tX})
+    \right|_{t=0}
+    =
+    d\Phi_I(X)
+    =
+    \phi(X).</span></div>
+<p>By uniqueness of the one-parameter subgroup with prescribed tangent vector at the identity, <span class="tex">\Phi(e^{tX})=e^{t\phi(X)}.</span> Taking <span class="tex">t=1</span> gives <span class="tex">\Phi(e^X)=e^{\phi(X)}.</span> We now verify that <span class="tex">\phi</span> preserves the Lie bracket. For <span class="tex">X,Y\in\mathfrak g</span> and <span class="tex">A\in G</span>, the homomorphism property gives <span class="tex">\Phi(AXA^{-1}) = \Phi(A)\Phi(X)\Phi(A)^{-1}.</span> Differentiating this identity at the identity in the <span class="tex">X</span>-direction gives <span class="tex">\phi(\Ad_A X) = \Ad_{\Phi(A)}\phi(X).</span> Differentiating with respect to <span class="tex">A=e^{tY}</span> at <span class="tex">t=0</span>, we obtain <span class="tex">\phi([Y,X]) = [\phi(Y),\phi(X)].</span> Thus <span class="tex">\phi([X,Y]) = [\phi(X),\phi(Y)].</span> Hence <span class="tex">\phi</span> is a Lie algebra homomorphism.</p>
+</div></details>
+<div class="statement prop" id="result-32-17"><div class="label"><a href="#result-32-17">Proposition 32.17</a></div>
+<p>For a smooth homomorphism</p>
+<div class="display"><span class="tex">\Phi:G\longrightarrow H</span></div>
+<p>with differential</p>
+<div class="display"><span class="tex">\phi:\mathfrak g\longrightarrow\mathfrak h,</span></div>
+<p>one has</p>
+<div class="display"><span class="tex">\ker(\phi)
+    =
+    \Lie(\ker\Phi).</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>If <span class="tex">X\in\ker\phi</span>, then <span class="tex">\Phi(e^{tX}) = e^{t\phi(X)} = I</span> for every <span class="tex">t</span>. Hence <span class="tex">X\in\Lie(\ker\Phi).</span> Conversely, if <span class="tex">X\in\Lie(\ker\Phi)</span>, then <span class="tex">e^{tX}\in\ker\Phi</span> for every <span class="tex">t</span>, so <span class="tex">e^{t\phi(X)} = \Phi(e^{tX}) = I.</span> Differentiating at <span class="tex">t=0</span> gives <span class="tex">\phi(X)=0.</span> Thus <span class="tex">\ker(\phi)=\Lie(\ker\Phi).</span></p>
+</div></details>
+</section>
+<section class="chapter" id="s-32-6">
+<h2><span class="kicker">Section 32.6</span><a href="#s-32-6">The Adjoint Representation</a></h2>
+<p>A fundamental example of the preceding theorem is given by conjugation.</p>
+<p>For <span class="tex">A\in G</span>, define</p>
+<div class="display"><span class="tex">\Ad_A:\mathfrak g\longrightarrow\mathfrak g,
+    \qquad
+    \Ad_A(X)=AXA^{-1}.</span></div>
+<p>Then</p>
+<div class="display"><span class="tex">\Ad:G\longrightarrow GL(\mathfrak g),
+    \qquad
+    A\longmapsto\Ad_A</span></div>
+<p>is a Lie group homomorphism.</p>
+<div class="statement prop" id="result-32-18"><div class="label"><a href="#result-32-18">Proposition 32.18</a></div>
+<p>The differential of the adjoint representation</p>
+<div class="display"><span class="tex">\Ad:G\longrightarrow GL(\mathfrak g)</span></div>
+<p>is the map</p>
+<div class="display"><span class="tex">\ad:\mathfrak g\longrightarrow\mathfrak{gl}(\mathfrak g),
+    \qquad
+    X\longmapsto\ad_X,</span></div>
+<p>where</p>
+<div class="display"><span class="tex">\ad_X(Y)=[X,Y].</span></div>
+<p>In particular,</p>
+<div class="display"><span class="tex">\Ad_{e^X}=e^{\ad_X}.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>For <span class="tex">X,Y\in\mathfrak g</span>,</p>
+<div class="display"><span class="tex">\begin{aligned}
+    \ad_X(Y)
+    &amp;=
+    \left.
+    \frac{d}{dt}
+    \Ad_{e^{tX}}(Y)
+    \right|_{t=0} \\
+    &amp;=
+    \left.
+    \frac{d}{dt}
+    \left(
+        e^{tX}Ye^{-tX}
+    \right)
+    \right|_{t=0} \\
+    &amp;=
+    XY-YX \\
+    &amp;=
+    [X,Y].
+\end{aligned}</span></div>
+<p>Hence <span class="tex">d\Ad_I(X)=\ad_X.</span> The identity <span class="tex">\Ad_{e^X}=e^{\ad_X}</span> then follows from the general theorem on homomorphisms of Lie groups.</p>
+</div></details>
+<p>More explicitly, for <span class="tex">X,Y\in\mathfrak g</span>, <span class="tex">e^XYe^{-X} = e^{\ad_X}(Y).</span> Expanding the exponential gives the familiar formula</p>
+<div class="display"><span class="tex">\boxed{
+    e^XYe^{-X}
+    =
+    Y+[X,Y]
+    +\frac{1}{2!}[X,[X,Y]]
+    +\frac{1}{3!}[X,[X,[X,Y]]]
+    +\cdots
+}.</span></div>
+<div class="statement rmk" id="result-32-19"><div class="label"><a href="#result-32-19">Remark 32.19</a></div>
+<p>The exponential map <span class="tex">\exp:\mathfrak g\longrightarrow G</span> need not be surjective in general.</p>
+<p>For example, if one considers the rational Lie algebra <span class="tex">\mathfrak{sl}_2(\mathbb Q)</span>, the exponential map does not exhaust <span class="tex">SL_2(\mathbb Q)</span> (and in particular the exponential map should not be regarded as a global inverse to the logarithm). The important statement for Lie theory is instead the local one:</p>
+<div class="display"><span class="tex">\exp:\mathfrak g\longrightarrow G</span></div>
+<p>is a diffeomorphism between sufficiently small neighborhoods of <span class="tex">0</span> and <span class="tex">I</span>.</p>
+</div>
+</section>
+<section class="chapter" id="s-32-7">
+<h2><span class="kicker">Section 32.7</span><a href="#s-32-7">Root Systems and Weyl Groups</a></h2>
+<p>We now return to the problem of understanding the Weyl group of a complex reductive group. Throughout this section, let <span class="tex">G</span> be a connected reductive algebraic group over <span class="tex">\mathbb C</span>, and let <span class="tex">T\subseteq G</span> be a maximal torus. We will denote <span class="tex">\BBG_m</span> the multiplicative group <span class="tex">\BBC^{\times}</span>, and denote “<span class="tex">\Hom</span>” the space of “algebraic” homomorphisms.</p>
+<p>The first step is to decompose the Lie algebra of <span class="tex">G</span> according to the action of <span class="tex">T</span>.</p>
+<h3 id="s-32-7-1"><span class="number">32.7.1</span> <a href="#s-32-7-1">The Character and Cocharacter Groups</a></h3>
+<p>Recall that the character group of <span class="tex">T</span> is <span class="tex">X^*(T) := \Hom(T,\mathbb G_m),</span> while the cocharacter group is <span class="tex">X_*(T) := \Hom(\mathbb G_m,T).</span> Both are free abelian groups of rank <span class="tex">\dim T.</span> There is a natural perfect pairing</p>
+<div class="display"><span class="tex">\langle\ ,\ \rangle:
+    X^*(T)\times X_*(T)\longrightarrow\mathbb Z.</span></div>
+<p>Indeed, for <span class="tex">\chi\in X^*(T)</span> and <span class="tex">\lambda\in X_*(T)</span>, the composition <span class="tex">\chi\circ\lambda:\mathbb G_m\longrightarrow\mathbb G_m</span> is of the form <span class="tex">t\longmapsto t^n</span> for a unique <span class="tex">n\in\mathbb Z</span>. We define <span class="tex">\langle\chi,\lambda\rangle=n.</span></p>
+<div class="statement rmk" id="result-32-20"><div class="label"><a href="#result-32-20">Remark 32.20</a></div>
+<p>The groups <span class="tex">X^*(T)</span> and <span class="tex">X_*(T)</span> are naturally lattices. After tensoring with <span class="tex">\mathbb R</span> or <span class="tex">\mathbb Q</span>, we obtain vector spaces</p>
+<div class="display"><span class="tex">X^*(T)_\mathbb R
+    :=
+    X^*(T)\otimes_\mathbb Z\mathbb R,
+    \qquad
+    X_*(T)_\mathbb R
+    :=
+    X_*(T)\otimes_\mathbb Z\mathbb R,</span></div>
+<p>which are dual to one another.</p>
+</div>
+<h3 id="s-32-7-2"><span class="number">32.7.2</span> <a href="#s-32-7-2">The Weight Decomposition of the Lie Algebra</a></h3>
+<p>The torus <span class="tex">T</span> acts on <span class="tex">\mathfrak g=\Lie(G)</span> by the adjoint representation:</p>
+<div class="display"><span class="tex">\Ad:T\longrightarrow GL(\mathfrak g),
+    \qquad
+    t\longmapsto\Ad_t.</span></div>
+<p>Since <span class="tex">T</span> is a torus, every finite-dimensional representation of <span class="tex">T</span> is completely reducible. Hence</p>
+<div class="display"><span class="tex">\mathfrak g
+    =
+    \bigoplus_{\lambda\in X^*(T)}\mathfrak g_\lambda,</span></div>
+<p>where</p>
+<div class="display"><span class="tex">\mathfrak g_\lambda
+    :=
+    \left\{
+        X\in\mathfrak g:
+        \Ad_t(X)=\lambda(t)X
+        \quad
+        \forall t\in T
+    \right\}.</span></div>
+<p>The zero-weight space is</p>
+<div class="display"><span class="tex">\mathfrak g_0
+    =
+    \{X\in\mathfrak g:\Ad_t(X)=X
+      \text{ for all }t\in T\}.</span></div>
+<p>Since <span class="tex">T</span> is a maximal torus, <span class="tex">\mathfrak g_0=\mathfrak t:=\Lie(T).</span></p>
+<div class="statement df" id="result-32-21"><div class="label"><a href="#result-32-21">Definition 32.21</a></div>
+<p>A nonzero character</p>
+<div class="display"><span class="tex">\alpha\in X^*(T),\qquad \alpha\neq0,</span></div>
+<p>is called a <em>root</em> of <span class="tex">(G,T)</span> if</p>
+<div class="display"><span class="tex">\mathfrak g_\alpha\neq0.</span></div>
+<p>The set of all roots is denoted by</p>
+<div class="display"><span class="tex">\Phi=\Phi(G,T).</span></div>
+<p>Thus</p>
+<div class="display"><span class="tex">\boxed{
+    \mathfrak g
+    =
+    \mathfrak t
+    \oplus
+    \bigoplus_{\alpha\in\Phi}\mathfrak g_\alpha.
+    }</span></div>
+</div>
+<div class="statement rmk" id="result-32-22"><div class="label"><a href="#result-32-22">Remark 32.22</a></div>
+<p>For a connected reductive group, every root space <span class="tex">\mathfrak g_\alpha</span> is one-dimensional:</p>
+<div class="display"><span class="tex">\dim\mathfrak g_\alpha=1.</span></div>
+<p>Thus the root decomposition is</p>
+<div class="display"><span class="tex">\mathfrak g
+    =
+    \mathfrak t
+    \oplus
+    \bigoplus_{\alpha\in\Phi}\mathfrak g_\alpha,
+    \qquad
+    \dim\mathfrak g_\alpha=1.</span></div>
+</div>
+<h3 id="s-32-7-3"><span class="number">32.7.3</span> <a href="#s-32-7-3">Basic Properties of Roots</a></h3>
+<p>The bracket respects the root decomposition.</p>
+<div class="statement prop" id="result-32-23"><div class="label"><a href="#result-32-23">Proposition 32.23</a></div>
+<p>If</p>
+<div class="display"><span class="tex">X\in\mathfrak g_\alpha,
+    \qquad
+    Y\in\mathfrak g_\beta,</span></div>
+<p>then</p>
+<div class="display"><span class="tex">[X,Y]\in\mathfrak g_{\alpha+\beta},</span></div>
+<p>where <span class="tex">\mathfrak g_{\alpha+\beta}=0</span> if <span class="tex">\alpha+\beta\notin\Phi\cup\{0\}</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>For <span class="tex">t\in T</span>,</p>
+<div class="display"><span class="tex">\begin{aligned}
+    \Ad_t([X,Y])
+    &amp;=
+    [\Ad_tX,\Ad_tY] \\
+    &amp;=
+    [\alpha(t)X,\beta(t)Y] \\
+    &amp;=
+    \alpha(t)\beta(t)[X,Y] \\
+    &amp;=
+    (\alpha+\beta)(t)[X,Y].
+\end{aligned}</span></div>
+<p>Hence <span class="tex">[X,Y]\in\mathfrak g_{\alpha+\beta}.</span></p>
+</div></details>
+<div class="statement prop" id="result-32-24"><div class="label"><a href="#result-32-24">Proposition 32.24</a></div>
+<p>If <span class="tex">\alpha\in\Phi</span>, then</p>
+<div class="display"><span class="tex">-\alpha\in\Phi.</span></div>
+</div>
+<div class="statement rmk" id="result-32-25"><div class="label"><a href="#result-32-25">Remark 32.25</a></div>
+<p>The full set <span class="tex">\Phi</span> is a finite subset of <span class="tex">X^*(T)</span> and satisfies the axioms of a reduced crystallographic root system in the real vector space <span class="tex">X^*(T)_\mathbb R.</span> We will now explain how the Weyl group arises from this root system.</p>
+</div>
+<h3 id="s-32-7-4"><span class="number">32.7.4</span> <a href="#s-32-7-4">The Weyl Group</a></h3>
+<p>The normalizer of <span class="tex">T</span> in <span class="tex">G</span> is <span class="tex">N_G(T) := \{g\in G:gTg^{-1}=T\}.</span> The Weyl group is defined by</p>
+<div class="display"><span class="tex">\boxed{
+    W=W(G,T):=N_G(T)/T.
+    }</span></div>
+<p>Every <span class="tex">n\in N_G(T)</span> acts on <span class="tex">T</span> by conjugation and hence induces an action on <span class="tex">X^*(T)</span>:</p>
+<div class="display"><span class="tex">(n\cdot\lambda)(t)
+    :=
+    \lambda(n^{-1}tn).</span></div>
+<p>Since <span class="tex">T</span> acts trivially on itself by conjugation, this action factors through <span class="tex">W=N_G(T)/T.</span> Thus we obtain a representation <span class="tex">W\longrightarrow GL(X^*(T)).</span> Moreover, the Weyl group preserves the root system:</p>
+<div class="display"><span class="tex">w(\Phi)=\Phi.</span></div>
+<p>Indeed, if <span class="tex">n\in N_G(T)</span> and <span class="tex">X\in\mathfrak g_\alpha</span>, then <span class="tex">\Ad_n(X)\in\mathfrak g_{n\alpha}.</span></p>
+<div class="statement rmk" id="result-32-26"><div class="label"><a href="#result-32-26">Remark 32.26</a></div>
+<p>There are two closely related ways to describe the Weyl group:</p>
+<div class="display"><span class="tex">W=N_G(T)/T</span></div>
+<p>and <span class="tex">W=\langle s_\alpha:\alpha\in\Phi\rangle.</span> The equivalence of these two descriptions is one of the fundamental facts of the theory.</p>
+</div>
+<h3 id="s-32-7-5"><span class="number">32.7.5</span> <a href="#s-32-7-5">The Reflection Associated to a Root</a></h3>
+<p>For every root <span class="tex">\alpha\in\Phi</span>, there is a corresponding coroot <span class="tex">\alpha^\vee\in X_*(T).</span> It is characterized by the fact that the subgroup generated by <span class="tex">\mathfrak g_\alpha</span> and <span class="tex">\mathfrak g_{-\alpha}</span> is an <span class="tex">\mathfrak{sl}_2</span>-subalgebra.</p>
+<p>The corresponding root reflection is</p>
+<div class="display"><span class="tex">\boxed{
+    s_\alpha(\lambda)
+    =
+    \lambda
+    -
+    \langle\lambda,\alpha^\vee\rangle\alpha,
+    \qquad
+    \lambda\in X^*(T).
+    }</span></div>
+<p>Clearly, <span class="tex">s_\alpha(\alpha)=-\alpha</span> and <span class="tex">s_\alpha(\lambda)=\lambda</span> whenever <span class="tex">\langle\lambda,\alpha^\vee\rangle=0.</span> Thus <span class="tex">s_\alpha</span> is a reflection in <span class="tex">X^*(T)_\mathbb R</span>.</p>
+<div class="statement prop" id="result-32-27"><div class="label"><a href="#result-32-27">Proposition 32.27</a></div>
+<p>For every root <span class="tex">\alpha</span>,</p>
+<div class="display"><span class="tex">s_\alpha^2=1.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Using <span class="tex">\langle\alpha,\alpha^\vee\rangle=2,</span> we obtain</p>
+<div class="display"><span class="tex">\begin{aligned}
+    s_\alpha^2(\lambda)
+    &amp;=
+    s_\alpha
+    \left(
+        \lambda-
+        \langle\lambda,\alpha^\vee\rangle\alpha
+    \right)\\
+    &amp;=
+    \lambda-
+    \langle\lambda,\alpha^\vee\rangle\alpha
+    -
+    \left(
+        \langle\lambda,\alpha^\vee\rangle
+        -
+        2\langle\lambda,\alpha^\vee\rangle
+    \right)\alpha\\
+    &amp;=\lambda.
+\end{aligned}</span></div>
+</div></details>
+<h3 id="s-32-7-6"><span class="number">32.7.6</span> <a href="#s-32-7-6">The <span class="tex">\mathrm{SL}_2</span>-Construction</a></h3>
+<p>The reason the reflections <span class="tex">s_\alpha</span> belong to the Weyl group comes from an embedded copy of <span class="tex">\mathrm{SL}_2</span>.</p>
+<p>For every root <span class="tex">\alpha</span>, there exists a homomorphism <span class="tex">\varphi_\alpha:\mathrm{SL}_2(\mathbb C)\longrightarrow G</span> whose differential identifies the standard <span class="tex">\mathfrak{sl}_2</span>-triple</p>
+<div class="display"><span class="tex">e=
+    \begin{pmatrix}
+        0&amp;1\\
+        0&amp;0
+    \end{pmatrix},
+    \qquad
+    f=
+    \begin{pmatrix}
+        0&amp;0\\
+        1&amp;0
+    \end{pmatrix},
+    \qquad
+    h=
+    \begin{pmatrix}
+        1&amp;0\\
+        0&amp;-1
+    \end{pmatrix}</span></div>
+<p>with elements of</p>
+<div class="display"><span class="tex">\mathfrak g_\alpha,
+    \qquad
+    \mathfrak g_{-\alpha},
+    \qquad
+    \mathfrak t,</span></div>
+<p>respectively.</p>
+<p>Consider</p>
+<div class="display"><span class="tex">n_\alpha
+    :=
+    \varphi_\alpha
+    \begin{pmatrix}
+        0&amp;-1\\
+        1&amp;0
+    \end{pmatrix}.</span></div>
+<p>Then <span class="tex">n_\alpha\in N_G(T).</span> Its image in <span class="tex">W=N_G(T)/T</span> is denoted by <span class="tex">s_\alpha.</span></p>
+<div class="statement prop" id="result-32-28"><div class="label"><a href="#result-32-28">Proposition 32.28</a></div>
+<p>The element of <span class="tex">W</span> represented by <span class="tex">n_\alpha</span> acts on <span class="tex">X^*(T)</span> by the reflection</p>
+<div class="display"><span class="tex">s_\alpha(\lambda)
+    =
+    \lambda-
+    \langle\lambda,\alpha^\vee\rangle\alpha.</span></div>
+</div>
+<div class="statement rmk" id="result-32-29"><div class="label"><a href="#result-32-29">Remark 32.29</a></div>
+<p>Thus the reflection appearing in the abstract root system and the element of the Weyl group coming from the normalizer are the same object. This is the key point in passing from the group-theoretic definition <span class="tex">W=N_G(T)/T</span> to the root-theoretic definition <span class="tex">W=\langle s_\alpha:\alpha\in\Phi\rangle.</span></p>
+</div>
+<h3 id="s-32-7-7"><span class="number">32.7.7</span> <a href="#s-32-7-7">The Weyl Group is Generated by Root Reflections</a></h3>
+<div class="statement thm" id="result-32-30"><div class="label"><a href="#result-32-30">Theorem 32.30</a></div>
+<p>Let <span class="tex">G</span> be connected and reductive, and let <span class="tex">T</span> be a maximal torus. Then</p>
+<div class="display"><span class="tex">W=N_G(T)/T</span></div>
+<p>is generated by the reflections</p>
+<div class="display"><span class="tex">s_\alpha,
+    \qquad
+    \alpha\in\Phi.</span></div>
+<p>Thus</p>
+<div class="display"><span class="tex">\boxed{
+    W=\langle s_\alpha:\alpha\in\Phi\rangle.
+    }</span></div>
+</div>
+<div class="statement rmk" id="result-32-31"><div class="label"><a href="#result-32-31">Remark 32.31</a></div>
+<p>For the purposes of this course, the important conceptual point is that <span class="tex">W</span> is not an arbitrary finite group. It is the reflection group attached to the root system <span class="tex">\Phi</span>.</p>
+</div>
+<h3 id="s-32-7-8"><span class="number">32.7.8</span> <a href="#s-32-7-8">Example: <span class="tex">G=GL_n(\mathbb C)</span></a></h3>
+<p>Let</p>
+<div class="display"><span class="tex">T=
+    \left\{
+        \operatorname{diag}(t_1,\dots,t_n)
+    \right\}
+    \subseteq GL_n(\mathbb C).</span></div>
+<p>Let <span class="tex">\varepsilon_i\in X^*(T)</span> be the character</p>
+<div class="display"><span class="tex">\varepsilon_i
+    \left(
+        \operatorname{diag}(t_1,\dots,t_n)
+    \right)
+    =
+    t_i.</span></div>
+<p>The matrix unit <span class="tex">E_{ij}</span> satisfies</p>
+<div class="display"><span class="tex">\Ad_t(E_{ij})
+    =
+    tE_{ij}t^{-1}
+    =
+    \frac{t_i}{t_j}E_{ij}.</span></div>
+<p>Hence <span class="tex">E_{ij}</span> has weight <span class="tex">\varepsilon_i-\varepsilon_j.</span> Therefore</p>
+<div class="display"><span class="tex">\boxed{
+    \Phi(GL_n,T)
+    =
+    \{
+        \varepsilon_i-\varepsilon_j:
+        i\neq j
+    \}.
+    }</span></div>
+<p>The corresponding root space is</p>
+<div class="display"><span class="tex">\mathfrak g_{\varepsilon_i-\varepsilon_j}
+    =
+    \mathbb C E_{ij}.</span></div>
+<p>The Weyl group is <span class="tex">W(GL_n,T)\cong S_n.</span> Indeed, permutation matrices normalize <span class="tex">T</span>, and <span class="tex">N_G(T) = T\rtimes S_n.</span> Hence <span class="tex">N_G(T)/T\cong S_n.</span> The reflection corresponding to <span class="tex">\alpha=\varepsilon_i-\varepsilon_j</span> is the transposition <span class="tex">(i\,j)\in S_n.</span> In particular, if</p>
+<div class="display"><span class="tex">\alpha_i=\varepsilon_i-\varepsilon_{i+1},
+    \qquad
+    1\leq i\leq n-1,</span></div>
+<p>then <span class="tex">s_{\alpha_i}=(i\,\,i+1).</span> Thus</p>
+<div class="display"><span class="tex">W(SL_n,T)
+    =
+    \langle
+        s_{\alpha_1},\dots,s_{\alpha_{n-1}}
+    \rangle
+    \cong S_n.</span></div>
+<h3 id="s-32-7-9"><span class="number">32.7.9</span> <a href="#s-32-7-9">Positive Roots and Simple Roots</a></h3>
+<p>Choose a linear functional <span class="tex">\ell:X^*(T)_\mathbb R\longrightarrow\mathbb R</span> such that</p>
+<div class="display"><span class="tex">\ell(\alpha)\neq0
+    \qquad
+    \text{for every }\alpha\in\Phi.</span></div>
+<p>We define <span class="tex">\Phi^+ := \{\alpha\in\Phi:\ell(\alpha)&gt;0\},</span> and <span class="tex">\Phi^-=-\Phi^+.</span> The elements of <span class="tex">\Phi^+</span> which cannot be written as a sum of two positive roots are called the <em>simple roots</em>. We denote the set of simple roots by <span class="tex">\Delta=\{\alpha_1,\dots,\alpha_r\}.</span> Every root <span class="tex">\alpha\in\Phi</span> is an integral linear combination of simple roots, and every positive root is a nonnegative integral linear combination of simple roots.</p>
+<div class="statement df" id="result-32-32"><div class="label"><a href="#result-32-32">Definition 32.32</a></div>
+<p>The set</p>
+<div class="display"><span class="tex">\Delta=\{\alpha_1,\dots,\alpha_r\}</span></div>
+<p>is called a <em>base</em> or a <em>simple system</em> of the root system.</p>
+</div>
+<div class="statement prop" id="result-32-33"><div class="label"><a href="#result-32-33">Proposition 32.33</a></div>
+<p>The simple roots are linearly independent.</p>
+</div>
+<div class="statement rmk" id="result-32-34"><div class="label"><a href="#result-32-34">Remark 32.34</a></div>
+<p>Consequently, the simple roots form a basis of the real vector space spanned by the root system:</p>
+<div class="display"><span class="tex">V_\Phi
+    :=
+    \operatorname{span}_{\mathbb R}(\Phi).</span></div>
+<p>If <span class="tex">G</span> is semisimple, then <span class="tex">V_\Phi=X^*(T)_\mathbb R.</span> For a reductive group, the root system may span only a proper subspace, corresponding to the central torus.</p>
+</div>
+<h3 id="s-32-7-10"><span class="number">32.7.10</span> <a href="#s-32-7-10">The Simple Reflections</a></h3>
+<p>For each simple root <span class="tex">\alpha_i\in\Delta</span>, define <span class="tex">s_i:=s_{\alpha_i}.</span> Then <span class="tex">W=\langle s_1,\dots,s_r\rangle.</span> The pair <span class="tex">(W,S), \qquad S=\{s_1,\dots,s_r\},</span> is in fact a Coxeter system.</p>
+<p>We now explain why.</p>
+<h3 id="s-32-7-11"><span class="number">32.7.11</span> <a href="#s-32-7-11">The Cartan Integers</a></h3>
+<p>For two roots <span class="tex">\alpha,\beta\in\Phi</span>, define the Cartan integer <span class="tex">\langle\beta,\alpha^\vee\rangle \in\mathbb Z.</span> The reflection formula gives</p>
+<div class="display"><span class="tex">s_\alpha(\beta)
+    =
+    \beta-
+    \langle\beta,\alpha^\vee\rangle\alpha.</span></div>
+<p>For two simple roots <span class="tex">\alpha_i,\alpha_j</span>, put <span class="tex">a_{ij} := \langle\alpha_j,\alpha_i^\vee\rangle.</span> The matrix <span class="tex">A=(a_{ij})</span> is the Cartan matrix.</p>
+<p>We have <span class="tex">a_{ii}=2,</span> and for <span class="tex">i\neq j</span>, <span class="tex">a_{ij}\leq0.</span> Moreover,</p>
+<div class="display"><span class="tex">a_{ij}=0
+    \quad\Longleftrightarrow\quad
+    a_{ji}=0.</span></div>
+<div class="statement rmk" id="result-32-35"><div class="label"><a href="#result-32-35">Remark 32.35</a></div>
+<p>The product <span class="tex">a_{ij}a_{ji}</span> can only take the values <span class="tex">0,\ 1,\ 2,\ 3.</span> These four possibilities correspond respectively to the angles</p>
+<div class="display"><span class="tex">\frac{\pi}{2},\quad
+    \frac{2\pi}{3},\quad
+    \frac{3\pi}{4},\quad
+    \frac{5\pi}{6}</span></div>
+<p>between the corresponding simple roots.</p>
+</div>
+<h3 id="s-32-7-12"><span class="number">32.7.12</span> <a href="#s-32-7-12">The Coxeter Relations</a></h3>
+<p>Let <span class="tex">\alpha_i,\alpha_j\in\Delta.</span> Define <span class="tex">m_{ij}</span> by</p>
+<div class="display"><span class="tex">m_{ij}
+=
+\begin{cases}
+1,&amp;i=j,\\[4pt]
+2,&amp;a_{ij}a_{ji}=0,\\[4pt]
+3,&amp;a_{ij}a_{ji}=1,\\[4pt]
+4,&amp;a_{ij}a_{ji}=2,\\[4pt]
+6,&amp;a_{ij}a_{ji}=3.
+\end{cases}</span></div>
+<p>Then <span class="tex">(s_is_j)^{m_{ij}}=1.</span> For example,</p>
+<div class="display"><span class="tex">\begin{array}{c|c}
+a_{ij}a_{ji} &amp; m_{ij}\\
+\hline
+0&amp;2\\
+1&amp;3\\
+2&amp;4\\
+3&amp;6
+\end{array}</span></div>
+<p>In particular, <span class="tex">s_i^2=1.</span> When <span class="tex">a_{ij}a_{ji}=0</span>, we have <span class="tex">s_is_j=s_js_i.</span> When <span class="tex">a_{ij}a_{ji}=1</span>, we have <span class="tex">s_is_js_i=s_js_is_j.</span> Thus the relations have the form <span class="tex">(s_i s_j)^{m_{ij}}=1.</span></p>
+<h3 id="s-32-7-13"><span class="number">32.7.13</span> <a href="#s-32-7-13">Why These Are the Only Relations</a></h3>
+<p>The crucial theorem is the following.</p>
+<div class="statement thm" id="result-32-36"><div class="label"><a href="#result-32-36">Theorem 32.36 (Coxeter presentation of the Weyl group)</a></div>
+<p>Let <span class="tex">G</span> be a connected reductive complex algebraic group, let <span class="tex">T</span> be a maximal torus, and let</p>
+<div class="display"><span class="tex">\Delta=\{\alpha_1,\dots,\alpha_r\}</span></div>
+<p>be a set of simple roots. Put</p>
+<div class="display"><span class="tex">s_i=s_{\alpha_i}.</span></div>
+<p>Then</p>
+<div class="display"><span class="tex">W=\langle s_1,\dots,s_r\rangle</span></div>
+<p>has the presentation</p>
+<div class="display"><span class="tex">\boxed{
+W
+\cong
+\left\langle
+s_1,\dots,s_r
+\ \middle|\
+(s_is_j)^{m_{ij}}=1
+\right\rangle.
+}</span></div>
+<p>Equivalently, <span class="tex">(W,S)</span> is a Coxeter system, where</p>
+<div class="display"><span class="tex">S=\{s_1,\dots,s_r\}.</span></div>
+</div>
+<details class="proof" open><summary>Idea of the proof</summary><div>
+<p>The reflections <span class="tex">s_i</span> act faithfully on the real vector space <span class="tex">V_\Phi=\operatorname{span}_{\mathbb R}(\Phi).</span> The simple roots determine a fundamental chamber</p>
+<div class="display"><span class="tex">C
+    =
+    \{
+        x\in V_\Phi:
+        \langle x,\alpha_i^\vee\rangle&gt;0
+        \text{ for all }i
+    \}.</span></div>
+<p>The reflection <span class="tex">s_i</span> is the reflection across the wall <span class="tex">H_i = \{ x: \langle x,\alpha_i^\vee\rangle=0 \}.</span> The chambers <span class="tex">w(C), \qquad w\in W,</span> are pairwise disjoint and their union is the complement of the reflection hyperplanes.</p>
+<p>Thus <span class="tex">W</span> acts simply transitively on the set of chambers.</p>
+<p>The only local relation between two adjacent walls comes from the two-dimensional root subsystem generated by <span class="tex">\alpha_i</span> and <span class="tex">\alpha_j</span>. In that plane, the two reflections have product of order <span class="tex">m_{ij}.</span> Therefore <span class="tex">(s_is_j)^{m_{ij}}=1.</span> Conversely, a word in the simple reflections determines the chamber obtained by crossing the corresponding sequence of walls. A reduced word is precisely a minimal sequence of wall crossings. Hence two words represent the same element exactly when they are related by the Coxeter relations <span class="tex">s_i^2=1, \qquad (s_is_j)^{m_{ij}}=1.</span> This proves the Coxeter presentation.</p>
+</div></details>
+<h3 id="s-32-7-14"><span class="number">32.7.14</span> <a href="#s-32-7-14">Length Function</a></h3>
+<p>Once we know that <span class="tex">(W,S)</span> is a Coxeter system, we obtain a length function.</p>
+<div class="statement df" id="result-32-37"><div class="label"><a href="#result-32-37">Definition 32.37</a></div>
+<p>For <span class="tex">w\in W</span>, define its <em>length</em> <span class="tex">\ell(w)</span> to be the smallest integer <span class="tex">r</span> for which</p>
+<div class="display"><span class="tex">w=s_{i_1}s_{i_2}\cdots s_{i_r}</span></div>
+<p>with each</p>
+<div class="display"><span class="tex">s_{i_j}\in S.</span></div>
+<p>Such an expression is called a <em>reduced expression</em>.</p>
+</div>
+<p>For example, for <span class="tex">W=S_n</span> with <span class="tex">s_i=(i\,\,i+1),</span> the length is the usual inversion number:</p>
+<div class="display"><span class="tex">\ell(w)
+    =
+    \#\{(i,j):i&lt;j,\ w(i)&gt;w(j)\}.</span></div>
+<div class="statement prop" id="result-32-38"><div class="label"><a href="#result-32-38">Proposition 32.38</a></div>
+<p>For <span class="tex">w\in W</span> and a simple reflection <span class="tex">s_i</span>,</p>
+<div class="display"><span class="tex">\ell(ws_i)=\ell(w)\pm1,</span></div>
+<p>and</p>
+<div class="display"><span class="tex">\ell(s_iw)=\ell(w)\pm1.</span></div>
+</div>
+<div class="statement rmk" id="result-32-39"><div class="label"><a href="#result-32-39">Remark 32.39</a></div>
+<p>This length function is the combinatorial structure that later appears in the Bruhat decomposition <span class="tex">G = \bigsqcup_{w\in W}BwB,</span> and in the structure of Bruhat–Tits buildings and affine Weyl groups.</p>
+</div>
+<h3 id="s-32-7-15"><span class="number">32.7.15</span> <a href="#s-32-7-15">Example: <span class="tex">GL_n</span> and the Coxeter Group <span class="tex">S_n</span></a></h3>
+<p>For <span class="tex">G=GL_n(\mathbb C)</span>, the simple roots are</p>
+<div class="display"><span class="tex">\alpha_i=\varepsilon_i-\varepsilon_{i+1},
+    \qquad
+    1\leq i\leq n-1.</span></div>
+<p>The corresponding simple reflections are <span class="tex">s_i=(i\,\,i+1).</span> Their relations are <span class="tex">s_i^2=1,</span></p>
+<div class="display"><span class="tex">s_is_j=s_js_i
+    \qquad
+    \text{if }|i-j|&gt;1,</span></div>
+<p>and <span class="tex">s_is_{i+1}s_i = s_{i+1}s_is_{i+1}.</span> Thus</p>
+<div class="display"><span class="tex">\boxed{
+S_n
+=
+\left\langle
+s_1,\dots,s_{n-1}
+\ \middle|\
+\begin{array}{ll}
+s_i^2=1,\\
+s_is_j=s_js_i,&amp;|i-j|&gt;1,\\
+s_is_{i+1}s_i=s_{i+1}s_is_{i+1}
+\end{array}
+\right\rangle.
+}</span></div>
+<p>This is the standard Coxeter presentation of the symmetric group.</p>
+<p>The corresponding Coxeter diagram is</p>
+<div class="display"><img src="diagrams/diagram-34.svg?v=svg3" width="139" height="7" alt="The Coxeter diagram of type A with four vertices in a line"></div>
+<p>which is the Dynkin diagram of type <span class="tex">A_{n-1}</span>.</p>
+</section>
+    </article>
+    <div class="sequence"><a href="galois-and-number-theory.html" rel="previous"><small>Previous</small>Galois theory and number theory</a></div>
+    <footer><a href="#overview">Back to top</a><a href="../../index.html#teaching/honor-algebra-i-2026">All tutorials</a></footer>
+  </main>
+</div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>

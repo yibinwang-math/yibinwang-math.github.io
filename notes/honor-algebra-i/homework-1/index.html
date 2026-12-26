@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Homework 1 · Fall 2026 · Honor Algebra I · Peking University · English translation of solutions by Haoren Zhu.">
+<meta name="referrer" content="no-referrer">
+<title>Homework 1 · Fall 2026 · Honor Algebra I · Peking University</title>
+<link rel="icon" href="../../../assets/logo.svg">
+<link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../../section-art.css">
+<link rel="stylesheet" href="../tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../../vendor/katex/katex.min.js"></script>
+<script defer src="../macros.js"></script>
+<script defer src="../../categorical-local-langlands/note.js?v=answers-1"></script>
+<link rel="stylesheet" href="../homework.css">
+<script defer src="../homework.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Peking University</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<details name="chapters"><summary><span>1.1</span>True or false</summary><div class="branch">
+<a class="section-start" href="#s-1">Section 1.1</a>
+<a href="#q-1.1.1"><span>1.1 (1)</span> Rescaled multiplication</a>
+<a href="#q-1.1.2"><span>1.1 (2)</span> Surjective endomorphisms</a>
+<a href="#q-1.1.3"><span>1.1 (3)</span> Solving a group equation</a>
+<a href="#q-1.1.4"><span>1.1 (4)</span> Generators of a cyclic group</a>
+<a href="#q-1.1.5"><span>1.1 (5)</span> Products of subgroups</a>
+<a href="#q-1.1.6"><span>1.1 (6)</span> The empty set</a>
+<a href="#q-1.1.7"><span>1.1 (7)</span> Existence of homomorphisms</a>
+<a href="#q-1.1.8"><span>1.1 (8)</span> Empty kernels</a>
+<a href="#q-1.1.9"><span>1.1 (9)</span> Maps to infinite groups</a>
+<a href="#q-1.1.10"><span>1.1 (10)</span> Nonabelian groups and their quotients</a>
+<a href="#q-1.1.11"><span>1.1 (11)</span> The quotient by the whole group</a>
+<a href="#q-1.1.12"><span>1.1 (12)</span> Multiples of real numbers</a>
+<a href="#q-1.1.13"><span>1.1 (13)</span> Conjugate subgroups</a>
+<a href="#q-1.1.14"><span>1.1 (14)</span> Groups of prime order</a>
+<a href="#q-1.1.15"><span>1.1 (15)</span> Composition factors</a>
+</div></details>
+<details name="chapters"><summary><span>1.2</span>Warm-up questions</summary><div class="branch">
+<a class="section-start" href="#s-2">Section 1.2</a>
+<a href="#q-1.2.1"><span>1.2.1</span> Arithmetic in a quadratic field</a>
+<a href="#q-1.2.2"><span>1.2.2</span> Inverting a product</a>
+<a href="#q-1.2.3"><span>1.2.3</span> Commutators and involutions</a>
+<a href="#q-1.2.4"><span>1.2.4</span> Orders in symmetric groups</a>
+<a href="#q-1.2.5"><span>1.2.5</span> The squaring map</a>
+<a href="#q-1.2.6"><span>1.2.6</span> Reflections and closure</a>
+<a href="#q-1.2.7"><span>1.2.7</span> Inversion as an automorphism</a>
+<a href="#q-1.2.8"><span>1.2.8</span> Subgroups of a given order</a>
+<a href="#q-1.2.9"><span>1.2.9</span> A quotient of the octagon group</a>
+<a href="#q-1.2.10"><span>1.2.10</span> Upper triangular matrices</a>
+<a href="#q-1.2.11"><span>1.2.11</span> A product of infinite order</a>
+<a href="#q-1.2.12"><span>1.2.12</span> Intersections and coprime orders</a>
+<a href="#q-1.2.13"><span>1.2.13</span> Multiplicativity of index</a>
+<a href="#q-1.2.14"><span>1.2.14</span> Quotients of direct products</a>
+<a href="#q-1.2.15"><span>1.2.15</span> A matrix model of the dihedral group</a>
+</div></details>
+<details name="chapters"><summary><span>1.3</span>Standard questions</summary><div class="branch">
+<a class="section-start" href="#s-3">Section 1.3</a>
+<a href="#q-1.3.1"><span>1.3.1</span> Orders of conjugate elements</a>
+<a href="#q-1.3.2"><span>1.3.2</span> Homomorphisms into a dihedral group</a>
+<a href="#q-1.3.3"><span>1.3.3</span> Two generators for the symmetric group</a>
+<a href="#q-1.3.4"><span>1.3.4</span> Counting involutions</a>
+<a href="#q-1.3.5"><span>1.3.5</span> The square and the quaternions</a>
+<a href="#q-1.3.6"><span>1.3.6</span> Subgroups and quotients of cyclic groups</a>
+<a href="#q-1.3.7"><span>1.3.7</span> The opposite group</a>
+<a href="#q-1.3.8"><span>1.3.8</span> Inverse images of subgroups</a>
+<a href="#q-1.3.9"><span>1.3.9</span> A quotient of two cyclic groups of order four</a>
+<a href="#q-1.3.10"><span>1.3.10</span> When conjugate subgroups are nested</a>
+<a href="#q-1.3.11"><span>1.3.11</span> Dihedral quotients</a>
+<a href="#q-1.3.12"><span>1.3.12</span> Subgroups of index two</a>
+<a href="#q-1.3.13"><span>1.3.13</span> Intersections in a quotient</a>
+<a href="#q-1.3.14"><span>1.3.14</span> The size of a double coset</a>
+<a href="#q-1.3.15"><span>1.3.15</span> Recovering a subgroup from a product</a>
+<a href="#q-1.3.16"><span>1.3.16</span> Bounds on the index of an intersection</a>
+<a href="#q-1.3.17"><span>1.3.17</span> Two solvable quotients</a>
+<a href="#q-1.3.18"><span>1.3.18</span> Products of all elements and Wilson’s theorem</a>
+<a href="#q-1.3.19"><span>1.3.19</span> Solvability of a product</a>
+</div></details>
+<details name="chapters"><summary><span>1.4</span>More challenging questions</summary><div class="branch">
+<a class="section-start" href="#s-4">Section 1.4</a>
+<a href="#q-1.4.1"><span>1.4.1</span> Subgroups of a dihedral group</a>
+<a href="#q-1.4.2"><span>1.4.2</span> Common representatives for left and right cosets</a>
+<a href="#q-1.4.3"><span>1.4.3</span> Rotations of a cube</a>
+<a href="#q-1.4.4"><span>1.4.4</span> The Prüfer group</a>
+<a href="#q-1.4.5"><span>1.4.5</span> The subgroup correspondence theorem</a>
+<a href="#q-1.4.6"><span>1.4.6</span> The Klein four subgroup of the symmetric group</a>
+<a href="#q-1.4.7"><span>1.4.7</span> Paths in real matrix groups</a>
+<a href="#q-1.4.8"><span>1.4.8</span> Generators of the special linear group over the integers</a>
+<a href="#q-1.4.9"><span>1.4.9</span> Products of nonabelian simple groups</a>
+<a href="#q-1.4.10"><span>1.4.10</span> Splitting an element into coprime parts</a>
+</div></details></nav></aside><main id="overview" tabindex="-1"><article>
+<header class="opening">
+<span class="kicker">Honor Algebra I · Peking University · Fall 2026</span>
+<h1>Homework 1</h1>
+<p class="credit">Solutions provided by <strong>Haoren Zhu</strong>, a Peking University undergraduate who entered in 2025.</p>
+<div class="reading-links"><a href="solutions.pdf" target="_blank" rel="noopener noreferrer">Solutions (PDF)</a><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf" target="_blank" rel="noopener noreferrer">Problem sheet (PDF)</a><a href="https://zhuanlan.zhihu.com/p/2084448929421251348" target="_blank" rel="noopener noreferrer">Chinese original</a></div>
+<div class="answer-controls"><span>59 problems</span><button type="button" id="toggle-answers" hidden>Expand all solutions</button></div>
+</header>
+<section class="chapter hw-group" id="s-1"><h2><a href="#s-1"><span class="number">1.1</span> True or false</a></h2>
+<div class="exercise">
+<h3 id="q-1.1.1"><a href="#q-1.1.1"><span class="number">1.1 (1)</span> Rescaled multiplication</a></h3>
+<p>Does <span class="tex">a\ast b=ab/2</span> turn the nonzero rationals into an abelian group?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>The product is nonzero and symmetric in <span class="tex">a,b</span>. Both bracketings give <span class="tex">(a\ast b)\ast c=abc/4=a\ast(b\ast c)</span>. The identity is <span class="tex">2</span>, since <span class="tex">a\ast2=a</span>, and the inverse of <span class="tex">a</span> is <span class="tex">4/a</span>, since <span class="tex">a\ast(4/a)=2</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.2"><a href="#q-1.1.2"><span class="number">1.1 (2)</span> Surjective endomorphisms</a></h3>
+<p>Must an onto endomorphism of a group be an isomorphism?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>This holds for finite groups. For an infinite example, let <span class="tex">G=\bigoplus_{n\ge1}\mathbb Z</span>, the group of integer sequences with finite support. Drop the first coordinate.</p><div class="display"><span class="tex">\varphi(a_1,a_2,a_3,\ldots)=(a_2,a_3,\ldots).</span></div><p>Prepending a zero gives a preimage of every sequence, but <span class="tex">(1,0,0,\ldots)</span> lies in the kernel. Thus <span class="tex">\varphi</span> fails to be injective.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.3"><a href="#q-1.1.3"><span class="number">1.1 (3)</span> Solving a group equation</a></h3>
+<p>For arbitrary <span class="tex">f,g,h\in G</span>, can one always solve <span class="tex">fxg=h</span> in <span class="tex">G</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>Multiply on the left by <span class="tex">f^{-1}</span> and on the right by <span class="tex">g^{-1}</span>. This gives <span class="tex">x=f^{-1}hg^{-1}</span>, and substitution gives <span class="tex">f(f^{-1}hg^{-1})g=h</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.4"><a href="#q-1.1.4"><span class="number">1.1 (4)</span> Generators of a cyclic group</a></h3>
+<p>Does each element of a cyclic group generate the whole group?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>In <span class="tex">\mathbb Z/4\mathbb Z</span>, the element <span class="tex">\bar 1</span> generates the group, whereas <span class="tex">\langle\bar 2\rangle=\{\bar 0,\bar 2\}</span> has only two elements.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.5"><a href="#q-1.1.5"><span class="number">1.1 (5)</span> Products of subgroups</a></h3>
+<p>For <span class="tex">H,K\le G</span>, must the set of products <span class="tex">HK</span> be a subgroup?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>The criterion is <span class="tex">HK=KH</span>. In <span class="tex">S_3</span>, take <span class="tex">H=\langle(12)\rangle</span> and <span class="tex">K=\langle(23)\rangle</span>. Then</p><div class="display"><span class="tex">HK=\{e,(12),(23),(123)\}.</span></div><p>Both transpositions belong to this set, yet their product in reverse order, <span class="tex">(23)(12)=(132)</span>, lies outside it.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.6"><a href="#q-1.1.6"><span class="number">1.1 (6)</span> The empty set</a></h3>
+<p>Can the empty set carry a group law?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Every group contains an identity element. The empty set contains no element at all.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.7"><a href="#q-1.1.7"><span class="number">1.1 (7)</span> Existence of homomorphisms</a></h3>
+<p>Given any groups <span class="tex">G</span> and <span class="tex">G'</span>, is there always a homomorphism <span class="tex">G\to G'</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>Send every <span class="tex">g\in G</span> to the identity of <span class="tex">G'</span>. This is the trivial homomorphism, since <span class="tex">\varphi(xy)=e_{G'}=e_{G'}e_{G'}=\varphi(x)\varphi(y)</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.8"><a href="#q-1.1.8"><span class="number">1.1 (8)</span> Empty kernels</a></h3>
+<p>Can the kernel of a group homomorphism be empty?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Every homomorphism <span class="tex">\varphi:G\to H</span> satisfies <span class="tex">\varphi(e_G)=e_H</span>, so <span class="tex">e_G\in\ker\varphi</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.9"><a href="#q-1.1.9"><span class="number">1.1 (9)</span> Maps to infinite groups</a></h3>
+<p>Is every homomorphism from a finite group into an infinite group trivial?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>The map <span class="tex">\mathbb Z/2\mathbb Z\to\mathbb C^\times</span> sending <span class="tex">\bar 1</span> to <span class="tex">-1</span> is a homomorphism because <span class="tex">(-1)^2=1</span>. Its image has two elements and its codomain is infinite.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.10"><a href="#q-1.1.10"><span class="number">1.1 (10)</span> Nonabelian groups and their quotients</a></h3>
+<p>Must every quotient of a nonabelian group remain nonabelian?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>The symmetric group <span class="tex">S_3</span> is nonabelian. The sign homomorphism gives <span class="tex">S_3/A_3\cong\mathbb Z/2\mathbb Z</span>, which is abelian.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.11"><a href="#q-1.1.11"><span class="number">1.1 (11)</span> The quotient by the whole group</a></h3>
+<p>Is <span class="tex">G/G</span> empty?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Every coset <span class="tex">gG</span> equals <span class="tex">G</span>. Thus <span class="tex">G/G=\{G\}</span> has exactly one element.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.12"><a href="#q-1.1.12"><span class="number">1.1 (12)</span> Multiples of real numbers</a></h3>
+<p>For a positive integer <span class="tex">n</span>, is the additive quotient <span class="tex">\mathbb R/n\mathbb R</span> always cyclic of order <span class="tex">n</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Every real number <span class="tex">x</span> equals <span class="tex">n(x/n)</span>. Hence <span class="tex">n\mathbb R=\mathbb R</span> and the quotient is trivial. It has order <span class="tex">n</span> only for <span class="tex">n=1</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.13"><a href="#q-1.1.13"><span class="number">1.1 (13)</span> Conjugate subgroups</a></h3>
+<p>Suppose <span class="tex">N\trianglelefteq G</span> and <span class="tex">K,K'</span> are conjugate in <span class="tex">G</span>. Are <span class="tex">KN</span> and <span class="tex">K'N</span> also conjugate subgroups?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>Normality makes both products subgroups. If <span class="tex">K'=gKg^{-1}</span>, then <span class="tex">gNg^{-1}=N</span>, so</p><div class="display"><span class="tex">g(KN)g^{-1}=(gKg^{-1})(gNg^{-1})=K'N.</span></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.14"><a href="#q-1.1.14"><span class="number">1.1 (14)</span> Groups of prime order</a></h3>
+<p>Is a group of prime order necessarily solvable?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>Every nonidentity element has order equal to the prime order of the group. The group is therefore cyclic, hence abelian and solvable.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.1.15"><a href="#q-1.1.15"><span class="number">1.1 (15)</span> Composition factors</a></h3>
+<p>Do the Jordan–Hölder factors determine a group up to isomorphism?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Both <span class="tex">\mathbb Z/4\mathbb Z</span> and <span class="tex">\mathbb Z/2\mathbb Z\times\mathbb Z/2\mathbb Z</span> have two composition factors isomorphic to <span class="tex">\mathbb Z/2\mathbb Z</span>. Only the first group has an element of order four.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+</section>
+<section class="chapter hw-group" id="s-2"><h2><a href="#s-2"><span class="number">1.2</span> Warm-up questions</a></h2>
+<div class="exercise">
+<h3 id="q-1.2.1"><a href="#q-1.2.1"><span class="number">1.2.1</span> Arithmetic in a quadratic field</a></h3>
+<p>Let <span class="tex">G=\{a+b\sqrt2:a,b\in\mathbb Q\}</span>. Write <span class="tex">x=a+b\sqrt2</span> and <span class="tex">y=c+d\sqrt2</span>.</p>
+<p class="prompt" id="q-1.2.1-1"><a class="part-num" href="#q-1.2.1-1">(a)</a> Show that addition makes <span class="tex">G</span> a group.</p><details class="proof"><summary>Solution (a)</summary><div><p>We have <span class="tex">x+y=(a+c)+(b+d)\sqrt2\in G</span>. The identity is <span class="tex">0=0+0\sqrt2</span>, and <span class="tex">-x=(-a)+(-b)\sqrt2</span> also belongs to <span class="tex">G</span>. Associativity and commutativity come from <span class="tex">\mathbb R</span>, so the group is abelian.</p></div></details>
+<p class="prompt" id="q-1.2.1-2"><a class="part-num" href="#q-1.2.1-2">(b)</a> Show that the nonzero elements form a group under multiplication.</p><details class="proof"><summary>Solution (b)</summary><div><p>The product <span class="tex">xy=(ac+2bd)+(ad+bc)\sqrt2</span> belongs to <span class="tex">G</span> and is nonzero when both factors are nonzero. The identity is <span class="tex">1</span>. Rationalizing the denominator gives</p><div class="display"><span class="tex">x^{-1}=\frac{a-b\sqrt2}{a^2-2b^2}.</span></div><p>If the denominator vanished with <span class="tex">b\ne0</span>, then <span class="tex">(a/b)^2=2</span>, contradicting the irrationality of <span class="tex">\sqrt2</span>. If <span class="tex">b=0</span>, vanishing would force <span class="tex">a=0</span> as well. Thus the inverse belongs to <span class="tex">G</span>. The other laws again follow from real arithmetic.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.2"><a href="#q-1.2.2"><span class="number">1.2.2</span> Inverting a product</a></h3>
+<p>Find and prove the formula for the inverse of <span class="tex">a_1a_2\cdots a_n</span> in an arbitrary group.</p>
+<details class="proof"><summary>Solution</summary><div><p>Write <span class="tex">x=a_1\cdots a_n</span> and <span class="tex">y=a_n^{-1}\cdots a_1^{-1}</span>. In <span class="tex">xy</span>, the central pair <span class="tex">a_na_n^{-1}</span> cancels, then <span class="tex">a_{n-1}a_{n-1}^{-1}</span> cancels, and so on. The same argument starting with <span class="tex">a_1^{-1}a_1</span> gives <span class="tex">yx=e</span>. Thus</p><div class="display"><span class="tex">(a_1\cdots a_n)^{-1}=a_n^{-1}\cdots a_1^{-1}.</span></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.3"><a href="#q-1.2.3"><span class="number">1.2.3</span> Commutators and involutions</a></h3>
+<p>Let <span class="tex">x,y</span> be elements of a group <span class="tex">G</span>.</p>
+<p class="prompt" id="q-1.2.3-1"><a class="part-num" href="#q-1.2.3-1">Part I</a> Prove the equivalence of <span class="tex">xy=yx</span>, <span class="tex">yxy^{-1}=x</span> and <span class="tex">xyx^{-1}y^{-1}=1</span>.</p><details class="proof"><summary>Solution Part I</summary><div><p>Multiplying <span class="tex">xy=yx</span> on the right by <span class="tex">y^{-1}</span> gives <span class="tex">x=yxy^{-1}</span>, and multiplying back recovers the original equation. For the third condition, use the reversible steps</p><div class="display"><span class="tex">xy=yx\iff xyx^{-1}=y\iff xyx^{-1}y^{-1}=1.</span></div></div></details>
+<p class="prompt" id="q-1.2.3-2"><a class="part-num" href="#q-1.2.3-2">Part II</a> Prove that <span class="tex">G</span> is abelian if every element squares to <span class="tex">1</span>.</p><details class="proof"><summary>Solution Part II</summary><div><p>Every element equals its inverse. Applying this first to <span class="tex">xy</span> and then to each factor gives <span class="tex">xy=(xy)^{-1}=y^{-1}x^{-1}=yx</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.4"><a href="#q-1.2.4"><span class="number">1.2.4</span> Orders in symmetric groups</a></h3>
+<p>Which element orders occur in <span class="tex">S_5</span> and in <span class="tex">S_7</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p>The order of a permutation is the least common multiple of its disjoint cycle lengths. These lengths form a partition of the degree.</p><p>For <span class="tex">S_5</span>, the partitions and the corresponding orders are</p><div class="display"><span class="tex">\begin{aligned}5&amp;\mapsto5,&amp;4+1&amp;\mapsto4,&amp;3+2&amp;\mapsto6,\\3+1+1&amp;\mapsto3,&amp;2+2+1&amp;\mapsto2,&amp;2+1+1+1&amp;\mapsto2,\\1+1+1+1+1&amp;\mapsto1.\end{aligned}</span></div><p>Thus the possible orders are</p><div class="display"><span class="tex">\{1,2,3,4,5,6\}.</span></div><p>Similarly, for <span class="tex">S_7</span> we obtain</p><div class="display"><span class="tex">\begin{aligned}7&amp;\mapsto7,&amp;6+1&amp;\mapsto6,&amp;5+2&amp;\mapsto10,\\5+1+1&amp;\mapsto5,&amp;4+3&amp;\mapsto12,&amp;4+2+1&amp;\mapsto4,\\3+2+1+1&amp;\mapsto6,&amp;3+1+1+1+1&amp;\mapsto3,\\2+2+2+1&amp;\mapsto2,&amp;1+\cdots+1&amp;\mapsto1.\end{aligned}</span></div><p>Hence the possible orders are</p><div class="display"><span class="tex">\{1,2,3,4,5,6,7,10,12\}.</span></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.5"><a href="#q-1.2.5"><span class="number">1.2.5</span> The squaring map</a></h3>
+<p>Prove that <span class="tex">g\mapsto g^2</span> is a homomorphism precisely when <span class="tex">G</span> is abelian.</p>
+<details class="proof"><summary>Solution</summary><div><p>If the factors commute, <span class="tex">(xy)^2=xyxy=x^2y^2</span>. Conversely, the homomorphism property gives <span class="tex">xyxy=xxyy</span>. Cancel the first <span class="tex">x</span> on the left and the last <span class="tex">y</span> on the right to obtain <span class="tex">yx=xy</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.6"><a href="#q-1.2.6"><span class="number">1.2.6</span> Reflections and closure</a></h3>
+<p>In <span class="tex">D_{2n}</span> with <span class="tex">n\ge3</span>, show that <span class="tex">X=\{x:x^2=1\}</span> fails to be a subgroup.</p>
+<details class="proof"><summary>Solution</summary><div><p>Write <span class="tex">r</span> for a rotation of order <span class="tex">n</span> and <span class="tex">s</span> for a reflection. From <span class="tex">srs=r^{-1}</span> we get <span class="tex">(sr^i)^2=r^{-i}r^i=1</span>, so every reflection lies in <span class="tex">X</span>. In particular <span class="tex">s,sr\in X</span>, but <span class="tex">s(sr)=r</span> has order <span class="tex">n\ge3</span>. The set fails closure under products.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.7"><a href="#q-1.2.7"><span class="number">1.2.7</span> Inversion as an automorphism</a></h3>
+<p>When does inversion give an isomorphism from <span class="tex">G</span> to itself?</p>
+<details class="proof"><summary>Solution</summary><div><p>In an abelian group, <span class="tex">(xy)^{-1}=y^{-1}x^{-1}=x^{-1}y^{-1}</span>. Inversion is then a homomorphism, and it is bijective because it is its own inverse.</p><p>Conversely, if inversion preserves products then <span class="tex">x^{-1}y^{-1}=(xy)^{-1}=y^{-1}x^{-1}</span>. Taking inverses gives <span class="tex">yx=xy</span>. Thus the criterion is precisely that <span class="tex">G</span> be abelian.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.8"><a href="#q-1.2.8"><span class="number">1.2.8</span> Subgroups of a given order</a></h3>
+<p>For a cyclic group <span class="tex">G</span> of order <span class="tex">n</span> and a positive divisor <span class="tex">k</span> of <span class="tex">n</span>, prove existence and uniqueness of a subgroup of order <span class="tex">k</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Write <span class="tex">G=\langle a\rangle</span>. The subgroup <span class="tex">H=\langle a^{n/k}\rangle</span> has order <span class="tex">n/\gcd(n,n/k)=k</span>.</p><p>Any subgroup <span class="tex">L</span> of order <span class="tex">k</span> is cyclic, say <span class="tex">L=\langle a^m\rangle</span>. Since <span class="tex">k=n/\gcd(n,m)</span>, we have <span class="tex">\gcd(n,m)=n/k</span>. It follows that <span class="tex">\langle a^m\rangle=\langle a^{n/k}\rangle=H</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.9"><a href="#q-1.2.9"><span class="number">1.2.9</span> A quotient of the octagon group</a></h3>
+<p>Take <span class="tex">G=D_{16}=\langle r,s\mid r^8=s^2=1,\ srs=r^{-1}\rangle</span>. Put <span class="tex">N=\langle r^4\rangle</span> and write <span class="tex">\bar G=G/N</span>.</p>
+<p class="prompt" id="q-1.2.9-1"><a class="part-num" href="#q-1.2.9-1">(1)</a> Prove normality of <span class="tex">N</span> and compute the order of <span class="tex">\bar G</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>The rotation <span class="tex">r</span> commutes with <span class="tex">r^4</span>, and <span class="tex">sr^4s^{-1}=r^{-4}=r^4</span>. Thus both generators normalize <span class="tex">N</span>. Since <span class="tex">|N|=2</span>, we get <span class="tex">|\bar G|=16/2=8</span>.</p></div></details>
+<p class="prompt" id="q-1.2.9-2"><a class="part-num" href="#q-1.2.9-2">(2)</a> List the elements in the form <span class="tex">\bar s^a\bar r^b</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>Reduce <span class="tex">a</span> modulo <span class="tex">2</span> and <span class="tex">b</span> modulo <span class="tex">4</span>. The eight possibilities exhaust the quotient, hence are distinct.</p><div class="display"><span class="tex">1,\ \bar r,\ \bar r^2,\ \bar r^3,\ \bar s,\ \bar s\bar r,\ \bar s\bar r^2,\ \bar s\bar r^3.</span></div></div></details>
+<p class="prompt" id="q-1.2.9-3"><a class="part-num" href="#q-1.2.9-3">(3)</a> Construct an isomorphism onto <span class="tex">D_8</span>.</p><details class="proof"><summary>Solution (3)</summary><div><p>Let <span class="tex">\rho,\sigma</span> be a quarter-turn and a reflection of a square. Send <span class="tex">\bar s^a\bar r^b</span> to <span class="tex">\sigma^a\rho^b</span>. Both pairs of generators satisfy the same multiplication rules, including <span class="tex">\bar s\bar r\bar s=\bar r^{-1}</span>. The map is onto, and both groups have order eight.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.10"><a href="#q-1.2.10"><span class="number">1.2.10</span> Upper triangular matrices</a></h3>
+<p>Over a field <span class="tex">F</span>, let <span class="tex">G</span> consist of all <span class="tex">g=\begin{pmatrix}a&amp;b\\0&amp;d\end{pmatrix}</span> with <span class="tex">ad\ne0</span>. Put <span class="tex">N=\{u(x):x\in F\}</span> where <span class="tex">u(x)=\begin{pmatrix}1&amp;x\\0&amp;1\end{pmatrix}</span>.</p>
+<p class="prompt" id="q-1.2.10-1"><a class="part-num" href="#q-1.2.10-1">(1)</a> Show that <span class="tex">N</span> is normal in <span class="tex">G</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>First, <span class="tex">u(x)u(y)=u(x+y)</span>, so <span class="tex">N</span> is a subgroup. Direct multiplication gives</p><div class="display"><span class="tex">g^{-1}=\begin{pmatrix}a^{-1}&amp;-b/(ad)\\0&amp;d^{-1}\end{pmatrix},\qquad gu(x)g^{-1}=u(ax/d).</span></div><p>Thus conjugation by any <span class="tex">g\in G</span> preserves <span class="tex">N</span>.</p></div></details>
+<p class="prompt" id="q-1.2.10-2"><a class="part-num" href="#q-1.2.10-2">(2)</a> Find a representative in <span class="tex">G</span> for every coset of <span class="tex">N</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>Set <span class="tex">D=\operatorname{diag}(a,d)</span>. Since <span class="tex">D^{-1}g=u(b/a)</span> belongs to <span class="tex">N</span>, we have <span class="tex">gN=DN</span>. Two diagonal representatives of one coset differ by a diagonal element of <span class="tex">N</span>, necessarily <span class="tex">I</span>. Thus the diagonal representative is unique.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.11"><a href="#q-1.2.11"><span class="number">1.2.11</span> A product of infinite order</a></h3>
+<p>In <span class="tex">\mathrm{SL}_2(\mathbb Q)</span>, compute the orders of <span class="tex">a,b</span> and <span class="tex">ab</span> for</p><div class="display"><span class="tex">a=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix},\qquad b=\begin{pmatrix}0&amp;1\\-1&amp;-1\end{pmatrix}.</span></div>
+<details class="proof"><summary>Solution</summary><div><p>Since <span class="tex">a^2=-I</span> and <span class="tex">a^4=I</span>, the order of <span class="tex">a</span> is four. Also</p><div class="display"><span class="tex">b^2=\begin{pmatrix}-1&amp;-1\\1&amp;0\end{pmatrix},\qquad b^3=I.</span></div><p>As <span class="tex">b\ne I</span>, its order is three. On the other hand,</p><div class="display"><span class="tex">ab=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix},\qquad (ab)^n=\begin{pmatrix}1&amp;n\\0&amp;1\end{pmatrix}.</span></div><p>Over <span class="tex">\mathbb Q</span> this equals <span class="tex">I</span> only for <span class="tex">n=0</span>. Hence <span class="tex">ab</span> has infinite order.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.12"><a href="#q-1.2.12"><span class="number">1.2.12</span> Intersections and coprime orders</a></h3>
+<p>Show that finite subgroups <span class="tex">H,K\le G</span> of coprime orders have trivial intersection.</p>
+<details class="proof"><summary>Solution</summary><div><p>The intersection is a subgroup of both <span class="tex">H</span> and <span class="tex">K</span>. By Lagrange’s theorem its order divides each of <span class="tex">|H|</span> and <span class="tex">|K|</span>, so it divides their greatest common divisor, <span class="tex">1</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.13"><a href="#q-1.2.13"><span class="number">1.2.13</span> Multiplicativity of index</a></h3>
+<p>For <span class="tex">H\le K\le G</span>, prove <span class="tex">[G:H]=[G:K][K:H]</span> without a finiteness assumption.</p>
+<details class="proof"><summary>Solution</summary><div><p>Each left coset <span class="tex">gK</span> is the disjoint union of the sets <span class="tex">gkH</span>, one for each left coset <span class="tex">kH</span> in <span class="tex">K</span>. Thus each of the <span class="tex">[G:K]</span> pieces splits into exactly <span class="tex">[K:H]</span> smaller pieces.</p><p>For finite cardinalities this is the usual multiplication formula. For infinite cardinalities the same argument gives a bijection.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.14"><a href="#q-1.2.14"><span class="number">1.2.14</span> Quotients of direct products</a></h3>
+<p>If <span class="tex">C\trianglelefteq A</span> and <span class="tex">D\trianglelefteq B</span>, prove normality of <span class="tex">C\times D</span> in <span class="tex">A\times B</span> and identify the quotient.</p>
+<details class="proof"><summary>Solution</summary><div><p>Conjugation acts coordinatewise, so <span class="tex">(a,b)(c,d)(a,b)^{-1}=(aca^{-1},bdb^{-1})</span> belongs to <span class="tex">C\times D</span> for <span class="tex">c\in C,d\in D</span>.</p><p>The homomorphism <span class="tex">(a,b)\mapsto(aC,bD)</span> is surjective onto <span class="tex">(A/C)\times(B/D)</span> with kernel <span class="tex">C\times D</span>. The first isomorphism theorem gives</p><div class="display"><span class="tex">(A\times B)/(C\times D)\cong (A/C)\times(B/D).</span></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.2.15"><a href="#q-1.2.15"><span class="number">1.2.15</span> A matrix model of the dihedral group</a></h3>
+<p>Let <span class="tex">\zeta=e^{2\pi i/n}</span> and put</p><div class="display"><span class="tex">A=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\qquad B=\begin{pmatrix}\zeta&amp;0\\0&amp;\zeta^{-1}\end{pmatrix}.</span></div><p>Prove that <span class="tex">B^k</span> and <span class="tex">AB^k</span> for <span class="tex">0\le k&lt;n</span> form a group isomorphic to <span class="tex">D_{2n}</span>.</p><div class="annotation"><strong>Note on the problem sheet</strong><p>The sheet prints <span class="tex">\zeta</span> in both diagonal entries. That would make <span class="tex">B</span> scalar and the group abelian. The Chinese solution uses <span class="tex">\zeta^{-1}</span> in the lower right, as shown here.</p></div>
+<details class="proof"><summary>Solution</summary><div><p>Clearly <span class="tex">A^2=B^n=I</span>. Conjugation by <span class="tex">A</span> exchanges the diagonal entries, giving</p><div class="display"><span class="tex">ABA=\begin{pmatrix}\zeta^{-1}&amp;0\\0&amp;\zeta\end{pmatrix}=B^{-1}.</span></div><p>These relations reduce every word in <span class="tex">A,B</span> and their inverses to <span class="tex">B^k</span> or <span class="tex">AB^k</span>. The <span class="tex">n</span> powers of <span class="tex">B</span> are distinct, and the <span class="tex">n</span> matrices <span class="tex">AB^k</span> are distinct and off-diagonal. Thus the displayed set is the generated subgroup and has <span class="tex">2n</span> elements.</p><p>Sending the rotation <span class="tex">r</span> to <span class="tex">B</span> and the reflection <span class="tex">s</span> to <span class="tex">A</span> defines a surjection from <span class="tex">D_{2n}</span> onto this subgroup. Equality of orders makes it an isomorphism.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+</section>
+<section class="chapter hw-group" id="s-3"><h2><a href="#s-3"><span class="number">1.3</span> Standard questions</a></h2>
+<div class="exercise">
+<h3 id="q-1.3.1"><a href="#q-1.3.1"><span class="number">1.3.1</span> Orders of conjugate elements</a></h3>
+<p>Show that conjugation preserves order, and use this to compare the orders of <span class="tex">ab</span> and <span class="tex">ba</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>For every integer <span class="tex">n</span> we have <span class="tex">(gxg^{-1})^n=gx^ng^{-1}</span>. Consequently <span class="tex">(gxg^{-1})^n=e</span> exactly when <span class="tex">x^n=e</span>. The two elements have the same order, including when that order is infinite.</p><p>Take <span class="tex">x=ab</span> and <span class="tex">g=a^{-1}</span>. Then <span class="tex">gxg^{-1}=a^{-1}(ab)a=ba</span>, so <span class="tex">|ab|=|ba|</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.2"><a href="#q-1.3.2"><span class="number">1.3.2</span> Homomorphisms into a dihedral group</a></h3>
+<p>Classify the homomorphisms <span class="tex">\mathbb Z/n\mathbb Z\to D_{2m}</span> for <span class="tex">n,m&gt;2</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>The image <span class="tex">u</span> of <span class="tex">\bar1</span> determines the whole map by <span class="tex">\varphi(\bar j)=u^j</span>. This is well defined precisely when <span class="tex">u^n=e</span>. Write <span class="tex">r</span> for a rotation of order <span class="tex">m</span> and <span class="tex">s</span> for a reflection. There are two possibilities, with <span class="tex">0\le k&lt;m</span> in both.</p><p>For a rotation <span class="tex">u=r^k</span>, we need <span class="tex">m\mid kn</span>, equivalently <span class="tex">m/\gcd(m,k)\mid n</span>. Each such <span class="tex">k</span> works.</p><p>For a reflection <span class="tex">u=sr^k</span>, the order is two. All <span class="tex">m</span> choices work when <span class="tex">n</span> is even, and none work when <span class="tex">n</span> is odd. These exhaust the group.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.3"><a href="#q-1.3.3"><span class="number">1.3.3</span> Two generators for the symmetric group</a></h3>
+<p>Show that a transposition <span class="tex">(12)</span> together with <span class="tex">c=(1\,2\,\ldots\,n)</span> generates <span class="tex">S_n</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Conjugation by a power of the long cycle shifts both entries. For <span class="tex">0\le k\le n-2</span> we get</p><div class="display"><span class="tex">c^k(12)c^{-k}=(k+1,\ k+2).</span></div><p>Thus all adjacent transpositions lie in <span class="tex">\langle(12),c\rangle</span>. Adjacent transpositions generate <span class="tex">S_n</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.4"><a href="#q-1.3.4"><span class="number">1.3.4</span> Counting involutions</a></h3>
+<p>Describe the cycle structure of elements of order two in <span class="tex">S_n</span>. How many are there in <span class="tex">S_6</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p>Every cycle length must divide two, so the nontrivial cycles are disjoint transpositions. Conversely, a nonempty product of disjoint transpositions squares to the identity because the factors commute, and it moves at least two points.</p><p>In <span class="tex">S_6</span>, one transposition gives <span class="tex">\binom62=15</span> choices. For two, choose four points and one of their three pairings, giving <span class="tex">3\binom64=45</span>. Three transpositions give <span class="tex">6!/(2^3\,3!)=15</span> perfect matchings. The total is <span class="tex">15+45+15=75</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.5"><a href="#q-1.3.5"><span class="number">1.3.5</span> The square and the quaternions</a></h3>
+<p>Distinguish <span class="tex">D_8</span> from <span class="tex">Q_8</span> up to isomorphism.</p>
+<details class="proof"><summary>Solution</summary><div><p>In the symmetry group of the square, the half-turn <span class="tex">r^2</span> and the four reflections <span class="tex">s,sr,sr^2,sr^3</span> have order two. In <span class="tex">Q_8=\{\pm1,\pm i,\pm j,\pm k\}</span> only <span class="tex">-1</span> has order two. An isomorphism preserves element orders, so the counts rule out an isomorphism.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.6"><a href="#q-1.3.6"><span class="number">1.3.6</span> Subgroups and quotients of cyclic groups</a></h3>
+<p>If <span class="tex">G=\langle a\rangle</span>, prove that its subgroups and quotients are cyclic.</p>
+<details class="proof"><summary>Solution</summary><div><p>The trivial subgroup is cyclic. For any other subgroup <span class="tex">H</span>, choose the least positive <span class="tex">m</span> with <span class="tex">a^m\in H</span>. Given <span class="tex">a^k\in H</span>, write <span class="tex">k=qm+r</span> with <span class="tex">0\le r&lt;m</span>. Then <span class="tex">a^r=a^k(a^m)^{-q}\in H</span>, which forces <span class="tex">r=0</span> by minimality. Hence <span class="tex">H=\langle a^m\rangle</span>.</p><p>All subgroups of <span class="tex">G</span> are normal because <span class="tex">G</span> is abelian. In any quotient <span class="tex">G/N</span>, every coset has the form <span class="tex">a^kN=(aN)^k</span>, so <span class="tex">aN</span> generates the quotient.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.7"><a href="#q-1.3.7"><span class="number">1.3.7</span> The opposite group</a></h3>
+<p>On the set underlying <span class="tex">G</span>, use the reversed product <span class="tex">a\star b=ba</span>. Denote this structure by <span class="tex">G^{\mathrm{op}}</span>.</p>
+<p class="prompt" id="q-1.3.7-1"><a class="part-num" href="#q-1.3.7-1">Group law</a> Check the group axioms for the reversed product.</p><details class="proof"><summary>Solution Group law</summary><div><p>Associativity follows from</p><div class="display"><span class="tex">(a\star b)\star c=c(ba)=(cb)a=a\star(b\star c).</span></div><p>The identity stays <span class="tex">e</span>, since <span class="tex">a\star e=ea=a=ae=e\star a</span>. The inverse of <span class="tex">a</span> stays <span class="tex">a^{-1}</span>, since both <span class="tex">a\star a^{-1}</span> and <span class="tex">a^{-1}\star a</span> equal <span class="tex">e</span>.</p></div></details>
+<p class="prompt" id="q-1.3.7-2"><a class="part-num" href="#q-1.3.7-2">Isomorphism</a> Construct an isomorphism <span class="tex">G\to G^{\mathrm{op}}</span>.</p><details class="proof"><summary>Solution Isomorphism</summary><div><p>The map <span class="tex">\phi(a)=a^{-1}</span> is a bijection. It preserves the two product laws because</p><div class="display"><span class="tex">\phi(ab)=b^{-1}a^{-1}=\phi(a)\star\phi(b).</span></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.8"><a href="#q-1.3.8"><span class="number">1.3.8</span> Inverse images of subgroups</a></h3>
+<p>Fix a homomorphism <span class="tex">\varphi:G\to H</span> and a subgroup <span class="tex">K\le H</span>.</p>
+<p class="prompt" id="q-1.3.8-1"><a class="part-num" href="#q-1.3.8-1">(1)</a> Prove that <span class="tex">\varphi^{-1}(K)</span> is a subgroup.</p><details class="proof"><summary>Solution (1)</summary><div><p>If <span class="tex">x,y</span> belong to it, then <span class="tex">\varphi(xy^{-1})=\varphi(x)\varphi(y)^{-1}\in K</span>. The subgroup test applies.</p></div></details>
+<p class="prompt" id="q-1.3.8-2"><a class="part-num" href="#q-1.3.8-2">(2)</a> Show that the inverse image of <span class="tex">E\trianglelefteq H</span> is normal in <span class="tex">G</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>For <span class="tex">x\in\varphi^{-1}(E)</span> and <span class="tex">g\in G</span>, normality gives <span class="tex">\varphi(gxg^{-1})=\varphi(g)\varphi(x)\varphi(g)^{-1}\in E</span>. Thus the inverse image is stable under conjugation.</p></div></details>
+<p class="prompt" id="q-1.3.8-3"><a class="part-num" href="#q-1.3.8-3">(3)</a> For finite <span class="tex">G</span>, express <span class="tex">|\varphi^{-1}(K)|</span> in terms of the kernel and the image.</p><details class="proof"><summary>Solution (3)</summary><div><p>Both <span class="tex">\varphi^{-1}(K)</span> and <span class="tex">\ker\varphi</span> lie in the finite set <span class="tex">G</span>, while <span class="tex">\varphi(G)\cap K</span> lies in the finite image <span class="tex">\varphi(G)</span>. Restriction gives a surjection <span class="tex">\varphi^{-1}(K)\to\varphi(G)\cap K</span> with kernel <span class="tex">\ker\varphi</span>. By the first isomorphism theorem,</p><div class="display"><span class="tex">|\varphi^{-1}(K)|=|\ker\varphi|\,|\varphi(G)\cap K|.</span></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.9"><a href="#q-1.3.9"><span class="number">1.3.9</span> A quotient of two cyclic groups of order four</a></h3>
+<p>Let <span class="tex">G=C_4\times C_4</span>, with generators <span class="tex">x,y</span> of the two factors. Set <span class="tex">\bar G=G/\langle x^2y^2\rangle</span>.</p>
+<p class="prompt" id="q-1.3.9-1"><a class="part-num" href="#q-1.3.9-1">(1)</a> Compute <span class="tex">|\bar G|</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>The element <span class="tex">x^2y^2</span> is nontrivial and squares to <span class="tex">1</span>. Its subgroup has order two, giving <span class="tex">|\bar G|=16/2=8</span>.</p></div></details>
+<p class="prompt" id="q-1.3.9-2"><a class="part-num" href="#q-1.3.9-2">(2)</a> List the elements as products of powers of <span class="tex">\bar x,\bar y</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>From <span class="tex">\bar x^2\bar y^2=1</span> we obtain <span class="tex">\bar y^2=\bar x^{-2}=\bar x^2</span>. It suffices to take <span class="tex">0\le a&lt;4</span> and <span class="tex">0\le b&lt;2</span> in <span class="tex">\bar x^a\bar y^b</span>. The eight resulting elements are</p><div class="display"><span class="tex">1,\ \bar x,\ \bar x^2,\ \bar x^3,\ \bar y,\ \bar x\bar y,\ \bar x^2\bar y,\ \bar x^3\bar y.</span></div></div></details>
+<p class="prompt" id="q-1.3.9-3"><a class="part-num" href="#q-1.3.9-3">(3)</a> Determine the order of each element in that list.</p><details class="proof"><summary>Solution (3)</summary><div><p>The group is abelian, so <span class="tex">(\bar x^a\bar y^b)^2=\bar x^{2a+2b}</span>. In the order listed above the element orders are</p><div class="display"><span class="tex">1,\quad 4,\quad 2,\quad 4,\quad 4,\quad 2,\quad 4,\quad 2.</span></div></div></details>
+<p class="prompt" id="q-1.3.9-4"><a class="part-num" href="#q-1.3.9-4">(4)</a> Give an explicit isomorphism to <span class="tex">\mathbb Z/4\mathbb Z\times\mathbb Z/2\mathbb Z</span>.</p><details class="proof"><summary>Solution (4)</summary><div><p>Send <span class="tex">\bar x</span> to <span class="tex">(1,0)</span> and <span class="tex">\bar y</span> to <span class="tex">(1,1)</span>. Both images are killed by four, they commute, and <span class="tex">2(1,0)+2(1,1)=(0,0)</span>. Thus the map respects all relations. The images <span class="tex">\Phi(\bar x)=(1,0)</span> and <span class="tex">\Phi(\bar x\bar y)=(2,1)</span> generate the target. Both groups have order eight.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.10"><a href="#q-1.3.10"><span class="number">1.3.10</span> When conjugate subgroups are nested</a></h3>
+<p>For finite <span class="tex">N\le G</span>, prove that <span class="tex">gNg^{-1}\subseteq N</span> is equivalent to equality. What can go wrong for infinite <span class="tex">N</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p>Conjugation is a bijection from <span class="tex">N</span> onto <span class="tex">gNg^{-1}</span>. For finite <span class="tex">N</span>, a subset with this same cardinality equals <span class="tex">N</span>. The reverse implication is immediate.</p><p>For the infinite case take the real affine group and its subgroup of integer translations,</p><div class="display"><span class="tex">G=\left\{\begin{pmatrix}a&amp;b\\0&amp;1\end{pmatrix}:a&gt;0,\ b\in\mathbb R\right\},\qquad N=\{u(n):n\in\mathbb Z\},</span></div><p>where <span class="tex">u(n)=\begin{pmatrix}1&amp;n\\0&amp;1\end{pmatrix}</span>. With <span class="tex">g=\operatorname{diag}(2,1)</span> we have <span class="tex">gu(n)g^{-1}=u(2n)</span>. Thus <span class="tex">gNg^{-1}</span> consists of the even translations and omits <span class="tex">u(1)</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.11"><a href="#q-1.3.11"><span class="number">1.3.11</span> Dihedral quotients</a></h3>
+<p>Let <span class="tex">D_{2n}=\langle r,s\mid r^n=s^2=1,\ srs=r^{-1}\rangle</span> and let <span class="tex">k</span> be a positive divisor of <span class="tex">n</span>.</p>
+<p class="prompt" id="q-1.3.11-1"><a class="part-num" href="#q-1.3.11-1">(1)</a> Prove that <span class="tex">N=\langle r^k\rangle</span> is normal.</p><details class="proof"><summary>Solution (1)</summary><div><p>Conjugating <span class="tex">r^k</span> by <span class="tex">r</span> fixes it, while conjugating by <span class="tex">s</span> sends it to <span class="tex">r^{-k}</span>. Both elements generate <span class="tex">N</span>, and <span class="tex">r,s</span> generate the ambient group.</p></div></details>
+<p class="prompt" id="q-1.3.11-2"><a class="part-num" href="#q-1.3.11-2">(2)</a> Identify the quotient with <span class="tex">D_{2k}</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>In the quotient, <span class="tex">\bar r^k=\bar s^2=1</span> and <span class="tex">\bar s\bar r\bar s=\bar r^{-1}</span>. Sending the standard generators of <span class="tex">D_{2k}</span> to <span class="tex">\bar r,\bar s</span> therefore gives a surjection. Since <span class="tex">|N|=n/k</span>, the quotient has order <span class="tex">2n/(n/k)=2k</span>, proving the claim.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.12"><a href="#q-1.3.12"><span class="number">1.3.12</span> Subgroups of index two</a></h3>
+<p>Why is any subgroup <span class="tex">H\le G</span> with <span class="tex">[G:H]=2</span> normal?</p>
+<details class="proof"><summary>Solution</summary><div><p>The left cosets are <span class="tex">H</span> and <span class="tex">G\setminus H</span>. These are also the right cosets. For <span class="tex">g\in H</span>, both <span class="tex">gH</span> and <span class="tex">Hg</span> equal <span class="tex">H</span>, and for <span class="tex">g\notin H</span> both equal its complement. Thus <span class="tex">gH=Hg</span> for every <span class="tex">g</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.13"><a href="#q-1.3.13"><span class="number">1.3.13</span> Intersections in a quotient</a></h3>
+<p>Suppose <span class="tex">H_1,H_2\le G</span> and <span class="tex">N\trianglelefteq G</span> lies in both. Identify the intersection of <span class="tex">H_1/N</span> and <span class="tex">H_2/N</span> inside <span class="tex">G/N</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Because <span class="tex">N\le H_i</span>, a coset <span class="tex">hN</span> lies in <span class="tex">H_i/N</span> exactly when <span class="tex">h\in H_i</span>. Membership in both is therefore equivalent to <span class="tex">h\in H_1\cap H_2</span>. Thus we have equality inside <span class="tex">G/N</span>.</p><div class="display"><span class="tex">(H_1/N)\cap(H_2/N)=(H_1\cap H_2)/N.</span></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.14"><a href="#q-1.3.14"><span class="number">1.3.14</span> The size of a double coset</a></h3>
+<p>For <span class="tex">H,K\le G</span> with <span class="tex">G</span> finite and <span class="tex">a\in G</span>, show that <span class="tex">|HaK|=|H|[K:a^{-1}Ha\cap K]</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Consider the surjection <span class="tex">(h,k)\mapsto hak</span> from <span class="tex">H\times K</span> onto <span class="tex">HaK</span>. Fix <span class="tex">h_1ak_1</span> in its image. We have</p><div class="display"><span class="tex">h_1ak_1=h_2ak_2\iff h_2^{-1}h_1=a k_2k_1^{-1}a^{-1}.</span></div><p>Thus <span class="tex">k_2k_1^{-1}</span> belongs to <span class="tex">L=a^{-1}Ha\cap K</span>. Every fiber has size <span class="tex">|L|</span>, so</p><div class="display"><span class="tex">|HaK|=\frac{|H||K|}{|L|}=|H|[K:L].</span></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.15"><a href="#q-1.3.15"><span class="number">1.3.15</span> Recovering a subgroup from a product</a></h3>
+<p>Let <span class="tex">H\le K\le G</span> and <span class="tex">N\le G</span>. Deduce <span class="tex">H=K</span> from <span class="tex">H\cap N=K\cap N</span> and <span class="tex">HN=KN</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Take <span class="tex">k\in K</span>. Since <span class="tex">k\in KN=HN</span>, write <span class="tex">k=hn</span> with <span class="tex">h\in H</span> and <span class="tex">n\in N</span>. Then <span class="tex">n=h^{-1}k\in K\cap N=H\cap N</span>, so <span class="tex">n\in H</span>. Hence <span class="tex">k\in H</span>, proving the reverse inclusion.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.16"><a href="#q-1.3.16"><span class="number">1.3.16</span> Bounds on the index of an intersection</a></h3>
+<p>Suppose <span class="tex">[G:H]=m</span> and <span class="tex">[G:K]=n</span> are finite. Bound <span class="tex">[G:H\cap K]</span> between <span class="tex">\operatorname{lcm}(m,n)</span> and <span class="tex">mn</span>, and determine it when <span class="tex">m,n</span> are coprime.</p>
+<details class="proof"><summary>Solution</summary><div><p>Map the left coset <span class="tex">g(H\cap K)</span> to <span class="tex">(gH,gK)</span>. Two representatives give the same pair exactly when <span class="tex">g^{-1}g'</span> belongs to both <span class="tex">H</span> and <span class="tex">K</span>. This gives a well-defined injection of coset sets and proves the upper bound <span class="tex">mn</span>.</p><p>By multiplicativity of index,</p><div class="display"><span class="tex">[G:H\cap K]=m[H:H\cap K]=n[K:H\cap K].</span></div><p>The index is therefore a multiple of <span class="tex">\operatorname{lcm}(m,n)</span>, giving the lower bound. If <span class="tex">\gcd(m,n)=1</span>, the two bounds agree and the index equals <span class="tex">mn</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.17"><a href="#q-1.3.17"><span class="number">1.3.17</span> Two solvable quotients</a></h3>
+<p>Suppose <span class="tex">H,K\trianglelefteq G</span> and the quotients by <span class="tex">H</span> and by <span class="tex">K</span> are solvable. Prove that <span class="tex">G/(H\cap K)</span> is solvable.</p>
+<details class="proof"><summary>Solution</summary><div><p>The map from the preceding problem now preserves multiplication, giving an injective homomorphism</p><div class="display"><span class="tex">G/(H\cap K)\longrightarrow G/H\times G/K,\qquad g(H\cap K)\longmapsto(gH,gK).</span></div><p>Its kernel is trivial since both coordinates are trivial precisely for <span class="tex">g\in H\cap K</span>. The product of two solvable groups is solvable, as is every subgroup of a solvable group. This proves the assertion.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.18"><a href="#q-1.3.18"><span class="number">1.3.18</span> Products of all elements and Wilson’s theorem</a></h3>
+<p>Let <span class="tex">G=\{a_1,\ldots,a_n\}</span> be a finite abelian group, written multiplicatively. Set <span class="tex">P=a_1\cdots a_n</span>.</p>
+<p class="prompt" id="q-1.3.18-1"><a class="part-num" href="#q-1.3.18-1">(1)</a> Prove <span class="tex">P^2=e</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>Pair each element different from its inverse with that inverse. Commutativity allows us to cancel all these pairs. The remaining elements satisfy <span class="tex">x=x^{-1}</span>, so each squares to <span class="tex">e</span> and their product does too.</p></div></details>
+<p class="prompt" id="q-1.3.18-2"><a class="part-num" href="#q-1.3.18-2">(2)</a> Show that <span class="tex">P=e</span> if the number of elements of order two is zero or greater than one.</p><details class="proof"><summary>Solution (2)</summary><div><p>If there are none, only <span class="tex">e</span> remains. Otherwise the self-inverse elements form the elementary abelian subgroup <span class="tex">A=\{x:x^2=e\}\cong(\mathbb Z/2\mathbb Z)^r</span>. More than one involution implies <span class="tex">r\ge2</span>. In each coordinate, <span class="tex">1</span> occurs <span class="tex">2^{r-1}</span> times, an even number. The sum in each coordinate is zero, so the product in <span class="tex">G</span> is <span class="tex">e</span>.</p></div></details>
+<p class="prompt" id="q-1.3.18-3"><a class="part-num" href="#q-1.3.18-3">(3)</a> Compute <span class="tex">P</span> if there is a unique element <span class="tex">y</span> of order two.</p><details class="proof"><summary>Solution (3)</summary><div><p>The unpaired elements are exactly <span class="tex">e</span> and <span class="tex">y</span>, hence <span class="tex">P=ey=y</span>.</p></div></details>
+<p class="prompt" id="q-1.3.18-4"><a class="part-num" href="#q-1.3.18-4">(4)</a> Deduce Wilson’s congruence for every prime <span class="tex">p</span>.</p><details class="proof"><summary>Solution (4)</summary><div><p>For odd <span class="tex">p</span>, take <span class="tex">G=(\mathbb Z/p\mathbb Z)^\times</span>. The only roots of <span class="tex">x^2=1</span> are <span class="tex">1</span> and <span class="tex">-1</span>, so <span class="tex">-1</span> is the unique involution. Part (3) gives</p><div class="display"><span class="tex">(p-1)!\equiv-1\pmod p.</span></div><div class="annotation"><strong>Correction</strong><p>For <span class="tex">p=2</span>, the group has no involution. The congruence holds directly since <span class="tex">1\equiv-1\pmod2</span>.</p></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.3.19"><a href="#q-1.3.19"><span class="number">1.3.19</span> Solvability of a product</a></h3>
+<p>Let <span class="tex">A\le G</span> and <span class="tex">N\trianglelefteq G</span>. Prove that <span class="tex">AN</span> is solvable exactly when <span class="tex">A</span> and <span class="tex">N</span> are both solvable.</p>
+<details class="proof"><summary>Solution</summary><div><p>If <span class="tex">AN</span> is solvable then its subgroups <span class="tex">A</span> and <span class="tex">N</span> are solvable. Conversely, suppose both are solvable. Since <span class="tex">N\trianglelefteq AN</span>, the second isomorphism theorem gives</p><div class="display"><span class="tex">(AN)/N\cong A/(A\cap N).</span></div><p>This quotient is solvable as a quotient of <span class="tex">A</span>. A group with a solvable normal subgroup and solvable quotient is solvable, so <span class="tex">AN</span> is solvable.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+</section>
+<section class="chapter hw-group" id="s-4"><h2><a href="#s-4"><span class="number">1.4</span> More challenging questions</a></h2>
+<div class="exercise">
+<h3 id="q-1.4.1"><a href="#q-1.4.1"><span class="number">1.4.1</span> Subgroups of a dihedral group</a></h3>
+<p>Classify all subgroups of <span class="tex">D_{2n}=\langle r,s\mid r^n=s^2=1,\ srs=r^{-1}\rangle</span> and determine normality for odd and even <span class="tex">n</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>A subgroup consisting entirely of rotations is a subgroup of <span class="tex">\langle r\rangle</span>, hence equals <span class="tex">\langle r^d\rangle</span> for some <span class="tex">d\mid n</span>. All such subgroups are normal. Conjugation by <span class="tex">r</span> fixes <span class="tex">r^d</span>, and conjugation by <span class="tex">s</span> inverts it.</p><p>Now suppose <span class="tex">H</span> contains a reflection <span class="tex">sr^i</span>. Write <span class="tex">H\cap\langle r\rangle=\langle r^d\rangle</span>. If <span class="tex">sr^j</span> is any other reflection in <span class="tex">H</span>, then <span class="tex">(sr^j)(sr^i)=r^{i-j}\in\langle r^d\rangle</span>. Thus <span class="tex">j\equiv i\pmod d</span>. Conversely, multiplying <span class="tex">sr^i</span> by powers of <span class="tex">r^d</span> gives every such reflection. These subgroups are precisely</p><div class="display"><span class="tex">H_{d,i}=\langle r^d,sr^i\rangle,\qquad d\mid n,\quad 0\le i&lt;d.</span></div><p>Each has <span class="tex">n/d</span> rotations and <span class="tex">n/d</span> reflections. The rotation subgroup determines <span class="tex">d</span>, and the reflection class modulo <span class="tex">d</span> determines <span class="tex">i</span>.</p><p>Since <span class="tex">r(sr^i)r^{-1}=sr^{i-2}</span>, normality requires <span class="tex">d\mid2</span>. For <span class="tex">d=1</span> the subgroup is the whole group. For <span class="tex">d=2</span> both possibilities have index two and are normal.</p><p>For odd <span class="tex">n</span>, only the rotation subgroups and the whole group are normal. For even <span class="tex">n</span>, add <span class="tex">\langle r^2,s\rangle</span> and <span class="tex">\langle r^2,sr\rangle</span> to that list.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.4.2"><a href="#q-1.4.2"><span class="number">1.4.2</span> Common representatives for left and right cosets</a></h3>
+<p>For a subgroup <span class="tex">H</span> of a finite group <span class="tex">G</span>, find one set of representatives that meets each left coset and each right coset exactly once.</p>
+<details class="proof"><summary>Solution</summary><div><p>Let <span class="tex">A_1,\ldots,A_t</span> be the left cosets and <span class="tex">B_1,\ldots,B_t</span> the right cosets. Form a bipartite graph by joining <span class="tex">A_i</span> to <span class="tex">B_j</span> whenever their intersection is nonempty.</p><p>To check Hall’s condition, take any <span class="tex">k</span> left cosets and let <span class="tex">U</span> be their union. If they have <span class="tex">s</span> neighbors, then <span class="tex">U</span> lies in the union of these <span class="tex">s</span> right cosets. As distinct cosets on either side are disjoint,</p><div class="display"><span class="tex">k|H|=|U|\le s|H|.</span></div><p>Thus <span class="tex">s\ge k</span>, and Hall’s marriage theorem gives a perfect matching. For every matched pair choose <span class="tex">c_i\in A_i\cap B_{\sigma(i)}</span>. We have <span class="tex">A_i=c_iH</span> and <span class="tex">B_{\sigma(i)}=Hc_i</span>. The same <span class="tex">c_1,\ldots,c_t</span> therefore represent both families of cosets.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.4.3"><a href="#q-1.4.3"><span class="number">1.4.3</span> Rotations of a cube</a></h3>
+<p>Count the orientation-preserving rigid motions of a cube or a regular octahedron, and exhibit an isomorphism with <span class="tex">S_4</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>The image of a chosen top face has six possibilities. Once that image is fixed, there are four orientations of the face, each realized by a rotation. These data determine the rotation, so <span class="tex">|G|=6\cdot4=24</span>.</p><p>Label the four unoriented body diagonals of the cube <span class="tex">1,2,3,4</span>. A rotation permutes them, defining <span class="tex">\Phi:G\to S_4</span> by <span class="tex">\Phi(g)(i)=j</span> when <span class="tex">g</span> sends diagonal <span class="tex">i</span> to diagonal <span class="tex">j</span>. A rotation fixing all four diagonals must be the identity. Thus <span class="tex">\Phi</span> is injective, and equality of orders makes it an isomorphism.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.4.4"><a href="#q-1.4.4"><span class="number">1.4.4</span> The Prüfer group</a></h3>
+<p>Fix a prime <span class="tex">p</span>. Inside <span class="tex">\mathbb Q/\mathbb Z</span> consider the classes with a power of <span class="tex">p</span> as denominator,</p><div class="display"><span class="tex">P=\mathbb Z(p^\infty)=\{a/p^i+\mathbb Z:a\in\mathbb Z,\ i\ge0\}.</span></div>
+<p class="prompt" id="q-1.4.4-1"><a class="part-num" href="#q-1.4.4-1">(1)</a> Explain in one line why <span class="tex">\mathbb Z\trianglelefteq\mathbb Q</span> under addition.</p><details class="proof"><summary>Solution (1)</summary><div><p>The additive group <span class="tex">\mathbb Q</span> is abelian, so all its subgroups are normal.</p></div></details>
+<p class="prompt" id="q-1.4.4-2"><a class="part-num" href="#q-1.4.4-2">(2)</a> Prove that <span class="tex">P</span> is an infinite subgroup of <span class="tex">\mathbb Q/\mathbb Z</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>It contains zero. For <span class="tex">x=a/p^i+\mathbb Z</span> and <span class="tex">y=c/p^j+\mathbb Z</span> we have</p><div class="display"><span class="tex">x+y=\frac{ap^j+cp^i}{p^{i+j}}+\mathbb Z,\qquad -x=\frac{-a}{p^i}+\mathbb Z.</span></div><p>Both lie in <span class="tex">P</span>. The classes <span class="tex">1/p+\mathbb Z,1/p^2+\mathbb Z,\ldots</span> are pairwise distinct, proving infinitude.</p></div></details>
+<p class="prompt" id="q-1.4.4-3"><a class="part-num" href="#q-1.4.4-3">(3)</a> Show that each element has order a finite power of <span class="tex">p</span>.</p><details class="proof"><summary>Solution (3)</summary><div><p>For <span class="tex">x=a/p^i+\mathbb Z</span> we have <span class="tex">p^ix=a+\mathbb Z=0</span>. Thus the order divides <span class="tex">p^i</span> and equals <span class="tex">p^n</span> for some <span class="tex">0\le n\le i</span>.</p></div></details>
+<p class="prompt" id="q-1.4.4-4"><a class="part-num" href="#q-1.4.4-4">(4)</a> Identify <span class="tex">H_n=\{z\in P:p^nz=0\}</span> with <span class="tex">\mathbb Z/p^n\mathbb Z</span>.</p><details class="proof"><summary>Solution (4)</summary><div><p>Writing <span class="tex">z=a/p^i+\mathbb Z</span> in lowest terms, we have <span class="tex">p^nz=0\iff p^na/p^i\in\mathbb Z\iff i\le n</span>. Thus every element of <span class="tex">H_n</span> can be written with denominator <span class="tex">p^n</span>. The homomorphism</p><div class="display"><span class="tex">\mathbb Z/p^n\mathbb Z\longrightarrow H_n,\qquad \bar a\longmapsto a/p^n+\mathbb Z</span></div><p>is onto. Two numerators give the same class precisely when their difference is divisible by <span class="tex">p^n</span>, proving well-definedness and injectivity.</p></div></details>
+<p class="prompt" id="q-1.4.4-5"><a class="part-num" href="#q-1.4.4-5">(5)</a> Show that <span class="tex">P</span> is the union of the <span class="tex">H_n</span>.</p><details class="proof"><summary>Solution (5)</summary><div><p>Every <span class="tex">a/p^i+\mathbb Z</span> lies in <span class="tex">H_i</span>, and each <span class="tex">H_i</span> is contained in <span class="tex">P</span>. Thus <span class="tex">P=\bigcup_{n\ge0}H_n</span>.</p></div></details>
+<p class="prompt" id="q-1.4.4-6"><a class="part-num" href="#q-1.4.4-6">(6)</a> Prove divisibility by solving <span class="tex">ny=x</span> in <span class="tex">P</span> for every positive integer <span class="tex">n</span>.</p><details class="proof"><summary>Solution (6)</summary><div><p>Write <span class="tex">x=a/p^i+\mathbb Z</span> and <span class="tex">n=p^tm</span> with <span class="tex">\gcd(m,p)=1</span>. Since <span class="tex">m</span> is coprime to <span class="tex">p^i</span>, choose <span class="tex">b</span> with <span class="tex">mb\equiv a\pmod{p^i}</span>. Set <span class="tex">y=b/p^{i+t}+\mathbb Z</span>. Then <span class="tex">ny=mb/p^i+\mathbb Z=x</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.4.5"><a href="#q-1.4.5"><span class="number">1.4.5</span> The subgroup correspondence theorem</a></h3>
+<p>Let <span class="tex">N\trianglelefteq G</span>, <span class="tex">\bar G=G/N</span> and <span class="tex">\pi:G\to\bar G</span> be the projection. Write <span class="tex">\bar A=\pi(A)</span> and <span class="tex">\bar B=\pi(B)</span> for subgroups <span class="tex">A,B</span> containing <span class="tex">N</span>.</p>
+<p class="prompt" id="q-1.4.5-1"><a class="part-num" href="#q-1.4.5-1">Correspondence</a> Prove that subgroups containing <span class="tex">N</span> correspond bijectively to subgroups of <span class="tex">\bar G</span>.</p><details class="proof"><summary>Solution Correspondence</summary><div><p>Send <span class="tex">A</span> to <span class="tex">A/N</span> and send <span class="tex">C\le\bar G</span> to <span class="tex">\pi^{-1}(C)</span>, which contains <span class="tex">N</span>. If <span class="tex">gN=aN</span> with <span class="tex">a\in A</span>, then <span class="tex">a^{-1}g\in N\subseteq A</span>, so <span class="tex">g\in A</span>. Thus <span class="tex">\pi^{-1}(A/N)=A</span>. Surjectivity gives <span class="tex">\pi(\pi^{-1}(C))=C</span>. The maps are inverse.</p></div></details>
+<p class="prompt" id="q-1.4.5-2"><a class="part-num" href="#q-1.4.5-2">(1)</a> Prove <span class="tex">A\le B\iff\bar A\le\bar B</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>Apply <span class="tex">\pi</span> to an inclusion for the forward direction and take inverse images for the converse.</p></div></details>
+<p class="prompt" id="q-1.4.5-3"><a class="part-num" href="#q-1.4.5-3">(2)</a> For <span class="tex">A\le B</span>, prove <span class="tex">[B:A]=[\bar B:\bar A]</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>There is a natural bijection of the coset sets <span class="tex">B/A</span> and <span class="tex">(B/N)/(A/N)</span>, so <span class="tex">[B:A]=[B/N:A/N]</span>.</p></div></details>
+<p class="prompt" id="q-1.4.5-4"><a class="part-num" href="#q-1.4.5-4">(3)</a> Show that the correspondence preserves generated subgroups.</p><details class="proof"><summary>Solution (3)</summary><div><p>The image of <span class="tex">\langle A,B\rangle</span> contains <span class="tex">\bar A</span> and <span class="tex">\bar B</span>. Conversely, the inverse image of any subgroup containing both contains <span class="tex">\langle A,B\rangle</span>. By minimality, <span class="tex">\overline{\langle A,B\rangle}=\langle\bar A,\bar B\rangle</span>.</p></div></details>
+<p class="prompt" id="q-1.4.5-5"><a class="part-num" href="#q-1.4.5-5">(4)</a> Show that it preserves intersections.</p><details class="proof"><summary>Solution (4)</summary><div><p>We have <span class="tex">gN\in\bar A\cap\bar B</span> exactly when <span class="tex">g\in A</span> and <span class="tex">g\in B</span>, so <span class="tex">\bar A\cap\bar B=\overline{A\cap B}</span>.</p></div></details>
+<p class="prompt" id="q-1.4.5-6"><a class="part-num" href="#q-1.4.5-6">(5)</a> Prove <span class="tex">A\trianglelefteq G\iff\bar A\trianglelefteq\bar G</span>.</p><details class="proof"><summary>Solution (5)</summary><div><p>If <span class="tex">A</span> is normal, conjugating <span class="tex">\bar A</span> by <span class="tex">gN</span> gives <span class="tex">\pi(gAg^{-1})=\bar A</span>. Conversely, the inverse image of the normal subgroup <span class="tex">\bar A</span> is normal in <span class="tex">G</span>, and this inverse image equals <span class="tex">A</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.4.6"><a href="#q-1.4.6"><span class="number">1.4.6</span> The Klein four subgroup of the symmetric group</a></h3>
+<p>For <span class="tex">N=\{e,(12)(34),(13)(24),(14)(23)\}</span>, show that <span class="tex">N\trianglelefteq S_4</span> and <span class="tex">N\subseteq A_4</span>. Construct explicit isomorphisms <span class="tex">S_4/N\cong S_3</span> and <span class="tex">A_4/N\cong\mathbb Z/3\mathbb Z</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>The three double transpositions square to the identity, and the product of two distinct ones is the third. Together with the identity they form the Klein four group. All four elements are even. Conjugation preserves cycle type, so it permutes the three double transpositions and preserves <span class="tex">N</span>.</p><p>The quotient <span class="tex">S_4/N</span> has order <span class="tex">24/4=6</span>. It cannot be cyclic, since an element mapping to one of order six would have order divisible by six, impossible in <span class="tex">S_4</span>. The noncyclic group of order six is <span class="tex">S_3</span>. The other quotient has order <span class="tex">12/4=3</span>, hence is cyclic.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.4.7"><a href="#q-1.4.7"><span class="number">1.4.7</span> Paths in real matrix groups</a></h3>
+<p>Let <span class="tex">G\le\mathrm{GL}_n(\mathbb R)</span> with the topology inherited from <span class="tex">\mathbb R^{n\times n}</span>. A path in <span class="tex">G</span> is a continuous map <span class="tex">[0,1]\to G</span>.</p>
+<p class="prompt" id="q-1.4.7-1"><a class="part-num" href="#q-1.4.7-1">(1)</a> Given paths from <span class="tex">A</span> to <span class="tex">B</span> and from <span class="tex">C</span> to <span class="tex">D</span>, join <span class="tex">AC</span> to <span class="tex">BD</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>Write the given paths as <span class="tex">f</span> and <span class="tex">g</span>. Matrix multiplication is continuous, so <span class="tex">h(t)=f(t)g(t)</span> is a path in <span class="tex">G</span>, with <span class="tex">h(0)=AC</span> and <span class="tex">h(1)=BD</span>.</p></div></details>
+<p class="prompt" id="q-1.4.7-2"><a class="part-num" href="#q-1.4.7-2">(2)</a> Prove that the identity path component <span class="tex">G^\circ</span> is a normal subgroup.</p><details class="proof"><summary>Solution (2)</summary><div><p>The constant path gives <span class="tex">I\in G^\circ</span>. Part (1) gives closure under products, while continuity of inversion turns a path to <span class="tex">A</span> into one to <span class="tex">A^{-1}</span>. Finally, if <span class="tex">f</span> joins <span class="tex">I</span> to <span class="tex">x</span> and <span class="tex">g\in G</span>, then <span class="tex">t\mapsto gf(t)g^{-1}</span> joins <span class="tex">I</span> to <span class="tex">gxg^{-1}</span>. This proves normality.</p></div></details>
+<p class="prompt" id="q-1.4.7-3"><a class="part-num" href="#q-1.4.7-3">(3)</a> Prove that <span class="tex">\mathrm{SL}_n(\mathbb R)</span> is generated by <span class="tex">I+aE_{ij}</span> for <span class="tex">i\ne j</span>, where <span class="tex">E_{ij}</span> is the matrix unit.</p><details class="proof"><summary>Solution (3)</summary><div><p>Write <span class="tex">U_{ij}(a)=I+aE_{ij}</span>. Left multiplication adds <span class="tex">a</span> times row <span class="tex">j</span> to row <span class="tex">i</span>. This preserves the determinant, so <span class="tex">U_{ij}(a)</span> has determinant one. Its inverse is <span class="tex">U_{ij}(-a)</span>.</p><p>Start with <span class="tex">A\in\mathrm{SL}_n(\mathbb R)</span>. If the first pivot vanishes, add a row with a nonzero first entry to the first row. Such a row exists by invertibility. Clear the entries below that pivot by row additions. Repeat in the remaining block, then clear above the pivots in reverse order. This produces <span class="tex">D=\operatorname{diag}(d_1,\ldots,d_n)</span> using only row additions, so <span class="tex">\prod_i d_i=1</span>.</p><p>It remains to generate <span class="tex">D</span>. On coordinates <span class="tex">i,j</span>, with <span class="tex">c\ne0</span>, multiplication gives</p><div class="display"><span class="tex">W(c)=U_{ij}(c)U_{ji}(-c^{-1})U_{ij}(c)=\begin{pmatrix}0&amp;c\\-c^{-1}&amp;0\end{pmatrix}.</span></div><p>Consequently</p><div class="display"><span class="tex">W(c)W(-1)=\begin{pmatrix}c&amp;0\\0&amp;c^{-1}\end{pmatrix}.</span></div><p>Since <span class="tex">d_1\cdots d_n=1</span>, we can write <span class="tex">D</span> as a product of blocks of the form <span class="tex">\operatorname{diag}(c,c^{-1})</span>. Undoing the row additions expresses <span class="tex">A</span> as a product of the required generators.</p></div></details>
+<p class="prompt" id="q-1.4.7-4"><a class="part-num" href="#q-1.4.7-4">(4)</a> Deduce that <span class="tex">\mathrm{SL}_n(\mathbb R)</span> is path-connected.</p><details class="proof"><summary>Solution (4)</summary><div><p>The path <span class="tex">t\mapsto I+taE_{ij}</span> joins <span class="tex">I</span> to <span class="tex">U_{ij}(a)</span> inside <span class="tex">\mathrm{SL}_n(\mathbb R)</span>. By (3) every element is a product of these matrices. Multiplying their paths as in (1) joins the identity to that element.</p></div></details>
+<p class="prompt" id="q-1.4.7-5"><a class="part-num" href="#q-1.4.7-5">(5)</a> Determine the index of <span class="tex">\mathrm{GL}_n(\mathbb R)^\circ</span>.</p><details class="proof"><summary>Solution (5)</summary><div><p>The determinant is continuous and cannot vanish along a path of invertible matrices. Every matrix joined to <span class="tex">I</span> has positive determinant.</p><p>Conversely, if <span class="tex">\det A&gt;0</span>, put <span class="tex">c=(\det A)^{-1/n}&gt;0</span>. Then <span class="tex">cA</span> has determinant one and is joined to <span class="tex">I</span> by (4). The path <span class="tex">t\mapsto((1-t)+tc)A</span> joins <span class="tex">A</span> to <span class="tex">cA</span> through invertible matrices. Thus the identity path component is exactly the kernel of the surjective map <span class="tex">\operatorname{sgn}\circ\det</span> to <span class="tex">\{1,-1\}</span>. Its index is two.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.4.8"><a href="#q-1.4.8"><span class="number">1.4.8</span> Generators of the special linear group over the integers</a></h3>
+<p>Yau Mathematics Competition, 2011. Prove that <span class="tex">\mathrm{SL}_2(\mathbb Z)</span> is generated by</p><div class="display"><span class="tex">T=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix},\qquad S=\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}.</span></div>
+<details class="proof"><summary>Solution</summary><div><p>Let <span class="tex">A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}</span> have determinant one. The equality <span class="tex">ad-bc=1</span> implies <span class="tex">\gcd(a,c)=1</span>. On the first column, left multiplication acts by</p><div class="display"><span class="tex">T^{-k}\binom ac=\binom{a-kc}{c},\qquad S\binom ac=\binom{c}{-a}.</span></div><p>These operations perform the Euclidean algorithm, reducing the column to <span class="tex">(\pm1,0)^{\mathsf T}</span>. Thus for some <span class="tex">W\in\langle S,T\rangle</span>, the matrix <span class="tex">WA</span> is upper triangular. Its two diagonal entries have the same sign because the determinant is one.</p><p>Writing the upper right entry as <span class="tex">x</span>, the two possibilities are</p><div class="display"><span class="tex">\begin{pmatrix}1&amp;x\\0&amp;1\end{pmatrix}=T^x,\qquad \begin{pmatrix}-1&amp;x\\0&amp;-1\end{pmatrix}=S^2T^{-x}.</span></div><p>Both belong to <span class="tex">\langle S,T\rangle</span>, so <span class="tex">A=W^{-1}(WA)</span> belongs to it as well.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.4.9"><a href="#q-1.4.9"><span class="number">1.4.9</span> Products of nonabelian simple groups</a></h3>
+<p>Yau Mathematics Competition, 2014. Let <span class="tex">S,T</span> be finite nonabelian simple groups. Write <span class="tex">G=S\times T</span>, <span class="tex">S_0=S\times\{1\}</span> and <span class="tex">T_0=\{1\}\times T</span>.</p>
+<p class="prompt" id="q-1.4.9-1"><a class="part-num" href="#q-1.4.9-1">(1)</a> Prove that <span class="tex">G</span> has precisely four normal subgroups.</p><details class="proof"><summary>Solution (1)</summary><div><p>Let <span class="tex">N\trianglelefteq G</span>. The projections of <span class="tex">N</span> are normal in <span class="tex">S</span> and <span class="tex">T</span>, respectively, so each is trivial or surjective. If one projection is trivial, we get <span class="tex">1</span>, <span class="tex">S_0</span> or <span class="tex">T_0</span>.</p><p>Suppose both projections are onto. The intersection <span class="tex">N\cap S_0</span> is normal in <span class="tex">S_0</span>, hence trivial or all of <span class="tex">S_0</span>, and similarly for <span class="tex">T_0</span>. If <span class="tex">N</span> contains either factor, surjectivity of the other projection gives <span class="tex">N=G</span>. If both intersections are trivial, <span class="tex">N</span> is the graph of an isomorphism. Such a graph cannot be normal since the groups are nonabelian. The four possibilities are therefore <span class="tex">1,S_0,T_0,G</span>, all normal.</p></div></details>
+<p class="prompt" id="q-1.4.9-2"><a class="part-num" href="#q-1.4.9-2">(2)</a> If <span class="tex">S\cong T</span>, construct a maximal proper subgroup containing neither factor.</p><details class="proof"><summary>Solution (2)</summary><div><p>Fix an isomorphism <span class="tex">\varphi:S\to T</span>. Its graph <span class="tex">H=\{(s,\varphi(s)):s\in S\}</span> is proper and meets each factor trivially. If <span class="tex">H&lt;K\le G</span>, choose <span class="tex">(x,y)\in K\setminus H</span>. Then</p><div class="display"><span class="tex">(x,y)(x,\varphi(x))^{-1}=(1,t),\qquad t=y\varphi(x)^{-1}\ne1.</span></div><p>Conjugation by elements of <span class="tex">H</span> gives every <span class="tex">T</span>-conjugate of <span class="tex">t</span> in the second coordinate, since <span class="tex">\varphi</span> is onto. These generate <span class="tex">T</span> by simplicity. Hence <span class="tex">T_0\le K</span>, and multiplying by graph elements also gives <span class="tex">S_0\le K</span>. Thus <span class="tex">K=G</span>.</p></div></details>
+<p class="prompt" id="q-1.4.9-3"><a class="part-num" href="#q-1.4.9-3">(3)</a> Conversely, show that such a maximal proper subgroup forces <span class="tex">S\cong T</span>.</p><details class="proof"><summary>Solution (3)</summary><div><p>Let <span class="tex">H</span> be such a subgroup. If <span class="tex">\pi_S(H)</span> were proper, then <span class="tex">\pi_S(H)\times T</span> would be a proper subgroup containing <span class="tex">H</span> strictly, since it contains <span class="tex">T_0</span> and <span class="tex">H</span> does not. Thus both projections are onto by symmetry.</p><p>The kernel of <span class="tex">\pi_T|_H</span> is <span class="tex">H\cap S_0</span>, normal in <span class="tex">H</span>. Its image under the surjection <span class="tex">\pi_S|_H</span> is normal in <span class="tex">S</span>. Simplicity and <span class="tex">S_0\nsubseteq H</span> force this image to be trivial, hence the kernel is trivial. The same holds for <span class="tex">\pi_S|_H</span>. Both projections are isomorphisms, so <span class="tex">S\cong H\cong T</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+<div class="exercise">
+<h3 id="q-1.4.10"><a href="#q-1.4.10"><span class="number">1.4.10</span> Splitting an element into coprime parts</a></h3>
+<p>Yau Mathematics Competition, 2017. Suppose <span class="tex">g\in G</span> has finite order <span class="tex">rs</span>, where <span class="tex">r,s</span> are coprime positive integers.</p>
+<p class="prompt" id="q-1.4.10-1"><a class="part-num" href="#q-1.4.10-1">(1)</a> Find commuting <span class="tex">g_1,g_2</span> with <span class="tex">g_1g_2=g</span>, <span class="tex">g_1^r=1</span> and <span class="tex">g_2^s=1</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>By Bézout’s identity choose integers <span class="tex">a,b</span> with <span class="tex">ar+bs=1</span>. Put</p><div class="display"><span class="tex">g_1=g^{bs},\qquad g_2=g^{ar}.</span></div><p>These are powers of <span class="tex">g</span>, so they commute and their product is <span class="tex">g^{bs+ar}=g</span>. Also <span class="tex">g_1^r=(g^{rs})^b=1</span> and <span class="tex">g_2^s=(g^{rs})^a=1</span>.</p></div></details>
+<p class="prompt" id="q-1.4.10-2"><a class="part-num" href="#q-1.4.10-2">(2)</a> Prove uniqueness of the ordered pair.</p><details class="proof"><summary>Solution (2)</summary><div><p>Let <span class="tex">h_1,h_2</span> be another such pair. Since <span class="tex">h_1^r=1</span>, we have <span class="tex">h_1=h_1^{ar+bs}=h_1^{bs}</span>. Commutativity and <span class="tex">h_2^s=1</span> give</p><div class="display"><span class="tex">g^{bs}=(h_1h_2)^{bs}=h_1^{bs}h_2^{bs}=h_1.</span></div><p>Thus <span class="tex">h_1=g_1</span>. Similarly <span class="tex">h_2=g^{ar}=g_2</span>, proving uniqueness.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+</section></article><div class="sequence"><a href="../../../index.html#teaching/honor-algebra-i-2026/homework">All assignments</a><a href="../homework-2/index.html" rel="next">Homework 2 →</a></div><footer><a href="#overview">Back to top</a><a href="../../../index.html#teaching/honor-algebra-i-2026">Course page</a></footer></main></div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>

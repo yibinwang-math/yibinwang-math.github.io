@@ -1,0 +1,41 @@
+/* Small additions to the long-note reader for a series of lectures. */
+.opening{display:flow-root;margin-bottom:1.65em}
+.opening .kicker{margin-bottom:.65em}
+.reading-links,.sequence{display:flex;align-items:center;color:var(--accent);font:720 1rem/1.45 var(--ui)}
+.reading-links{margin-top:1.2em;gap:0;flex-wrap:wrap}
+.reading-links a+a{margin-left:1rem;padding-left:1rem;border-left:1px solid var(--line)}
+.sequence{align-items:baseline;gap:1.4rem;padding:1.25rem 0;border-top:1px solid var(--line);justify-content:space-between}
+.sequence a{max-width:47%;text-wrap:pretty}
+.sequence a:last-child{text-align:right}
+.sequence small{display:block;color:var(--quiet);font-size:.9rem;font-weight:580}
+.sequence a:only-child{margin-left:auto}
+nav summary span{width:auto;min-width:1.25rem;font-variant-numeric:tabular-nums}
+nav a span{color:var(--accent);flex:none}
+nav .section-start{font-weight:720}
+nav a{overflow-wrap:anywhere}
+article summary{max-width:100%}
+article summary::after{flex:none}
+article .step{margin-bottom:0}
+.step+p{margin-top:.3em}
+article figure{margin:1.6em auto;text-align:center;break-inside:avoid}
+figure img{display:block;width:100%;max-width:620px;height:auto;margin:auto}
+figcaption{margin-top:.5rem;color:var(--quiet);font:640 .96rem/1.5 var(--ui)}
+.center{text-align:center}
+#references a{color:var(--accent);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.2em}
+.parentheses>li::marker{content:"(" counter(list-item) ")  "}
+@media(max-width:540px){
+  .reading-links,.sequence{font-size:.93rem}
+  .opening .kicker{letter-spacing:.055em}
+  .sequence{gap:.8rem}
+  .back{gap:4px}
+  nav .branch{margin-left:9px}
+  .statement .display{margin-inline:-.1em}
+}
+@media(max-width:360px){
+  .back svg,#contents-toggle svg{display:none}
+  #contents-toggle{margin-left:5px}
+}
+@media print{
+  .sequence,.reading-links{display:none}
+  .opening+.chapter{break-before:auto}
+}

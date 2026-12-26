@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Affine schemes, the Nullstellensatz, gluing, stacks and quasi-coherent sheaves.">
+<meta name="referrer" content="no-referrer">
+<title>Functors of points, sheaves and stacks · Honor Algebra I · Yibin Wang</title>
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../section-art.css">
+<link rel="stylesheet" href="tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../vendor/katex/katex.min.js"></script>
+<script defer src="macros.js"></script>
+<script defer src="../categorical-local-langlands/note.js?v=toc-1"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Fall 2026</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<a class="toc-root" href="#s-21"><span>21</span>Functors of points</a>
+<details name="chapters"><summary><span>22</span>Connecting functors of points with the spectrum</summary><div class="branch">
+<a class="section-start" href="#s-22">Section 22</a>
+<a class="l3" href="#s-22-1"><span>22.1</span>The structure sheaf as a right Kan extension</a>
+<a class="l3" href="#s-22-2"><span>22.2</span>Morphisms and the affine equivalence</a>
+</div></details>
+<a class="toc-root" href="#s-23"><span>23</span>Hilbert&#x27;s Nullstellensatz</a>
+<details name="chapters"><summary><span>24</span>Schemes</summary><div class="branch">
+<a class="section-start" href="#s-24">Section 24</a>
+<a class="l3" href="#s-24-1"><span>24.1</span>First answer: glue affine charts</a>
+<a class="l3" href="#s-24-2"><span>24.2</span>Second answer: specify the functor of points</a>
+</div></details>
+<details name="chapters"><summary><span>25</span>Stacks</summary><div class="branch">
+<a class="section-start" href="#s-25">Section 25</a>
+<a class="l3" href="#s-25-1"><span>25.1</span>Keeping isomorphisms in a moduli problem</a>
+</div></details>
+<a class="toc-root" href="#s-26"><span>26</span>Quasi-coherent sheaves</a></nav>
+  </aside>
+  <main id="overview" tabindex="-1">
+    <article>
+      <header class="opening">
+        <span class="kicker">Tutorial 6 · Nov 19, 2026</span>
+        <h1>Functors of points, sheaves and stacks</h1>
+        <div class="reading-links">
+          <a href="../../assets/honor-algebra-i-tutorials-fall-2026.pdf?v=111" target="_blank" rel="noopener">Full notes (PDF)</a>
+          <a href="../../index.html#notes">All notes</a>
+        </div>
+        
+      </header>
+<section class="chapter" id="s-21">
+<h2><span class="kicker">Section 21</span><a href="#s-21">Functors of points</a></h2>
+<p>For a ring <span class="tex">A</span>, define <span class="tex">h_A(R)=\operatorname{Hom}_{\mathsf{CRing}}(A,R)</span>. This is covariant in rings, hence a presheaf on <span class="tex">\mathsf{CRing}^{\mathrm{op}}</span>. For a <span class="tex">k</span>-algebra <span class="tex">A</span>, use <span class="tex">h_{A/k}(R)=\operatorname{Hom}_{k\text{-alg}}(A,R)</span>. If <span class="tex">A=k[t_1,\ldots,t_n]/(f_1,\ldots,f_m)</span>, evaluation at the generators gives</p>
+<div class="display"><span class="tex">h_{A/k}(R)\cong
+\{(r_1,\ldots,r_n)\in R^n:f_j(r_1,\ldots,r_n)=0\text{ for every }j\}.</span></div>
+<p>To see the bijection, send a homomorphism <span class="tex">\varphi</span> to <span class="tex">(\varphi(t_1),\ldots,\varphi(t_n))</span>. Conversely a tuple defines the evaluation map on the polynomial ring, and it factors through <span class="tex">A</span> exactly when all the <span class="tex">f_j</span> vanish. The <span class="tex">k</span>-algebra condition means that the triangle</p>
+<div class="display"><img src="diagrams/diagram-26.svg?v=svg3" width="216" height="74" alt="A homomorphism of k-algebras commutes with the structure maps"></div>
+<p>commutes. These are the <span class="tex">R</span>-valued points of the system of equations; the same equations make sense in every test <span class="tex">k</span>-algebra <span class="tex">R</span>. For example <span class="tex">A=\mathbf R[t]/(t^2+1)</span> has no <span class="tex">\mathbf R</span>-valued points and two <span class="tex">\mathbf C</span>-valued points, corresponding to <span class="tex">t\mapsto\pm i</span>. Its spectrum nevertheless has one point, with residue field <span class="tex">\mathbf C</span>; after base change to <span class="tex">\mathbf C</span> it splits into two points.</p>
+</section>
+<section class="chapter" id="s-22">
+<h2><span class="kicker">Section 22</span><a href="#s-22">Connecting functors of points with the spectrum</a></h2>
+<h3 id="s-22-1"><span class="number">22.1</span> <a href="#s-22-1">The structure sheaf as a right Kan extension</a></h3>
+<p>For a topological space <span class="tex">X</span>, let <span class="tex">\operatorname{Open}(X)</span> be the category of open subsets, with a unique map <span class="tex">U\to V</span> when <span class="tex">U\subset V</span>. For <span class="tex">X=\operatorname{Spec}A</span>, let <span class="tex">\mathcal B</span> be the full subcategory of basic opens. The assignment <span class="tex">D(f)\mapsto A_f</span> is a ring-valued presheaf on this basis: if <span class="tex">D(g)\subset D(f)</span>, the image of <span class="tex">f</span> is a unit in <span class="tex">A_g</span>, so there is a unique restriction map <span class="tex">A_f\to A_g</span>. We organize this construction in a triangle:</p>
+<div class="display"><img src="diagrams/diagram-27.svg?v=svg3" width="232" height="85" alt="The structure sheaf as a right Kan extension from basic open sets"></div>
+<p>The structure presheaf on all opens is its right Kan extension:</p>
+<div class="display"><span class="tex">\mathcal O_X(U)=\lim_{(\mathcal B_{/U})^{\mathrm{op}}}A_f.</span></div>
+<p>Thus a section is a compatible system of fractions on all basic opens inside <span class="tex">U</span>. In particular <span class="tex">\mathcal O_X(D(f))\cong A_f</span>.</p>
+<div class="statement prop" id="result-22-1"><div class="label"><a href="#result-22-1">Proposition 22.1</a></div>
+<p>This presheaf is a sheaf, and its stalk at <span class="tex">\mathfrak p</span> is <span class="tex">A_{\mathfrak p}</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>It suffices to verify gluing on the basis. A basic-open cover of <span class="tex">D(f)</span> has a finite subcover; work in <span class="tex">R=A_f</span> and write this cover as <span class="tex">\operatorname{Spec}R=\bigcup_{i=1}^rD(g_i)</span>. Suppose <span class="tex">s_i\in R_{g_i}</span> agree in every <span class="tex">R_{g_ig_j}</span>. Choose a common denominator exponent <span class="tex">m</span> and write <span class="tex">s_i=a_i/g_i^m</span>. In <span class="tex">R_{g_j}</span> the element <span class="tex">g_i^m s_j-a_i</span> becomes zero after inverting <span class="tex">g_i</span>, so a power of <span class="tex">g_i</span> kills it. There are only finitely many pairs <span class="tex">(i,j)</span>; consequently there is one <span class="tex">N\geq m</span> such that</p>
+<div class="display"><span class="tex">g_i^Ns_j=g_i^{N-m}a_i\quad\hbox{in }R_{g_j}\quad\hbox{for all }i,j.</span></div>
+<p>The <span class="tex">D(g_i^N)</span> still cover, so choose <span class="tex">b_i\in R</span> with <span class="tex">1=\sum_i b_i g_i^N</span>. Then <span class="tex">s=\sum_i b_i g_i^{N-m}a_i\in R</span> restricts to <span class="tex">\sum_i b_ig_i^Ns_j=s_j</span> in each <span class="tex">R_{g_j}</span>. This proves existence. For uniqueness, a section restricting to zero is killed by a sufficiently large power of every <span class="tex">g_i</span>; another such unit-ideal identity kills the section itself. The finite-cover argument, followed by uniqueness on overlaps, also proves gluing for any basic-open cover.</p>
+<p>The right Kan extension extends this basis sheaf to all open subsets: its compatible local fractions glue on a general cover by the result just proved. Finally, the stalk at <span class="tex">\mathfrak p</span> is the direct limit of <span class="tex">A_f</span> over <span class="tex">f\notin\mathfrak p</span>, which is precisely <span class="tex">A_{\mathfrak p}</span>.</p>
+</div></details>
+<p>Right Kan extension alone does not turn an arbitrary presheaf on a basis into a sheaf; the basis sheaf condition just verified is essential.</p>
+<h3 id="s-22-2"><span class="number">22.2</span> <a href="#s-22-2">Morphisms and the affine equivalence</a></h3>
+<p>A ringed space is a space with a sheaf of rings. It is locally ringed if all stalks are local rings. A morphism <span class="tex">(X,\mathcal O_X)\to(Y,\mathcal O_Y)</span> is a continuous map <span class="tex">f</span> with <span class="tex">f^\#: \mathcal O_Y\to f_*\mathcal O_X</span> whose maps on stalks are local homomorphisms. Here <span class="tex">(f_*\mathcal O_X)(V)=\mathcal O_X(f^{-1}(V))</span>. This is precomposition:</p>
+<div class="display"><img src="diagrams/diagram-28.svg?v=svg3" width="272" height="83" alt="The direct image of a sheaf by precomposition with the inverse image of opens"></div>
+<p>For <span class="tex">\varphi:A\to B</span>, the induced map <span class="tex">f:\operatorname{Spec}B\to\operatorname{Spec}A</span> has <span class="tex">f^{-1}(D(a))=D(\varphi(a))</span> and structure maps <span class="tex">A_a\to B_{\varphi(a)}</span>. Their compatibility gives <span class="tex">f^\#</span>.</p>
+<div class="statement thm" id="result-22-2"><div class="label"><a href="#result-22-2">Theorem 22.2</a></div>
+<p>Taking spectra and global sections gives inverse equivalences <span class="tex">\mathsf{CRing}^{\mathrm{op}}\simeq\mathsf{Aff}</span>, where <span class="tex">\mathsf{Aff}</span> has affine schemes as objects and morphisms of locally ringed spaces as arrows. In particular, <span class="tex">\operatorname{Hom}(\operatorname{Spec}B,\operatorname{Spec}A)
+\cong\operatorname{Hom}(A,B)</span>.</p>
+</div>
+<p>On objects the inverse constructions are</p>
+<div class="display"><span class="tex">A\longmapsto(\operatorname{Spec}A,\mathcal O_{\operatorname{Spec}A}),
+\qquad (X,\mathcal O_X)\longmapsto\mathcal O_X(X).</span></div>
+<p>The forward construction on morphisms was just described. Conversely a morphism induces a map on global sections, and its restrictions to the basic opens recover the original morphism. Thus the earlier functor is represented by the affine scheme <span class="tex">X=\operatorname{Spec}A</span>: <span class="tex">h_X(Y)=\operatorname{Hom}_{\mathsf{Aff}}(Y,X)</span>.</p>
+</section>
+<section class="chapter" id="s-23">
+<h2><span class="kicker">Section 23</span><a href="#s-23">Hilbert's Nullstellensatz</a></h2>
+<div class="statement thm" id="result-23-1"><div class="label"><a href="#result-23-1">Theorem 23.1 (Weak Nullstellensatz)</a></div>
+<p>Every maximal ideal <span class="tex">\mathfrak m\subset k[x_1,\ldots,x_n]</span> is the kernel of evaluation at a tuple <span class="tex">(a_1,\ldots,a_n)</span> in a finite extension <span class="tex">\ell/k</span>; one may take <span class="tex">\ell=k[a_1,\ldots,a_n]</span>. If <span class="tex">k</span> is algebraically closed, <span class="tex">\mathfrak m=(x_1-a_1,\ldots,x_n-a_n)</span> with <span class="tex">a_i\in k</span>.</p>
+</div>
+<p>The manuscript states this theorem without proof. The following standard lemma fills in that step and also justifies its earlier use in the specialization argument.</p>
+<div class="statement lem" id="result-23-2"><div class="label"><a href="#result-23-2">Lemma 23.2 (Zariski's lemma)</a></div>
+<p>A field which is a finitely generated algebra over a field <span class="tex">k</span> is finite algebraic over <span class="tex">k</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Choose a maximal algebraically independent subset <span class="tex">t_1,\ldots,t_r</span> among the generators. The remaining generators are algebraic over <span class="tex">k(t_1,\ldots,t_r)</span>. After inverting one nonzero polynomial <span class="tex">d</span>, they are integral over <span class="tex">R=k[t_1,\ldots,t_r,1/d]</span>. The given field is then integral over <span class="tex">R</span>, which forces <span class="tex">R</span> to be a field: if <span class="tex">a\in R\setminus\{0\}</span>, an integral equation for <span class="tex">a^{-1}</span> expresses <span class="tex">a^{-1}</span> in <span class="tex">R</span>. If <span class="tex">r&gt;0</span>, choose an irreducible polynomial in <span class="tex">k[t_1]</span> not dividing <span class="tex">d</span>; it is a nonunit in <span class="tex">R</span>, a contradiction. Thus <span class="tex">r=0</span>, and finitely many algebraic generators give a finite extension.</p>
+</div></details>
+<details class="proof" open><summary>Proof of the weak Nullstellensatz</summary><div>
+<p>Apply Zariski's lemma to the quotient field <span class="tex">k[x_1,\ldots,x_n]/\mathfrak m</span>. Conversely, evaluation at a tuple algebraic over <span class="tex">k</span> has finite-dimensional domain image, which is a field, so its kernel is maximal.</p>
+</div></details>
+<div class="statement rmk" id="result-23-3"><div class="label"><a href="#result-23-3">Remark 23.3</a></div>
+<p>For general <span class="tex">k</span>, different <span class="tex">\overline k</span>-valued points can have the same kernel. The correct identification is</p>
+<div class="display"><span class="tex">\operatorname{MaxSpec}k[x_1,\ldots,x_n]
+\cong \overline k^{n}/\operatorname{Aut}_k(\overline k).</span></div>
+<p>For instance <span class="tex">i</span> and <span class="tex">-i</span> determine the same maximal ideal <span class="tex">(x^2+1)</span> in <span class="tex">\mathbf R[x]</span>. The orbit statement also holds over imperfect fields, with the unique extension of embeddings through purely inseparable parts understood.</p>
+</div>
+<div class="statement thm" id="result-23-4"><div class="label"><a href="#result-23-4">Theorem 23.4 (Strong Nullstellensatz)</a></div>
+<p>Let <span class="tex">k=\overline k</span>. For an ideal <span class="tex">I\subset k[x_1,\ldots,x_n]</span>, let <span class="tex">Z(I)=\{a\in k^n:f(a)=0\text{ for all }f\in I\}</span>. For <span class="tex">Z\subset k^n</span>, put <span class="tex">I(Z)=\{f:f(a)=0\text{ for all }a\in Z\}</span>. Then <span class="tex">I(Z(I))=\sqrt I</span>. In particular <span class="tex">Z(I)\cong\operatorname{Hom}_{k\text{-alg}}(k[x_1,\ldots,x_n]/I,k)</span>. Thus radical ideals correspond, in an inclusion-reversing way, to algebraic subsets. Prime ideals correspond to nonempty irreducible algebraic subsets.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>The inclusion <span class="tex">\sqrt I\subset I(Z(I))</span> is immediate. If <span class="tex">g</span> vanishes on <span class="tex">Z(I)</span>, the ideal <span class="tex">(I,1-yg)</span> in <span class="tex">k[x_1,\ldots,x_n,y]</span> has no common zero. By the weak theorem it is the unit ideal. Substituting <span class="tex">y=g^{-1}</span> and clearing denominators gives <span class="tex">g^N\in I</span>. This is the Rabinowitsch trick.</p>
+</div></details>
+<p>For example <span class="tex">(x)\subset k[x,y]</span> corresponds to the line <span class="tex">\{(0,b):b\in k\}</span>. A generic point of a spectrum records an irreducible closed subset, not an extra ordinary <span class="tex">k</span>-valued point of that subset.</p>
+</section>
+<section class="chapter" id="s-24">
+<h2><span class="kicker">Section 24</span><a href="#s-24">Schemes</a></h2>
+<p>Not every geometric object we want to study is affine. How should we understand the projective line? There are two complementary answers.</p>
+<h3 id="s-24-1"><span class="number">24.1</span> <a href="#s-24-1">First answer: glue affine charts</a></h3>
+<p>The projective line is obtained by gluing <span class="tex">\operatorname{Spec}k[t]</span> and <span class="tex">\operatorname{Spec}k[s]</span> along their punctured affine lines by <span class="tex">s=t^{-1}</span>:</p>
+<div class="display"><span class="tex">\operatorname{Spec}k[t,t^{-1}]
+\hookrightarrow\operatorname{Spec}k[t],\qquad
+\operatorname{Spec}k[s,s^{-1}]
+\hookrightarrow\operatorname{Spec}k[s].</span></div>
+<p>The rings on the overlap are identified by <span class="tex">s\mapsto t^{-1}</span>; one glues the structure sheaves as well as the spaces. This adds the point at infinity <span class="tex">s=0</span>. The resulting scheme is not affine: its global functions are <span class="tex">k[t]\cap k[t^{-1}]=k</span> inside <span class="tex">k[t,t^{-1}]</span>, whereas it is not the one-point scheme <span class="tex">\operatorname{Spec}k</span>.</p>
+<div class="statement df" id="result-24-1"><div class="label"><a href="#result-24-1">Definition 24.1</a></div>
+<p>A scheme is a locally ringed space <span class="tex">(X,\mathcal O_X)</span> having an open cover by locally ringed spaces isomorphic to spectra of rings.</p>
+</div>
+<div class="display"><img src="diagrams/diagram-29.svg?v=svg3" width="263" height="82" alt="Gluing the two affine charts of the projective line by s = 1/t"></div>
+<p>The lower left corner is the second affine chart, and the upper left corner is the overlap. The square expresses their gluing.</p>
+<h3 id="s-24-2"><span class="number">24.2</span> <a href="#s-24-2">Second answer: specify the functor of points</a></h3>
+<p>For a field <span class="tex">K/k</span>, <span class="tex">\mathbf P^1(K)</span> is the set of lines in <span class="tex">K^2</span>, or <span class="tex">(K^2\setminus\{0\})/K^\times</span> with homogeneous coordinates <span class="tex">[a:b]</span>. For a general <span class="tex">k</span>-algebra <span class="tex">R</span>, the functor of points is</p>
+<div class="display"><span class="tex">\mathbf P^1(R)=
+\{(L,s_0,s_1):L\text{ invertible over }R,\ Rs_0+Rs_1=L\}/\cong.</span></div>
+<p>Equivalently it classifies locally free rank-one quotients <span class="tex">R^2\twoheadrightarrow L</span>. An isomorphism must carry both generating sections to the corresponding sections. On the locus where <span class="tex">s_0</span> generates <span class="tex">L</span>, the coordinate is <span class="tex">s_1/s_0</span>; on the other chart it is <span class="tex">s_0/s_1</span>. If <span class="tex">L\cong R</span>, these points are unimodular pairs <span class="tex">(a,b)</span>, meaning <span class="tex">(a,b)=R</span>, modulo multiplication by a unit. Merely requiring <span class="tex">(a,b)\ne(0,0)</span> is insufficient, and a general invertible quotient need not be globally trivial. This illustrates the moduli viewpoint: first specify a functor, then ask whether a geometric object represents it.</p>
+</section>
+<section class="chapter" id="s-25">
+<h2><span class="kicker">Section 25</span><a href="#s-25">Stacks</a></h2>
+<h3 id="s-25-1"><span class="number">25.1</span> <a href="#s-25-1">Keeping isomorphisms in a moduli problem</a></h3>
+<p>The functor sending <span class="tex">R</span> to isomorphism classes of rank-<span class="tex">n</span> vector bundles on <span class="tex">\operatorname{Spec}R</span> generally fails the sheaf condition: two globally nonisomorphic bundles may become isomorphic on a cover. Instead retain the <em>groupoid</em> of vector bundles and their isomorphisms. A stack in groupoids on a chosen site is a groupoid-valued presheaf satisfying effective descent for objects and descent for isomorphisms. An anima-valued sheaf is the analogous higher notion. A topology, such as Zariski, étale, or fppf, must be specified.</p>
+<p>For a flat affine group scheme <span class="tex">G</span> of finite presentation over <span class="tex">S</span>, the classifying stack <span class="tex">BG=[S/G]</span> classifies <span class="tex">G</span>-torsors in the fppf topology. The distinguished trivial torsor has automorphism group scheme <span class="tex">G</span>. This does <em>not</em> mean <span class="tex">\operatorname{Aut}(S)=G</span> as a scheme, nor does <span class="tex">BG(R)</span> have only one isomorphism class for every ring <span class="tex">R</span>. For <span class="tex">G=\mathrm{GL}_{n,S}</span> one has</p>
+<div class="display"><span class="tex">\operatorname{Map}_S(\operatorname{Spec}R,B\mathrm{GL}_n)
+\simeq \{\text{rank-$n$ vector bundles over }R\}^{\simeq}.</span></div>
+<p>A bundle determines its frame torsor; conversely a torsor produces the associated bundle. This functor is represented by an <em>algebraic stack</em>, not generally by a scheme. Passing from sets to anima does not make every functor representable by an algebraic stack; algebraicity is an additional condition. Recall also that <span class="tex">\mathrm{GL}_n</span> is an algebraic group through its functor of points:</p>
+<div class="display"><span class="tex">h_{\mathrm{GL}_n}:\mathsf{CRing}\longrightarrow\mathsf{Grp},
+\qquad R\longmapsto\mathrm{GL}_n(R).</span></div>
+<p>Its underlying scheme is <span class="tex">\operatorname{Spec}\mathbf Z[x_{ij},u]/(u\det(x_{ij})-1)</span>. Thus invertibility means that the determinant is a <em>unit</em> in <span class="tex">R</span>.</p>
+</section>
+<section class="chapter" id="s-26">
+<h2><span class="kicker">Section 26</span><a href="#s-26">Quasi-coherent sheaves</a></h2>
+<p>Schemes embed fully faithfully into stacks for the fppf topology by Yoneda, and <span class="tex">\mathsf{Aff}\subset\mathsf{Sch}</span> is a full subcategory. The fully faithful embeddings are <span class="tex">\mathsf{Aff}\hookrightarrow\mathsf{Sch}\hookrightarrow\mathsf{Stack}</span>, where a scheme <span class="tex">X</span> is sent to <span class="tex">h_X:Y\mapsto\operatorname{Hom}(Y,X)</span>, viewed as a discrete anima. This recalls the functor-of-points viewpoint before introducing a new category-valued functor. On affines set <span class="tex">\operatorname{QCoh}(\operatorname{Spec}A)=\mathsf{Mod}_A</span>; a ring map <span class="tex">A\to B</span> gives extension of scalars <span class="tex">M\mapsto M\otimes_A B</span>. Extend this functor first to schemes and then to stacks:</p>
+<div class="display"><img src="diagrams/diagram-30.svg?v=svg3" width="195" height="120" alt="Extending the module functor from affine schemes to schemes and stacks"></div>
+<p>Right Kan extension gives</p>
+<div class="display"><span class="tex">\operatorname{QCoh}(X)\simeq
+\lim_{(\mathsf{Aff}_{/X})^{\mathrm{op}}}\mathsf{Mod}_A.</span></div>
+<p>The limit is a categorical limit with coherent isomorphisms (equivalently a limit in <span class="tex">\mathsf{Cat}_\infty</span> of the nerves of these categories). Concretely an object consists of a module <span class="tex">M_A</span> for every affine test map <span class="tex">\operatorname{Spec}A\to X</span> and compatible isomorphisms <span class="tex">M_A\otimes_A B\cong M_B</span> for every map of tests. This recovers the usual quasi-coherent sheaves on schemes and their descent description on stacks.</p>
+<div class="statement eg" id="result-26-1"><div class="label"><a href="#result-26-1">Example 26.1</a></div>
+<p>For a flat affine group scheme <span class="tex">G</span> over <span class="tex">R</span>, <span class="tex">\operatorname{QCoh}(BG)\simeq\operatorname{Rep}_R(G)</span>, where representations mean algebraic <span class="tex">G</span>-actions on <span class="tex">R</span>-modules, equivalently comodules over the Hopf algebra <span class="tex">\mathcal O(G)</span>. Pullback along the trivial torsor <span class="tex">\operatorname{Spec}R\to BG</span> forgets the action, as in the square</p>
+<div class="display"><img src="diagrams/diagram-31.svg?v=svg3" width="282" height="81" alt="Pullback to the trivial torsor corresponds to forgetting the representation"></div>
+<p>The action is precisely the descent isomorphism over <span class="tex">\operatorname{Spec}R\times_{BG}\operatorname{Spec}R\cong G</span>; the cocycle condition is the coassociativity condition. Vector bundles correspond to representations on finite locally free modules.</p>
+</div>
+<div class="statement rmk" id="result-26-2"><div class="label"><a href="#result-26-2">Remark 26.2</a></div>
+<p>The same pattern extends to derived algebraic geometry, but the ingredients must change: use derived module <span class="tex">\infty</span>-categories and derived tensor products <span class="tex">-\otimes_A^{\mathbf L}B</span>. The ordinary module formula above must not be silently interpreted as a derived statement.</p>
+</div>
+</section>
+    </article>
+    <div class="sequence"><a href="commutative-algebra.html" rel="previous"><small>Previous</small>Commutative algebra</a><a href="hilbert-90.html" rel="next"><small>Next</small>The étale site of a point and Hilbert 90</a></div>
+    <footer><a href="#overview">Back to top</a><a href="../../index.html#teaching/honor-algebra-i-2026">All tutorials</a></footer>
+  </main>
+</div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>

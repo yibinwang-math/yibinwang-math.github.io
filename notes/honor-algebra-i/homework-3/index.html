@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Homework 3 · Fall 2026 · Honor Algebra I · Peking University · English translation of solutions by Haoren Zhu.">
+<meta name="referrer" content="no-referrer">
+<title>Homework 3 · Fall 2026 · Honor Algebra I · Peking University</title>
+<link rel="icon" href="../../../assets/logo.svg">
+<link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../../section-art.css">
+<link rel="stylesheet" href="../tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../../vendor/katex/katex.min.js"></script>
+<script defer src="../macros.js"></script>
+<script defer src="../../categorical-local-langlands/note.js?v=answers-1"></script>
+<link rel="stylesheet" href="../homework.css">
+<script defer src="../homework.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Peking University</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<details name="chapters"><summary><span>3.1</span>True or false</summary><div class="branch">
+<a class="section-start" href="#s-1">Section 3.1</a>
+<a href="#q-3.1.1"><span>3.1 (1)</span> Subgroups of prescribed order</a>
+<a href="#q-3.1.2"><span>3.1 (2)</span> Simple groups</a>
+<a href="#q-3.1.3"><span>3.1 (3)</span> Equality at one point</a>
+<a href="#q-3.1.4"><span>3.1 (4)</span> Fixed points</a>
+<a href="#q-3.1.5"><span>3.1 (5)</span> Solvability</a>
+<a href="#q-3.1.6"><span>3.1 (6)</span> Sylow subgroups</a>
+<a href="#q-3.1.7"><span>3.1 (7)</span> Normalizers</a>
+<a href="#q-3.1.8"><span>3.1 (8)</span> Semidirect products</a>
+<a href="#q-3.1.9"><span>3.1 (9)</span> Derived length</a>
+<a href="#q-3.1.10"><span>3.1 (10)</span> Finite nilpotent groups</a>
+<a href="#q-3.1.11"><span>3.1 (11)</span> Conjugacy</a>
+<a href="#q-3.1.12"><span>3.1 (12)</span> Subgroup orders</a>
+<a href="#q-3.1.13"><span>3.1 (13)</span> Order 42</a>
+<a href="#q-3.1.14"><span>3.1 (14)</span> Prime powers</a>
+<a href="#q-3.1.15"><span>3.1 (15)</span> One-dimensional representations</a>
+<a href="#q-3.1.16"><span>3.1 (16)</span> Invariant complements</a>
+<a href="#q-3.1.17"><span>3.1 (17)</span> Change of basis</a>
+<a href="#q-3.1.18"><span>3.1 (18)</span> Uniqueness of complements</a>
+<a href="#q-3.1.19"><span>3.1 (19)</span> Sums of irreducibles</a>
+<a href="#q-3.1.20"><span>3.1 (20)</span> Functions on a set</a>
+</div></details>
+<details name="chapters"><summary><span>3.2</span>Warm-up questions</summary><div class="branch">
+<a class="section-start" href="#s-2">Section 3.2</a>
+<a href="#q-3.2.1"><span>3.2.1</span> Sylow subgroups and inclusions</a>
+<a href="#q-3.2.2"><span>3.2.2</span> Sylow subgroups of the symmetric group</a>
+<a href="#q-3.2.3"><span>3.2.3</span> Order 200</a>
+<a href="#q-3.2.4"><span>3.2.4</span> Central series</a>
+<a href="#q-3.2.5"><span>3.2.5</span> Solvable extensions</a>
+<a href="#q-3.2.6"><span>3.2.6</span> Images of Sylow subgroups</a>
+<a href="#q-3.2.7"><span>3.2.7</span> Dihedral characters</a>
+<a href="#q-3.2.8"><span>3.2.8</span> A rotation representation</a>
+<a href="#q-3.2.9"><span>3.2.9</span> Isomorphic characters</a>
+<a href="#q-3.2.10"><span>3.2.10</span> Failure of complete reducibility</a>
+<a href="#q-3.2.11"><span>3.2.11</span> Invariants</a>
+</div></details>
+<details name="chapters"><summary><span>3.3</span>Standard questions</summary><div class="branch">
+<a class="section-start" href="#s-3">Section 3.3</a>
+<a href="#q-3.3.1"><span>3.3.1</span> Order 132</a>
+<a href="#q-3.3.2"><span>3.3.2</span> Order 1645</a>
+<a href="#q-3.3.3"><span>3.3.3</span> Order 72</a>
+<a href="#q-3.3.4"><span>3.3.4</span> Sylow subgroups and quotients</a>
+<a href="#q-3.3.5"><span>3.3.5</span> Order 1575</a>
+<a href="#q-3.3.6"><span>3.3.6</span> Three distinct primes</a>
+<a href="#q-3.3.7"><span>3.3.7</span> Intersecting a conjugate</a>
+<a href="#q-3.3.8"><span>3.3.8</span> A Sylow subgroup as a wreath product</a>
+<a href="#q-3.3.9"><span>3.3.9</span> Small permutation actions</a>
+<a href="#q-3.3.10"><span>3.3.10</span> The smallest prime divisor</a>
+<a href="#q-3.3.11"><span>3.3.11</span> Normalizers of triangular groups</a>
+<a href="#q-3.3.12"><span>3.3.12</span> Central series of the alternating group</a>
+<a href="#q-3.3.13"><span>3.3.13</span> A nilpotence criterion</a>
+<a href="#q-3.3.14"><span>3.3.14</span> Normal subgroups of each order</a>
+<a href="#q-3.3.15"><span>3.3.15</span> Character bounds</a>
+<a href="#q-3.3.16"><span>3.3.16</span> Central elements</a>
+<a href="#q-3.3.17"><span>3.3.17</span> Two dihedral representations</a>
+<a href="#q-3.3.18"><span>3.3.18</span> Permutation characters</a>
+<a href="#q-3.3.19"><span>3.3.19</span> The representation on linear maps</a>
+<a href="#q-3.3.20"><span>3.3.20</span> Characters of the symmetric and exterior squares</a>
+</div></details>
+<details name="chapters"><summary><span>3.4</span>More difficult questions</summary><div class="branch">
+<a class="section-start" href="#s-4">Section 3.4</a>
+<a href="#q-3.4.1"><span>3.4.1</span> General linear groups</a>
+<a href="#q-3.4.2"><span>3.4.2</span> The normalizer of a cyclic Sylow subgroup</a>
+<a href="#q-3.4.3"><span>3.4.3</span> Two possible nonidentity orders</a>
+<a href="#q-3.4.4"><span>3.4.4</span> Square-free order</a>
+<a href="#q-3.4.5"><span>3.4.5</span> Nonabelian groups of order a prime cubed</a>
+<a href="#q-3.4.6"><span>3.4.6</span> Products of commutators</a>
+<a href="#q-3.4.7"><span>3.4.7</span> A counting proof of Sylow’s theorem</a>
+<a href="#q-3.4.8"><span>3.4.8</span> Groups of order thirty</a>
+<a href="#q-3.4.9"><span>3.4.9</span> Simplicity of the alternating group</a>
+<a href="#q-3.4.10"><span>3.4.10</span> Series of triangular groups</a>
+<a href="#q-3.4.11"><span>3.4.11</span> Complements in permutation representations</a>
+</div></details></nav></aside><main id="overview" tabindex="-1"><article>
+<header class="opening">
+<span class="kicker">Honor Algebra I · Peking University · Fall 2026</span>
+<h1>Homework 3</h1>
+<p class="credit">Solutions provided by <strong>Haoren Zhu</strong>, a Peking University undergraduate who entered in 2025.</p>
+<div class="reading-links"><a href="solutions.pdf" target="_blank" rel="noopener noreferrer">Solutions (PDF)</a><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf" target="_blank" rel="noopener noreferrer">Problem sheet (PDF)</a><a href="https://zhuanlan.zhihu.com/p/2099148416022595523" target="_blank" rel="noopener noreferrer">Chinese original</a></div>
+<div class="answer-controls"><span>62 problems</span><button type="button" id="toggle-answers" hidden>Expand all solutions</button></div>
+</header>
+<section class="chapter hw-group" id="s-1"><h2><a href="#s-1"><span class="number">3.1</span> True or false</a></h2>
+<div class="exercise">
+<h3 id="q-3.1.1"><a href="#q-3.1.1"><span class="number">3.1 (1)</span> Subgroups of prescribed order</a></h3>
+<p>Does a finite abelian group have a subgroup for each divisor of its order?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>By the structure theorem for finite abelian groups, take a subgroup of the corresponding order for each prime factor and then take their direct product.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.2"><a href="#q-3.1.2"><span class="number">3.1 (2)</span> Simple groups</a></h3>
+<p>Must <span class="tex">[G,G]=G</span> for a simple group?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>If <span class="tex">G\cong\mathbb Z_p</span>, then <span class="tex">G</span> is simple but <span class="tex">[G,G]=\{e\}</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.3"><a href="#q-3.1.3"><span class="number">3.1 (3)</span> Equality at one point</a></h3>
+<p>In a group action, does <span class="tex">g_1x=g_2x</span> imply <span class="tex">g_1=g_2</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Take the trivial action. All <span class="tex">g\in G</span> act in the same way on <span class="tex">x</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.4"><a href="#q-3.1.4"><span class="number">3.1 (4)</span> Fixed points</a></h3>
+<p>For a finite <span class="tex">p</span>-group acting on a finite set <span class="tex">X</span>, is <span class="tex">|X^G|\equiv|X|\pmod p</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>Every nonsingleton orbit has size divisible by <span class="tex">p</span>, so <span class="tex">|X|\equiv |X^G|\pmod p</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.5"><a href="#q-3.1.5"><span class="number">3.1 (5)</span> Solvability</a></h3>
+<p>Is a group of order <span class="tex">2p^\alpha</span> necessarily solvable for prime <span class="tex">p</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>This follows from Burnside’s <span class="tex">p^aq^b</span> theorem.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.6"><a href="#q-3.1.6"><span class="number">3.1 (6)</span> Sylow subgroups</a></h3>
+<p>Are the Sylow <span class="tex">p</span>-subgroups of a finite group mutually isomorphic?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>The second Sylow theorem says that they are conjugate.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.7"><a href="#q-3.1.7"><span class="number">3.1 (7)</span> Normalizers</a></h3>
+<p>Is <span class="tex">N_G(H)</span> necessarily normal in <span class="tex">G</span> for <span class="tex">H\le G</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>For example, in <span class="tex">S_3</span> take <span class="tex">H=\langle(12)\rangle</span>. Then <span class="tex">N_G(H)=H</span>, which is not normal.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.8"><a href="#q-3.1.8"><span class="number">3.1 (8)</span> Semidirect products</a></h3>
+<p>Is every semidirect product of finite abelian groups solvable?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>If <span class="tex">G=N\rtimes H</span> with <span class="tex">N,H</span> abelian, then <span class="tex">G'\le N</span>, whence <span class="tex">G''=\{e\}</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.9"><a href="#q-3.1.9"><span class="number">3.1 (9)</span> Derived length</a></h3>
+<p>Is the derived length of a group of order <span class="tex">p^n</span> at most <span class="tex">n</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>Finite <span class="tex">p</span>-groups are solvable. Each nontrivial step in the derived series reduces the order by at least a factor of <span class="tex">p</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.10"><a href="#q-3.1.10"><span class="number">3.1 (10)</span> Finite nilpotent groups</a></h3>
+<p>Does a finite nilpotent group split as the direct product of its Sylow subgroups, one for each prime?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>The Sylow subgroups of a finite nilpotent group are normal and commute with each other.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.11"><a href="#q-3.1.11"><span class="number">3.1 (11)</span> Conjugacy</a></h3>
+<p>In a group of order <span class="tex">p^n</span>, are all subgroups of order <span class="tex">p^i</span> conjugate for <span class="tex">0&lt;i&lt;n</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>In <span class="tex">G=\mathbb Z_p\times\mathbb Z_p</span>, distinct subgroups of order <span class="tex">p</span> are not conjugate.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.12"><a href="#q-3.1.12"><span class="number">3.1 (12)</span> Subgroup orders</a></h3>
+<p>Does a group of order <span class="tex">p^n</span> contain subgroups of orders <span class="tex">p^i</span> for <span class="tex">0\le i\le n</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>Use the nontrivial center of a nontrivial <span class="tex">p</span>-group to construct subgroups of each order inductively.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.13"><a href="#q-3.1.13"><span class="number">3.1 (13)</span> Order 42</a></h3>
+<p>Must a group of order <span class="tex">42</span> contain a normal subgroup of order <span class="tex">7</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>The Sylow theorems give <span class="tex">n_7\mid 6</span> and <span class="tex">n_7\equiv1\pmod7</span>, hence <span class="tex">n_7=1</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.14"><a href="#q-3.1.14"><span class="number">3.1 (14)</span> Prime powers</a></h3>
+<p>Are groups of prime-power order always solvable?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>Finite <span class="tex">p</span>-groups are nilpotent, hence solvable.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.15"><a href="#q-3.1.15"><span class="number">3.1 (15)</span> One-dimensional representations</a></h3>
+<p>Must a one-dimensional representation of a nonabelian simple group be trivial?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>The image is abelian and the kernel is normal. If the representation were nontrivial, simplicity would force injectivity, a contradiction.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.16"><a href="#q-3.1.16"><span class="number">3.1 (16)</span> Invariant complements</a></h3>
+<p>For an injection <span class="tex">\phi:V\to W</span> of complex representations of a finite group, does <span class="tex">\phi(V)</span> have an invariant complement in <span class="tex">W</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>By Maschke’s theorem.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.17"><a href="#q-3.1.17"><span class="number">3.1 (17)</span> Change of basis</a></h3>
+<p>Is <span class="tex">g\mapsto A\rho(g)A^{-1}</span> a representation isomorphic to <span class="tex">\rho</span> for each invertible matrix <span class="tex">A</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>The matrix <span class="tex">A</span> itself gives an isomorphism between the two representations.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.18"><a href="#q-3.1.18"><span class="number">3.1 (18)</span> Uniqueness of complements</a></h3>
+<p>Does each subrepresentation of a complex representation of a finite group have a unique invariant complement?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>A complement exists but need not be unique. For instance, in the two-dimensional trivial representation a given line has infinitely many invariant complementary lines.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.19"><a href="#q-3.1.19"><span class="number">3.1 (19)</span> Sums of irreducibles</a></h3>
+<p>For irreducible <span class="tex">W,W'</span>, are zero, the two summands and the whole space the only subrepresentations of <span class="tex">W\oplus W'</span>?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>If <span class="tex">W\cong W'</span>, there are also subrepresentations such as the graph of an isomorphism between them.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.1.20"><a href="#q-3.1.20"><span class="number">3.1 (20)</span> Functions on a set</a></h3>
+<p>For a left <span class="tex">G</span>-set <span class="tex">X</span>, does <span class="tex">(g\cdot f)(x)=f(g\cdot x)</span> define a left action on complex functions?</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>In general <span class="tex">g\cdot(h\cdot f)=(hg)\cdot f</span>, which has the wrong order of multiplication for a left action. One should use <span class="tex">f(g^{-1}\cdot x)</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+</section>
+<section class="chapter hw-group" id="s-2"><h2><a href="#s-2"><span class="number">3.2</span> Warm-up questions</a></h2>
+<div class="exercise">
+<h3 id="q-3.2.1"><a href="#q-3.2.1"><span class="number">3.2.1</span> Sylow subgroups and inclusions</a></h3>
+<p>Let <span class="tex">H\le G</span> for a finite group <span class="tex">G</span>.</p>
+<p class="prompt" id="q-3.2.1-1"><a class="part-num" href="#q-3.2.1-1">(1)</a> Show that a Sylow subgroup of <span class="tex">G</span> contained in <span class="tex">H</span> is Sylow in <span class="tex">H</span>. Give a counterexample to the converse.</p><details class="proof"><summary>Solution (1)</summary><div><p>Since <span class="tex">P\le H\le G</span> and <span class="tex">|P|</span> is the largest power dividing <span class="tex">|G|</span> of the prime <span class="tex">p</span>, it is also the largest power dividing <span class="tex">|H|</span> of the prime <span class="tex">p</span>. For a counterexample take <span class="tex">G=S_4</span> and <span class="tex">H=\langle(12)\rangle</span>. In <span class="tex">H</span> the Sylow <span class="tex">2</span>-subgroup is <span class="tex">H</span> itself and <span class="tex">|H|=2&lt;8</span>.</p></div></details>
+<p class="prompt" id="q-3.2.1-2"><a class="part-num" href="#q-3.2.1-2">(2)</a> If <span class="tex">Q</span> is Sylow in <span class="tex">H</span>, show that <span class="tex">gQg^{-1}</span> is Sylow in <span class="tex">gHg^{-1}</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>Conjugation <span class="tex">H\to gHg^{-1}</span> is a group isomorphism and preserves the orders and indices of subgroups, proving the assertion.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.2.2"><a href="#q-3.2.2"><span class="number">3.2.2</span> Sylow subgroups of the symmetric group</a></h3>
+<p>List the Sylow subgroups for both primes dividing <span class="tex">|S_4|</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>For the prime <span class="tex">3</span> there are <span class="tex">4</span> Sylow subgroups, namely <span class="tex">\langle(123)\rangle,\langle(124)\rangle,\langle(134)\rangle,\langle(234)\rangle</span>.</p><p>For the prime <span class="tex">2</span> there are <span class="tex">3</span> Sylow subgroups, the stabilizers of the three partitions <span class="tex">\{\{1,2\},\{3,4\}\}</span>, <span class="tex">\{\{1,3\},\{2,4\}\}</span> and <span class="tex">\{\{1,4\},\{2,3\}\}</span>. Each has order <span class="tex">8</span> and is isomorphic to <span class="tex">D_8</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.2.3"><a href="#q-3.2.3"><span class="number">3.2.3</span> Order 200</a></h3>
+<p>Rule out simplicity for a group <span class="tex">G</span> of order <span class="tex">200</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>We have <span class="tex">200=2^3\cdot5^2</span>. By the Sylow theorems <span class="tex">n_5\mid8</span> and <span class="tex">n_5\equiv1\pmod5</span>, so <span class="tex">n_5=1</span>. Therefore <span class="tex">G</span> is not simple.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.2.4"><a href="#q-3.2.4"><span class="number">3.2.4</span> Central series</a></h3>
+<p>Determine both central series of <span class="tex">D_8</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Write <span class="tex">D_8=\langle r,s\mid r^4=s^2=1,\ srs=r^{-1}\rangle</span>. Then <span class="tex">[D_8,D_8]=Z(D_8)=\langle r^2\rangle</span>.</p><p>Thus the lower central series is <span class="tex">D_8\trianglerighteq\langle r^2\rangle\trianglerighteq\{e\}</span> and the upper central series is <span class="tex">\{e\}\trianglelefteq\langle r^2\rangle\trianglelefteq D_8</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.2.5"><a href="#q-3.2.5"><span class="number">3.2.5</span> Solvable extensions</a></h3>
+<p>Show that <span class="tex">G</span> is solvable if <span class="tex">N\trianglelefteq G</span> and both <span class="tex">N</span> and <span class="tex">G/N</span> are solvable.</p>
+<details class="proof"><summary>Solution</summary><div><p>Suppose <span class="tex">(G/N)^{(r)}=1</span>. Then <span class="tex">G^{(r)}\le N</span>. Also suppose <span class="tex">N^{(s)}=1</span>. Hence <span class="tex">G^{(r+s)}\le N^{(s)}=1</span>, so <span class="tex">G</span> is solvable.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.2.6"><a href="#q-3.2.6"><span class="number">3.2.6</span> Images of Sylow subgroups</a></h3>
+<p>Prove that a surjection <span class="tex">\phi:G\to H</span> between finite groups sends Sylow <span class="tex">p</span>-subgroups to Sylow <span class="tex">p</span>-subgroups.</p>
+<details class="proof"><summary>Solution</summary><div><p>Write <span class="tex">N=\ker\phi</span>. Let <span class="tex">P</span> be a Sylow subgroup of <span class="tex">G</span> for the prime <span class="tex">p</span>. Since <span class="tex">P\cap N</span> is a Sylow subgroup of <span class="tex">N</span> for the prime <span class="tex">p</span>, we have <span class="tex">|\phi(P)|=|P|/|P\cap N|=p^{v_p(|G|)-v_p(|N|)}=p^{v_p(|H|)}</span>. Thus <span class="tex">\phi(P)</span> is a Sylow subgroup of <span class="tex">H</span> for the prime <span class="tex">p</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.2.7"><a href="#q-3.2.7"><span class="number">3.2.7</span> Dihedral characters</a></h3>
+<p>List the one-dimensional complex representations of <span class="tex">D_{2n}</span> for both parities of <span class="tex">n</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Let <span class="tex">\rho(r)=\alpha,\rho(s)=\beta</span>. Then <span class="tex">\alpha^n=\beta^2=1</span> and <span class="tex">\alpha=\alpha^{-1}</span>, so <span class="tex">\alpha,\beta\in\{\pm1\}</span>. For odd <span class="tex">n</span> we have <span class="tex">\alpha=1</span> and there are two one-dimensional representations. For even <span class="tex">n</span> the values <span class="tex">\alpha,\beta</span> can independently be <span class="tex">\pm1</span>, giving four one-dimensional representations.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.2.8"><a href="#q-3.2.8"><span class="number">3.2.8</span> A rotation representation</a></h3>
+<p>Prove reducibility over <span class="tex">\mathbb C</span> of the representation of <span class="tex">\mathbb Z_3</span> sending <span class="tex">k</span> to <span class="tex">A^k</span>, where <span class="tex">A=\begin{pmatrix}-1/2&amp;-\sqrt3/2\\ \sqrt3/2&amp;-1/2\end{pmatrix}</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>We have <span class="tex">A^3=I</span>, and the characteristic polynomial <span class="tex">\lambda^2+\lambda+1</span> has two distinct complex roots. Thus <span class="tex">\mathbb C^2</span> decomposes into the direct sum of two <span class="tex">A</span>-invariant eigenlines, so the representation is reducible.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.2.9"><a href="#q-3.2.9"><span class="number">3.2.9</span> Isomorphic characters</a></h3>
+<p>When are two one-dimensional complex representations <span class="tex">\phi,\psi</span> isomorphic?</p>
+<details class="proof"><summary>Solution</summary><div><p>If they are isomorphic, there exists <span class="tex">z\in\mathbb C^\times</span> such that <span class="tex">z\phi(g)z^{-1}=\psi(g)</span>. By commutativity of complex multiplication we get <span class="tex">\phi(g)=\psi(g)</span>. The converse is clear.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.2.10"><a href="#q-3.2.10"><span class="number">3.2.10</span> Failure of complete reducibility</a></h3>
+<p>Show that <span class="tex">\rho(n)=\begin{pmatrix}1&amp;n\\0&amp;1\end{pmatrix}</span> for <span class="tex">n\in\mathbb Z</span> is reducible over <span class="tex">\mathbb C</span> but does not split into two nonzero subrepresentations.</p>
+<details class="proof"><summary>Solution</summary><div><p>The subspace <span class="tex">\mathbb Ce_1</span> is invariant, so the representation is reducible. Another invariant line would be an eigenline of <span class="tex">\rho(1)</span>. However, <span class="tex">\rho(1)</span> has only one eigenline <span class="tex">\mathbb Ce_1</span>, so the representation cannot be a direct sum of two one-dimensional subrepresentations.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.2.11"><a href="#q-3.2.11"><span class="number">3.2.11</span> Invariants</a></h3>
+<p>Prove that the vectors fixed by every <span class="tex">\rho(g)</span> form a subrepresentation <span class="tex">V^G</span> of <span class="tex">V</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>The space <span class="tex">V^G</span> is a linear subspace. For <span class="tex">v\in V^G</span> and <span class="tex">g\in G</span> we have <span class="tex">\rho(g)v=v\in V^G</span>, so it is a subrepresentation.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+</section>
+<section class="chapter hw-group" id="s-3"><h2><a href="#s-3"><span class="number">3.3</span> Standard questions</a></h2>
+<div class="exercise">
+<h3 id="q-3.3.1"><a href="#q-3.3.1"><span class="number">3.3.1</span> Order 132</a></h3>
+<p>Prove that <span class="tex">G</span> of order <span class="tex">132</span> cannot be simple.</p>
+<details class="proof"><summary>Solution</summary><div><p>We have <span class="tex">132=2^2\cdot3\cdot11</span>. Suppose <span class="tex">G</span> is simple. Then <span class="tex">n_{11}\ne1</span>. From <span class="tex">n_{11}\mid12</span> and <span class="tex">n_{11}\equiv1\pmod{11}</span> we get <span class="tex">n_{11}=12</span>, giving <span class="tex">12\cdot10=120</span> elements of order <span class="tex">11</span>. Only <span class="tex">12</span> elements remain. Also <span class="tex">n_3\mid44</span> and <span class="tex">n_3\equiv1\pmod3</span>. If <span class="tex">n_3\ne1</span>, then <span class="tex">n_3\ge4</span>, giving at least <span class="tex">8</span> elements of order <span class="tex">3</span>. Exactly <span class="tex">4</span> elements remain, including a Sylow <span class="tex">2</span>-subgroup, so it is unique and normal, a contradiction.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.2"><a href="#q-3.3.2"><span class="number">3.3.2</span> Order 1645</a></h3>
+<p>Show that a group of order <span class="tex">5\cdot7\cdot47</span> is abelian and cyclic.</p>
+<details class="proof"><summary>Solution</summary><div><p>Let <span class="tex">n_5,n_7,n_{47}</span> count the corresponding Sylow subgroups. From <span class="tex">n_{47}\mid35</span> and <span class="tex">n_{47}\equiv1\pmod{47}</span> we get <span class="tex">n_{47}=1</span>. Similarly <span class="tex">n_7\mid235</span> and <span class="tex">n_7\equiv1\pmod7</span> give <span class="tex">n_7=1</span>, and <span class="tex">n_5\mid329</span> and <span class="tex">n_5\equiv1\pmod5</span> give <span class="tex">n_5=1</span>. Thus all three Sylow subgroups are normal and have pairwise coprime orders. Therefore <span class="tex">G\cong\mathbb Z_5\times\mathbb Z_7\times\mathbb Z_{47}\cong\mathbb Z_{1645}</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.3"><a href="#q-3.3.3"><span class="number">3.3.3</span> Order 72</a></h3>
+<p>Rule out a simple group of order <span class="tex">72</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>We have <span class="tex">72=2^3\cdot3^2</span>, <span class="tex">n_3\mid8</span> and <span class="tex">n_3\equiv1\pmod3</span>, so <span class="tex">n_3=1</span> or <span class="tex">4</span>. If <span class="tex">n_3=1</span> there is a nontrivial proper normal subgroup. If <span class="tex">n_3=4</span>, conjugation gives <span class="tex">G\to S_4</span>. If <span class="tex">G</span> were simple this homomorphism would be injective, but <span class="tex">72&gt;24=|S_4|</span>, a contradiction.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.4"><a href="#q-3.3.4"><span class="number">3.3.4</span> Sylow subgroups and quotients</a></h3>
+<p>For <span class="tex">P\in\operatorname{Syl}_p(G)</span> and <span class="tex">N\trianglelefteq G</span>, show that <span class="tex">P\cap N</span> and <span class="tex">PN/N</span> are Sylow in <span class="tex">N</span> and <span class="tex">G/N</span>, respectively.</p>
+<details class="proof"><summary>Solution</summary><div><p>Take <span class="tex">Q\in\operatorname{Syl}_p(N)</span>. Since <span class="tex">Q</span> is a subgroup of <span class="tex">G</span> of <span class="tex">p</span>-power order, there exists <span class="tex">g\in G</span> with <span class="tex">gQg^{-1}\le P</span>. Also <span class="tex">N\trianglelefteq G</span>, so <span class="tex">gQg^{-1}\le P\cap N</span>. Thus <span class="tex">P\cap N</span> is Sylow in <span class="tex">N</span> for the prime <span class="tex">p</span>.</p><p>Now <span class="tex">PN/N\cong P/(P\cap N)</span>, so <span class="tex">|PN/N|=|P|/|P\cap N|</span> is precisely the largest power dividing <span class="tex">|G/N|</span> of the prime <span class="tex">p</span>. It is therefore Sylow in <span class="tex">G/N</span> for the prime <span class="tex">p</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.5"><a href="#q-3.3.5"><span class="number">3.3.5</span> Order 1575</a></h3>
+<p>Suppose <span class="tex">|G|=1575</span> and a Sylow <span class="tex">3</span>-subgroup is normal. Show normality of the Sylow <span class="tex">5</span>- and <span class="tex">7</span>-subgroups and prove <span class="tex">G</span> abelian.</p>
+<details class="proof"><summary>Solution</summary><div><p>We have <span class="tex">1575=3^2\cdot5^2\cdot7</span>. Let <span class="tex">P_3</span> be a normal Sylow <span class="tex">3</span>-subgroup. Then <span class="tex">|G/P_3|=175=5^2\cdot7</span>. By the Sylow theorems in <span class="tex">G/P_3</span>, we have <span class="tex">n_5\mid7</span> and <span class="tex">n_5\equiv1\pmod5</span>, giving <span class="tex">n_5=1</span>. Likewise <span class="tex">n_7\mid25</span> and <span class="tex">n_7\equiv1\pmod7</span> give <span class="tex">n_7=1</span>. Thus in <span class="tex">G/P_3</span> the Sylow <span class="tex">5</span>- and <span class="tex">7</span>-subgroups are normal.</p><p>Let <span class="tex">P_5,P_7</span> be Sylow subgroups of <span class="tex">G</span> for <span class="tex">5</span> and <span class="tex">7</span> respectively. Their images in the quotient are unique, so <span class="tex">P_3P_5\trianglelefteq G</span> and <span class="tex">P_3P_7\trianglelefteq G</span>. In <span class="tex">P_3P_5</span>, the number of Sylow <span class="tex">5</span>-subgroups divides <span class="tex">9</span> and modulo <span class="tex">5</span> is congruent to <span class="tex">1</span>. Thus there is only one, namely <span class="tex">P_5</span>. Hence <span class="tex">P_5</span> is characteristic in <span class="tex">P_3P_5</span>, so <span class="tex">P_5\trianglelefteq G</span>. Likewise in <span class="tex">P_3P_7</span> the number of Sylow <span class="tex">7</span>-subgroups divides <span class="tex">9</span> and modulo <span class="tex">7</span> is congruent to <span class="tex">1</span>, giving <span class="tex">P_7\trianglelefteq G</span>.</p><p>Thus all three Sylow subgroups are normal with pairwise coprime orders, so <span class="tex">G\cong P_3\times P_5\times P_7</span>. Groups of orders <span class="tex">9</span>, <span class="tex">25</span> and <span class="tex">7</span> are all abelian, hence <span class="tex">G</span> is abelian.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.6"><a href="#q-3.3.6"><span class="number">3.3.6</span> Three distinct primes</a></h3>
+<p>If <span class="tex">|G|=pqr</span> for primes <span class="tex">p&lt;q&lt;r</span>, show that some Sylow subgroup is normal.</p>
+<details class="proof"><summary>Solution</summary><div><p>By the Sylow theorems <span class="tex">n_r\mid pq</span> and <span class="tex">n_r\equiv1\pmod r</span>. Since <span class="tex">p,q&lt;r</span>, we have <span class="tex">n_r=1</span> or <span class="tex">pq</span>. If <span class="tex">n_r=1</span> the conclusion holds.</p><p>If <span class="tex">n_r=pq</span>, there are <span class="tex">pq(r-1)</span> elements of order <span class="tex">r</span>, leaving only <span class="tex">pq</span> elements. If <span class="tex">n_q\ne1</span>, then <span class="tex">n_q\mid pr</span> and <span class="tex">n_q\equiv1\pmod q</span>, whence <span class="tex">n_q\ge r</span>. This gives at least <span class="tex">r(q-1)&gt;pq-1</span> elements of order <span class="tex">q</span>, contradicting the number remaining. Thus <span class="tex">n_q=1</span> and <span class="tex">G</span> has a normal Sylow <span class="tex">q</span>-subgroup.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.7"><a href="#q-3.3.7"><span class="number">3.3.7</span> Intersecting a conjugate</a></h3>
+<p>For <span class="tex">P\in\operatorname{Syl}_p(G)</span> and <span class="tex">H\le G</span>, find <span class="tex">g\in G</span> with <span class="tex">gPg^{-1}\cap H</span> Sylow in <span class="tex">H</span>. Show by example why <span class="tex">g</span> cannot always be taken in <span class="tex">H</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Take <span class="tex">Q\in\operatorname{Syl}_p(H)</span>. By the second Sylow theorem there exists <span class="tex">g\in G</span> with <span class="tex">Q\le gPg^{-1}</span>. Then <span class="tex">Q\le gPg^{-1}\cap H</span>. The right side is a subgroup of <span class="tex">H</span> of <span class="tex">p</span>-power order, so <span class="tex">Q=gPg^{-1}\cap H</span>.</p><p>For a counterexample take <span class="tex">G=A_5</span>, <span class="tex">H=\{e,(12)(35)\}</span> and <span class="tex">P=\{e,(12)(34),(13)(24),(14)(23)\}</span>. Clearly <span class="tex">P</span> is Sylow in <span class="tex">G</span> for the prime <span class="tex">2</span>. For every <span class="tex">h\in H</span> we have <span class="tex">hPh^{-1}\cap H=\{e\}</span>. All elements of <span class="tex">P</span> fix <span class="tex">5</span>, and all elements of <span class="tex">hPh^{-1}</span> fix <span class="tex">h(5)\in\{3,5\}</span>. But in <span class="tex">H</span> the nonidentity element <span class="tex">(12)(35)</span> fixes neither <span class="tex">3</span> nor <span class="tex">5</span>. Thus this intersection is not Sylow in <span class="tex">H</span> for the prime <span class="tex">2</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.8"><a href="#q-3.3.8"><span class="number">3.3.8</span> A Sylow subgroup as a wreath product</a></h3>
+<p>Realize a Sylow <span class="tex">p</span>-subgroup of <span class="tex">S_{p^2}</span> as <span class="tex">(\mathbb Z_p)^p\rtimes_\phi\mathbb Z_p</span> and specify <span class="tex">\phi</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>See Problem <a class="cross-ref" href="../homework-2/index.html#q-2.4.9">2.4.9</a> of the previous assignment.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.9"><a href="#q-3.3.9"><span class="number">3.3.9</span> Small permutation actions</a></h3>
+<p>Can a nonabelian simple group act nontrivially on fewer than five points?</p>
+<details class="proof"><summary>Solution</summary><div><p>The stated impossibility holds. Let <span class="tex">G</span> be nonabelian simple and act nontrivially on a set with <span class="tex">|X|\le4</span>. This gives a nontrivial homomorphism <span class="tex">\phi:G\to S_{|X|}\le S_4</span>. Since <span class="tex">G</span> is simple, <span class="tex">\ker\phi=\{e\}</span>, so <span class="tex">G</span> embeds in <span class="tex">S_4</span> and <span class="tex">|G|\mid24</span>.</p><p>Among the divisors of <span class="tex">24</span>, groups of orders <span class="tex">1,2,3,4</span> are abelian. A group of order <span class="tex">6</span> has a normal Sylow <span class="tex">3</span>-subgroup, and one of order <span class="tex">8</span> has nontrivial center. In <span class="tex">S_4</span> a subgroup of order <span class="tex">12</span> is <span class="tex">A_4</span>, containing the normal subgroup <span class="tex">V_4</span>. A subgroup of order <span class="tex">24</span> is <span class="tex">S_4</span> itself, containing the normal subgroup <span class="tex">A_4</span>. None of these subgroups can be nonabelian simple, a contradiction.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.10"><a href="#q-3.3.10"><span class="number">3.3.10</span> The smallest prime divisor</a></h3>
+<p>Prove that a subgroup <span class="tex">H</span> of index <span class="tex">p</span> is normal if <span class="tex">p</span> is the smallest prime dividing <span class="tex">|G|</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>The method is the same as in Problem <a class="cross-ref" href="../homework-2/index.html#q-2.4.8">2.4.8</a> of the previous assignment.</p><div class="annotation"><strong>Correction</strong><p>The coset action for this argument occurs in Problem <a class="cross-ref" href="../homework-2/index.html#q-2.4.10">2.4.10</a>. Its image is transitive of degree <span class="tex">p</span>, so its order is divisible by <span class="tex">p</span> and divides both <span class="tex">|G|</span> and <span class="tex">p!</span>. As <span class="tex">p</span> is the smallest prime divisor of <span class="tex">|G|</span>, the image has order <span class="tex">p</span>. Thus the kernel has index <span class="tex">p</span> and equals <span class="tex">H</span>.</p></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.11"><a href="#q-3.3.11"><span class="number">3.3.11</span> Normalizers of triangular groups</a></h3>
+<p>In <span class="tex">G=\mathrm{GL}_n(\mathbb C)</span> let <span class="tex">B</span> be upper triangular and <span class="tex">U</span> upper unitriangular. Prove <span class="tex">N_G(U)=N_G(B)=B</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Conjugation by <span class="tex">B</span> preserves the upper unitriangular form of elements of <span class="tex">U</span>, so <span class="tex">B\subseteq N_G(U)</span>. Likewise <span class="tex">B\subseteq N_G(B)</span>.</p><p>Let <span class="tex">V_i=\langle e_1,\ldots,e_i\rangle</span>. The standard complete flag <span class="tex">0\subset V_1\subset\cdots\subset V_n=\mathbb C^n</span> is the unique complete flag invariant under <span class="tex">U</span> and also the unique one invariant under <span class="tex">B</span>. If <span class="tex">g</span> normalizes <span class="tex">U</span> or <span class="tex">B</span>, then <span class="tex">g</span> preserves the corresponding invariant complete flag. Thus <span class="tex">gV_i=V_i</span> for all <span class="tex">i</span>, that is, <span class="tex">g\in B</span>. Therefore <span class="tex">N_G(U)=N_G(B)=B</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.12"><a href="#q-3.3.12"><span class="number">3.3.12</span> Central series of the alternating group</a></h3>
+<p>Determine both central series of <span class="tex">A_4</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>We have <span class="tex">[A_4,A_4]=V_4=\{e,(12)(34),(13)(24),(14)(23)\}</span> and <span class="tex">[V_4,A_4]=V_4</span>, so the lower central series is <span class="tex">A_4\trianglerighteq V_4\trianglerighteq V_4\trianglerighteq\cdots</span>.</p><p>Also <span class="tex">Z(A_4)=\{e\}</span>, so the upper central series is <span class="tex">\{e\}\trianglelefteq\{e\}\trianglelefteq\cdots</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.13"><a href="#q-3.3.13"><span class="number">3.3.13</span> A nilpotence criterion</a></h3>
+<p>Prove that a finite group is nilpotent exactly when elements of coprime orders commute.</p>
+<details class="proof"><summary>Solution</summary><div><p>If <span class="tex">G</span> is nilpotent, then <span class="tex">G</span> is the direct product of its Sylow subgroups for the different primes. Elements of coprime order clearly commute.</p><p>Conversely, if elements of coprime order commute, any two Sylow subgroups <span class="tex">P,Q</span> for distinct primes commute elementwise. Fix <span class="tex">P</span>. It commutes with all the Sylow subgroups for the other primes, and these together with <span class="tex">P</span> generate <span class="tex">G</span>. Thus <span class="tex">P\trianglelefteq G</span>. Hence all Sylow subgroups are normal, <span class="tex">G</span> is their direct product and <span class="tex">G</span> is nilpotent.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.14"><a href="#q-3.3.14"><span class="number">3.3.14</span> Normal subgroups of each order</a></h3>
+<p>Let <span class="tex">H\trianglelefteq P</span> with <span class="tex">|P|=p^a</span> and <span class="tex">|H|=p^b</span>. Construct a subgroup inside <span class="tex">H</span> normal in <span class="tex">P</span> of each order <span class="tex">p^c</span> for <span class="tex">0\le c\le b</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>By induction on <span class="tex">c</span> construct <span class="tex">P_c\le H</span> with <span class="tex">|P_c|=p^c</span> and <span class="tex">P_c\trianglelefteq P</span>. For <span class="tex">c=0</span> take <span class="tex">P_0=\{e\}</span>.</p><p>Suppose <span class="tex">c&lt;b</span> and <span class="tex">P_c</span> has been constructed. Since <span class="tex">H/P_c</span> is a nontrivial normal subgroup of <span class="tex">P/P_c</span> and <span class="tex">P/P_c</span> is a <span class="tex">p</span>-group, the class equation gives <span class="tex">(H/P_c)\cap Z(P/P_c)\ne\{e\}</span>. In this intersection take a subgroup of order <span class="tex">p</span>, say <span class="tex">Q</span>. Then <span class="tex">Q\trianglelefteq P/P_c</span>. Write <span class="tex">\pi:P\to P/P_c</span> for the natural map and put <span class="tex">P_{c+1}=\pi^{-1}(Q)</span>. Thus <span class="tex">P_{c+1}\le H</span>, <span class="tex">P_{c+1}\trianglelefteq P</span> and <span class="tex">|P_{c+1}|=p|P_c|=p^{c+1}</span>. This completes the induction.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.15"><a href="#q-3.3.15"><span class="number">3.3.15</span> Character bounds</a></h3>
+<p>For a complex representation <span class="tex">\rho</span> of dimension <span class="tex">d</span> of a finite group prove <span class="tex">|\chi_\rho(g)|\le d</span> and characterize <span class="tex">\chi_\rho(g)=d</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Since <span class="tex">\rho(g)^{|g|}=I_d</span>, the eigenvalues <span class="tex">\lambda_1,\ldots,\lambda_d</span> are roots of unity. Thus <span class="tex">|\chi_\rho(g)|=|\sum_i\lambda_i|\le\sum_i|\lambda_i|=d</span>.</p><p>If <span class="tex">\chi_\rho(g)=d</span>, equality forces all <span class="tex">\lambda_i=1</span>. Moreover <span class="tex">\rho(g)</span> is diagonalizable, hence <span class="tex">\rho(g)=I_d</span>, that is, <span class="tex">g\in\ker\rho</span>. The converse is clear.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.16"><a href="#q-3.3.16"><span class="number">3.3.16</span> Central elements</a></h3>
+<p>Let <span class="tex">\rho:G\to\mathrm{GL}_n(\mathbb C)</span> represent a finite group, and take <span class="tex">z\in Z(G)</span>.</p>
+<p class="prompt" id="q-3.3.16-1"><a class="part-num" href="#q-3.3.16-1">(1)</a> Prove diagonalizability of each <span class="tex">\rho(g)</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>For a finite group <span class="tex">\rho(g)^{|g|}=I</span>, and <span class="tex">x^{|g|}-1</span> has no repeated roots over <span class="tex">\mathbb C</span>, so <span class="tex">\rho(g)</span> is diagonalizable.</p></div></details>
+<p class="prompt" id="q-3.3.16-2"><a class="part-num" href="#q-3.3.16-2">(2)</a> Show that each eigenspace of <span class="tex">\rho(z)</span> is a subrepresentation.</p><details class="proof"><summary>Solution (2)</summary><div><p>For any <span class="tex">g\in G</span>, since <span class="tex">gz=zg</span> we have <span class="tex">\rho(z)\rho(g)v=\rho(g)\rho(z)v=\lambda\rho(g)v</span>, so the eigenspace is invariant under <span class="tex">G</span>.</p></div></details>
+<p class="prompt" id="q-3.3.16-3"><a class="part-num" href="#q-3.3.16-3">(3)</a> Deduce that central elements act by scalars in an irreducible representation.</p><details class="proof"><summary>Solution (3)</summary><div><p>If <span class="tex">V</span> is irreducible, every nonzero eigenspace in (2) must be <span class="tex">V</span> itself. Thus <span class="tex">\rho(z)=\lambda I</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.17"><a href="#q-3.3.17"><span class="number">3.3.17</span> Two dihedral representations</a></h3>
+<p>Use the presentation <span class="tex">D_{2n}=\langle r,s\mid r^n=s^2=1,\ srs=r^{-1}\rangle</span>.</p>
+<p class="prompt" id="q-3.3.17-1"><a class="part-num" href="#q-3.3.17-1">(1)</a> Verify that <span class="tex">r\mapsto\begin{pmatrix}e^{2\pi i/n}&amp;0\\0&amp;e^{-2\pi i/n}\end{pmatrix}</span> and <span class="tex">s\mapsto\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}</span> define a representation <span class="tex">\Delta_1</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>Direct verification gives <span class="tex">\Delta_1(r)^n=\Delta_1(s)^2=I</span> and <span class="tex">\Delta_1(s)\Delta_1(r)\Delta_1(s)=\Delta_1(r)^{-1}</span>, so this defines a representation.</p></div></details>
+<p class="prompt" id="q-3.3.17-2"><a class="part-num" href="#q-3.3.17-2">(2)</a> Is it equivalent to <span class="tex">\Delta_2</span> given by <span class="tex">r\mapsto\begin{pmatrix}\cos(2\pi/n)&amp;-\sin(2\pi/n)\\\sin(2\pi/n)&amp;\cos(2\pi/n)\end{pmatrix}</span> and <span class="tex">s\mapsto\begin{pmatrix}-1&amp;0\\0&amp;1\end{pmatrix}</span>?</p><details class="proof"><summary>Solution (2)</summary><div><p>They are equivalent. Write <span class="tex">\theta=2\pi/n</span>. The eigenvalues of <span class="tex">\Delta_2(r)</span> on <span class="tex">\mathbb C^2</span> are <span class="tex">e^{i\theta},e^{-i\theta}</span>. Take the corresponding eigenvectors <span class="tex">v_+=(1,-i)^T</span> and <span class="tex">v_- =(-1,-i)^T</span>. In the basis <span class="tex">(v_+,v_-)</span> the matrix of <span class="tex">\Delta_2(r)</span> is diagonal and <span class="tex">\Delta_2(s)</span> interchanges the basis vectors. Thus the resulting matrices are exactly <span class="tex">\Delta_1(r),\Delta_1(s)</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.18"><a href="#q-3.3.18"><span class="number">3.3.18</span> Permutation characters</a></h3>
+<p>For a finite <span class="tex">G</span>-set <span class="tex">X</span>, prove that the character of <span class="tex">\mathbb C[X]</span> counts fixed points.</p>
+<details class="proof"><summary>Solution</summary><div><p>In the basis <span class="tex">\{[x]\}_{x\in X}</span>, the operator <span class="tex">\rho(g)</span> has a permutation matrix. A diagonal entry is <span class="tex">1</span> precisely when <span class="tex">gx=x</span>, so the trace equals the number of fixed points.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.19"><a href="#q-3.3.19"><span class="number">3.3.19</span> The representation on linear maps</a></h3>
+<p>For complex representations <span class="tex">V,W</span>, consider the action on <span class="tex">\operatorname{Hom}_{\mathbb C}(V,W)</span> given by <span class="tex">(g\phi)(v)=\rho_W(g)\phi(\rho_V(g^{-1})v)</span>.</p>
+<p class="prompt" id="q-3.3.19-1"><a class="part-num" href="#q-3.3.19-1">(1)</a> Verify the representation law.</p><details class="proof"><summary>Solution (1)</summary><div><p>On <span class="tex">\operatorname{Hom}_{\mathbb C}(V,W)</span> take the action <span class="tex">(\rho(g)\phi)(v)=\rho_W(g)\phi(\rho_V(g^{-1})v)</span>. Then <span class="tex">\rho(g)\rho(h)\phi=\rho(gh)\phi</span> and <span class="tex">\rho(e)\phi=\phi</span>, so it is a representation.</p></div></details>
+<p class="prompt" id="q-3.3.19-2"><a class="part-num" href="#q-3.3.19-2">(2)</a> Identify it with the tensor product <span class="tex">V^*\otimes W</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>Define the isomorphism <span class="tex">V^*\otimes W\to\operatorname{Hom}_{\mathbb C}(V,W)</span> by <span class="tex">f\otimes w\mapsto(v\mapsto f(v)w)</span>. It is compatible with the action of <span class="tex">G</span> and hence is an isomorphism of representations.</p></div></details>
+<p class="prompt" id="q-3.3.19-3"><a class="part-num" href="#q-3.3.19-3">(3)</a> Identify the invariant vectors.</p><details class="proof"><summary>Solution (3)</summary><div><p>We have <span class="tex">\rho(g)\phi=\phi</span> precisely when <span class="tex">\rho_W(g)\phi\rho_V(g^{-1})=\phi</span>, equivalently <span class="tex">\rho_W(g)\phi=\phi\rho_V(g)</span> for all <span class="tex">g\in G</span>, that is, <span class="tex">\phi\in\operatorname{Hom}_G(V,W)</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.3.20"><a href="#q-3.3.20"><span class="number">3.3.20</span> Characters of the symmetric and exterior squares</a></h3>
+<p>Express the characters of <span class="tex">\operatorname{Sym}^2 V</span> and <span class="tex">\bigwedge^2 V</span> in terms of <span class="tex">\chi_V(g)</span> and <span class="tex">\chi_V(g^2)</span> using the symmetric and alternating summands of <span class="tex">V\otimes V</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Let the eigenvalues of <span class="tex">\rho(g)</span> be <span class="tex">\lambda_1,\ldots,\lambda_d</span>. Then on <span class="tex">\operatorname{Sym}^2(V)</span> the eigenvalues are <span class="tex">\lambda_i\lambda_j</span> for <span class="tex">i\le j</span>, and on <span class="tex">\bigwedge^2(V)</span> they are <span class="tex">\lambda_i\lambda_j</span> for <span class="tex">i&lt;j</span>. Therefore</p><div class="display"><span class="tex">\chi_{\operatorname{Sym}^2(V)}(g)=\sum_{i\le j}\lambda_i\lambda_j=\frac12((\sum_i\lambda_i)^2+\sum_i\lambda_i^2)</span></div><div class="display"><span class="tex">\chi_{\bigwedge^2(V)}(g)=\sum_{i&lt;j}\lambda_i\lambda_j=\frac12((\sum_i\lambda_i)^2-\sum_i\lambda_i^2)</span></div><p>Also <span class="tex">\sum_i\lambda_i=\chi_V(g)</span> and <span class="tex">\sum_i\lambda_i^2=\chi_V(g^2)</span>, proving the identities.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+</section>
+<section class="chapter hw-group" id="s-4"><h2><a href="#s-4"><span class="number">3.4</span> More difficult questions</a></h2>
+<div class="exercise">
+<h3 id="q-3.4.1"><a href="#q-3.4.1"><span class="number">3.4.1</span> General linear groups</a></h3>
+<p>Consider <span class="tex">GL_n(\mathbb F_p)</span> for a prime <span class="tex">p</span>.</p>
+<p class="prompt" id="q-3.4.1-1"><a class="part-num" href="#q-3.4.1-1">(1)</a> Calculate its order.</p><details class="proof"><summary>Solution (1)</summary><div><p>Choosing linearly independent columns successively gives <span class="tex">|GL_n(\mathbb F_p)|=(p^n-1)(p^n-p)\cdots(p^n-p^{n-1})=p^{n(n-1)/2}\prod_{i=1}^n(p^i-1)</span>.</p></div></details>
+<p class="prompt" id="q-3.4.1-2"><a class="part-num" href="#q-3.4.1-2">(2)</a> Exhibit a Sylow <span class="tex">p</span>-subgroup.</p><details class="proof"><summary>Solution (2)</summary><div><p>Take the upper unitriangular group <span class="tex">U_n(\mathbb F_p)</span>. Its order is <span class="tex">p^{n(n-1)/2}</span>, so it is a Sylow <span class="tex">p</span>-subgroup.</p></div></details>
+<p class="prompt" id="q-3.4.1-3"><a class="part-num" href="#q-3.4.1-3">(3)</a> Count these subgroups.</p><details class="proof"><summary>Solution (3)</summary><div><p>Since <span class="tex">N_{GL_n(\mathbb F_p)}(U_n)=B_n(\mathbb F_p)</span> and <span class="tex">|B_n(\mathbb F_p)|=(p-1)^np^{n(n-1)/2}</span>, we have <span class="tex">n_p=\dfrac{\prod_{i=1}^n(p^i-1)}{(p-1)^n}</span>.</p></div></details>
+<p class="prompt" id="q-3.4.1-4"><a class="part-num" href="#q-3.4.1-4">(4)</a> Check the third Sylow theorem.</p><details class="proof"><summary>Solution (4)</summary><div><p>The expression above clearly divides <span class="tex">|GL_n(\mathbb F_p)|/|U_n(\mathbb F_p)|</span>. Also each factor satisfies <span class="tex">(p^i-1)/(p-1)\equiv1\pmod p</span>, hence <span class="tex">n_p\equiv1\pmod p</span>, in agreement with the third Sylow theorem.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.4.2"><a href="#q-3.4.2"><span class="number">3.4.2</span> The normalizer of a cyclic Sylow subgroup</a></h3>
+<p>Let <span class="tex">p</span> be the least prime divisor of <span class="tex">|G|</span> and suppose <span class="tex">P\in\operatorname{Syl}_p(G)</span> is cyclic. Prove <span class="tex">N_G(P)=C_G(P)</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Write <span class="tex">P=\langle a\rangle</span> with <span class="tex">|P|=p^n</span>. For <span class="tex">g\in N_G(P)</span> we have <span class="tex">gag^{-1}=a^x</span>, where <span class="tex">(x,p)=1</span>. Thus conjugation gives a homomorphism <span class="tex">N_G(P)\to\operatorname{Aut}(P)</span> with kernel <span class="tex">C_G(P)</span>.</p><p>Since <span class="tex">P</span> is cyclic, <span class="tex">P\le C_G(P)</span>. Also <span class="tex">P</span> is Sylow in <span class="tex">N_G(P)</span> for the prime <span class="tex">p</span>, so <span class="tex">p\nmid[N_G(P):C_G(P)]</span>. On the other hand <span class="tex">N_G(P)/C_G(P)</span> embeds in <span class="tex">\operatorname{Aut}(P)</span>, so its order divides <span class="tex">\varphi(p^n)=p^{n-1}(p-1)</span>. Thus <span class="tex">[N_G(P):C_G(P)]\mid p-1</span>. But this index divides <span class="tex">|G|</span> as well, and <span class="tex">p</span> is the smallest prime divisor of <span class="tex">|G|</span>, so the index can only be <span class="tex">1</span>. Thus <span class="tex">N_G(P)=C_G(P)</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.4.3"><a href="#q-3.4.3"><span class="number">3.4.3</span> Two possible nonidentity orders</a></h3>
+<p>Let <span class="tex">G</span> be finite nonabelian with every nonidentity element of order <span class="tex">p</span> or <span class="tex">q</span>, distinct primes. Assume its Sylow <span class="tex">q</span>-subgroup <span class="tex">H_q</span> is nontrivial, normal and abelian. Let <span class="tex">H_p</span> be Sylow for <span class="tex">p</span>.</p>
+<p class="prompt" id="q-3.4.3-1"><a class="part-num" href="#q-3.4.3-1">(1)</a> Identify <span class="tex">H_p</span> with the quotient by <span class="tex">H_q</span> and split <span class="tex">G</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>In <span class="tex">G</span> the only possible orders are <span class="tex">1,p,q</span>, so <span class="tex">|G|=p^\alpha q^\beta</span>. Since <span class="tex">H_q</span> is normal and <span class="tex">H_p\cap H_q=\{e\}</span>, the map <span class="tex">H_p\to G/H_q</span> is an isomorphism and <span class="tex">G=H_p\ltimes H_q</span>. Also <span class="tex">H_q</span> is abelian with nonidentity elements of order <span class="tex">q</span>, so <span class="tex">H_q\cong(\mathbb Z_q)^n</span>.</p></div></details>
+<p class="prompt" id="q-3.4.3-2"><a class="part-num" href="#q-3.4.3-2">(2)</a> Prove that the conjugation representation <span class="tex">M</span> on <span class="tex">H_q</span> is faithful and that nonidentity elements act semisimply with primitive <span class="tex">p</span>th roots as eigenvalues.</p><details class="proof"><summary>Solution (2)</summary><div><p>For <span class="tex">1\ne a\in H_p</span> we have <span class="tex">a^p=e</span>, hence <span class="tex">M(a)^p=I</span>. Since <span class="tex">p\ne q</span>, the polynomial <span class="tex">x^p-1</span> has no repeated roots over <span class="tex">\overline{\mathbb F}_q</span>, so <span class="tex">M(a)</span> is diagonalizable. If <span class="tex">1</span> were an eigenvalue, over <span class="tex">\mathbb F_q^n</span> there would be a nonzero fixed vector <span class="tex">v</span>. Then <span class="tex">a</span> would commute with <span class="tex">v</span> and <span class="tex">av</span> would have order <span class="tex">pq</span>, a contradiction. Thus all eigenvalues are primitive <span class="tex">p</span>th roots of unity. In particular <span class="tex">M(a)\ne I</span>, so <span class="tex">M</span> is injective.</p></div></details>
+<p class="prompt" id="q-3.4.3-3"><a class="part-num" href="#q-3.4.3-3">(3)</a> Show that commuting nonidentity elements of <span class="tex">H_p</span> are powers of one another and deduce <span class="tex">H_p\cong\mathbb Z_p</span>.</p><details class="proof"><summary>Solution (3)</summary><div><p>If <span class="tex">a,b\in H_p</span> are nontrivial and commute, then <span class="tex">M(a),M(b)</span> are simultaneously diagonalizable. Take a common eigenvector <span class="tex">v</span> with respective eigenvalues <span class="tex">\omega_1,\omega_2</span>, both primitive <span class="tex">p</span>th roots of unity. There is an integer <span class="tex">n</span> with <span class="tex">\omega_1=\omega_2^n</span>. Hence <span class="tex">M(ab^{-n})</span> has eigenvalue <span class="tex">1</span>. By (2), <span class="tex">ab^{-n}=e</span>, that is, <span class="tex">a=b^n</span>. The <span class="tex">p</span>-group <span class="tex">H_p</span> has nontrivial center. Take <span class="tex">1\ne z\in Z(H_p)</span>. All nonidentity elements lie in <span class="tex">\langle z\rangle</span>, so <span class="tex">H_p=\langle z\rangle\cong\mathbb Z_p</span>.</p></div></details>
+<p class="prompt" id="q-3.4.3-4"><a class="part-num" href="#q-3.4.3-4">(4)</a> Give the resulting description of <span class="tex">G</span>.</p><details class="proof"><summary>Solution (4)</summary><div><p>In conclusion <span class="tex">G\cong\mathbb Z_p\ltimes(\mathbb Z_q)^n</span>, and the generator acts by a matrix whose eigenvalues are all primitive <span class="tex">p</span>th roots of unity.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.4.4"><a href="#q-3.4.4"><span class="number">3.4.4</span> Square-free order</a></h3>
+<p>Classify groups of order <span class="tex">p_1\cdots p_m</span> for distinct primes in which every nonidentity element has prime order.</p>
+<details class="proof"><summary>Solution</summary><div><p>For <span class="tex">m=1</span>, <span class="tex">G\cong\mathbb Z_p</span>.</p><p>For <span class="tex">m=2</span>, let <span class="tex">p&lt;q</span>. Since the cyclic group <span class="tex">\mathbb Z_{pq}</span> contains an element of order <span class="tex">pq</span>, the group <span class="tex">G</span> must be nonabelian. Also <span class="tex">n_q\mid p</span> and <span class="tex">n_q\equiv1\pmod q</span>, so the Sylow <span class="tex">q</span>-subgroup is normal. Thus <span class="tex">G\cong\mathbb Z_q\rtimes\mathbb Z_p</span> with nontrivial action. Since <span class="tex">\operatorname{Aut}(\mathbb Z_q)\cong\mathbb Z_{q-1}</span>, such a group exists precisely when <span class="tex">p\mid q-1</span>. For each such pair <span class="tex">(p,q)</span> there is exactly one nonabelian semidirect product up to isomorphism. If <span class="tex">t x t^{-1}=x^u</span>, where <span class="tex">x</span> generates <span class="tex">\mathbb Z_q</span> and <span class="tex">t</span> generates <span class="tex">\mathbb Z_p</span>, then <span class="tex">u^p\equiv1\pmod q</span> and <span class="tex">u\not\equiv1\pmod q</span>. Thus <span class="tex">1+u+\cdots+u^{p-1}\equiv0\pmod q</span>, giving <span class="tex">(x^at)^p=1</span>. Hence all nonidentity elements have order <span class="tex">p</span> or <span class="tex">q</span>.</p><p>We show that <span class="tex">m\ge3</span> is impossible. Let <span class="tex">p</span> be the smallest prime divisor of <span class="tex">|G|</span>. By <a class="cross-ref" href="../homework-3/index.html#q-3.4.2">3.4.2</a> the Sylow <span class="tex">p</span>-subgroup <span class="tex">P</span> satisfies <span class="tex">N_G(P)=C_G(P)</span>. By Burnside’s normal <span class="tex">p</span>-complement theorem there exists a normal subgroup <span class="tex">K\trianglelefteq G</span> with <span class="tex">|K|=|G|/p</span>. The group <span class="tex">K</span> also satisfies the hypotheses, so induction on <span class="tex">m</span> gives <span class="tex">m\le3</span>.</p><p>If <span class="tex">m=3</span>, the two-prime case gives <span class="tex">K\cong\mathbb Z_q\rtimes\mathbb Z_r</span> with <span class="tex">r&lt;q</span> and nontrivial action. Its commutator subgroup <span class="tex">K'\cong\mathbb Z_q</span> is characteristic in <span class="tex">K</span>, hence normal in <span class="tex">G</span>. Also <span class="tex">G/K'</span> has order <span class="tex">pr</span> and still satisfies the hypotheses. It is therefore nonabelian with a normal commutator subgroup of order <span class="tex">r</span>. Conjugation gives <span class="tex">G/K'\to\operatorname{Aut}(K')\cong\mathbb Z_{q-1}</span>. Since the image is abelian, this homomorphism is trivial on <span class="tex">(G/K')'</span>. Thus an element of order <span class="tex">r</span> commutes elementwise with <span class="tex">K'</span>, producing an element of order <span class="tex">qr</span>, a contradiction.</p><p>The only possibilities are prime-order cyclic groups for <span class="tex">m=1</span> and, for <span class="tex">m=2</span> with <span class="tex">p&lt;q</span> and <span class="tex">p\mid q-1</span>, the nontrivial semidirect product <span class="tex">\mathbb Z_q\rtimes\mathbb Z_p</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.4.5"><a href="#q-3.4.5"><span class="number">3.4.5</span> Nonabelian groups of order a prime cubed</a></h3>
+<p>For <span class="tex">P</span> nonabelian of order <span class="tex">p^3</span>, determine the size of its center and the structure of the quotient by it.</p>
+<details class="proof"><summary>Solution</summary><div><p>A nontrivial finite <span class="tex">p</span>-group has nontrivial center, so <span class="tex">|Z(P)|=p,p^2</span> or <span class="tex">p^3</span>. If <span class="tex">|Z(P)|\ge p^2</span>, then <span class="tex">P/Z(P)</span> is cyclic or trivial, making <span class="tex">P</span> abelian, a contradiction. Hence <span class="tex">|Z(P)|=p</span>. Then <span class="tex">|P/Z(P)|=p^2</span> and this quotient cannot be cyclic, so <span class="tex">P/Z(P)\cong\mathbb Z_p\times\mathbb Z_p</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.4.6"><a href="#q-3.4.6"><span class="number">3.4.6</span> Products of commutators</a></h3>
+<p>Take the group presented by <span class="tex">a_1,\ldots,a_n</span> with <span class="tex">a_i^p=1</span> and all <span class="tex">b_{ij}=[a_i,a_j]</span> central with <span class="tex">b_{ij}^p=1</span> for <span class="tex">i&lt;j</span>.</p>
+<p class="prompt" id="q-3.4.6-1"><a class="part-num" href="#q-3.4.6-1">(1)</a> Show that <span class="tex">[G,G]</span> is generated by the <span class="tex">b_{ij}</span> and has order <span class="tex">p^{n(n-1)/2}</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>For the desired example take the group defined by these relations. Write <span class="tex">N=\binom n2</span>. Since all commutators are central, each element can be written as <span class="tex">a_1^{x_1}\cdots a_n^{x_n}\prod_{i&lt;j}b_{ij}^{z_{ij}}</span> with exponents modulo <span class="tex">p</span>. To see there are no further relations among the <span class="tex">b_{ij}</span>, consider the set <span class="tex">\mathbb F_p^n\times\mathbb F_p^N</span> with multiplication <span class="tex">(x,z)(y,w)=(x+y,z+w+B(x,y))</span>, where <span class="tex">B(x,y)=\sum_{i&lt;j}x_jy_i e_{ij}</span>. This is a group. Take <span class="tex">a_i=(e_i,0)</span>. Then <span class="tex">a_i^p=1</span> and <span class="tex">[a_i,a_j]</span> is a basis vector in the center up to sign, which does not affect independence. Thus the <span class="tex">b_{ij}</span> are independent, giving <span class="tex">[G,G]=\langle b_{ij}:i&lt;j\rangle\cong(\mathbb Z_p)^N</span> of order <span class="tex">p^N</span>.</p></div></details>
+<p class="prompt" id="q-3.4.6-2"><a class="part-num" href="#q-3.4.6-2">(2)</a> Bound the number of individual commutators by <span class="tex">p^{2n}</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>Since all <span class="tex">b_{ij}</span> are central, the commutator of any <span class="tex">x,y</span> depends only on the images of <span class="tex">x,y</span> in <span class="tex">G/[G,G]</span>. Also <span class="tex">G/[G,G]</span> is generated by <span class="tex">n</span> elements of order <span class="tex">p</span> and has order <span class="tex">p^n</span>, so there are at most <span class="tex">p^{2n}</span> distinct commutators.</p></div></details>
+<p class="prompt" id="q-3.4.6-3"><a class="part-num" href="#q-3.4.6-3">(3)</a> For fixed positive <span class="tex">k</span>, show that products of at most <span class="tex">k</span> commutators need not exhaust the derived group.</p><details class="proof"><summary>Solution (3)</summary><div><p>Products of at most <span class="tex">k</span> commutators give at most <span class="tex">p^{2nk}</span> possibilities, whereas <span class="tex">|[G,G]|=p^{n(n-1)/2}</span>. Take <span class="tex">n&gt;4k+1</span>. Then <span class="tex">2nk&lt;n(n-1)/2</span>, so some element of the commutator subgroup cannot be expressed as a product of at most <span class="tex">k</span> commutators.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.4.7"><a href="#q-3.4.7"><span class="number">3.4.7</span> A counting proof of Sylow’s theorem</a></h3>
+<p>For <span class="tex">|G|=n=p^rm</span> with <span class="tex">p\nmid m</span> and <span class="tex">0\le k\le r</span>, compute <span class="tex">v_p\binom n{p^k}</span> and use the action on subsets of size <span class="tex">p^k</span> to find a stabilizer of order <span class="tex">p^k</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>We have <span class="tex">\binom n{p^k}=\dfrac n{p^k}\binom{n-1}{p^k-1}</span>, where <span class="tex">v_p(n/p^k)=r-k</span>. By Lucas’s theorem <span class="tex">\binom{n-1}{p^k-1}\not\equiv0\pmod p</span>, so <span class="tex">v_p\bigl(\binom n{p^k}\bigr)=r-k</span>.</p><p>Let <span class="tex">A</span> be the set of all subsets of <span class="tex">G</span> of size <span class="tex">p^k</span>. Then <span class="tex">|A|=\binom n{p^k}</span>. Decompose <span class="tex">A</span> into <span class="tex">G</span>-orbits. By the divisibility above some orbit has size not divisible by <span class="tex">p^{r-k+1}</span>. Take a subset <span class="tex">S</span> in this orbit and denote its stabilizer by <span class="tex">H</span>. By orbit–stabilizer <span class="tex">v_p(|H|)\ge k</span>. On the other hand <span class="tex">H</span> acts freely on <span class="tex">S</span> by left multiplication, so <span class="tex">|H|\mid|S|=p^k</span>. Thus <span class="tex">|H|=p^k</span> as required.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=7" target="_blank" rel="noopener noreferrer">PDF p. 7</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.4.8"><a href="#q-3.4.8"><span class="number">3.4.8</span> Groups of order thirty</a></h3>
+<p>Suppose <span class="tex">|G|=30</span> and let <span class="tex">K,H</span> be Sylow subgroups for <span class="tex">5,3</span>, respectively.</p>
+<p class="prompt" id="q-3.4.8-1"><a class="part-num" href="#q-3.4.8-1">(1)</a> Prove at least one is normal.</p><details class="proof"><summary>Solution (1)</summary><div><p>By the Sylow theorems <span class="tex">n_5=1</span> or <span class="tex">6</span>, and <span class="tex">n_3=1</span> or <span class="tex">10</span>. If neither were normal, the <span class="tex">6</span> Sylow <span class="tex">5</span>-subgroups would contribute <span class="tex">6\cdot4=24</span> elements of order <span class="tex">5</span> and the <span class="tex">10</span> Sylow <span class="tex">3</span>-subgroups would contribute <span class="tex">10\cdot2=20</span> elements of order <span class="tex">3</span>. This already gives <span class="tex">44&gt;30</span> elements, a contradiction.</p></div></details>
+<p class="prompt" id="q-3.4.8-2"><a class="part-num" href="#q-3.4.8-2">(2)</a> Show that <span class="tex">HK</span> is cyclic.</p><details class="proof"><summary>Solution (2)</summary><div><p>By (1) at least one of <span class="tex">H,K</span> is normal, so <span class="tex">HK</span> is a subgroup with <span class="tex">|HK|=15</span>. In <span class="tex">HK</span> the Sylow <span class="tex">3</span>- and <span class="tex">5</span>-subgroups are both unique. Thus <span class="tex">HK\cong\mathbb Z_3\times\mathbb Z_5\cong\mathbb Z_{15}</span>.</p></div></details>
+<p class="prompt" id="q-3.4.8-3"><a class="part-num" href="#q-3.4.8-3">(3)</a> Classify the groups.</p><details class="proof"><summary>Solution (3)</summary><div><p>Since <span class="tex">[G:HK]=2</span>, we have <span class="tex">HK\trianglelefteq G</span>. By Cauchy’s theorem there exists a subgroup of order <span class="tex">2</span>, say <span class="tex">L</span>, and <span class="tex">G=HK\rtimes L\cong\mathbb Z_{15}\rtimes\mathbb Z_2</span>. Let <span class="tex">\mathbb Z_{15}=\langle a\rangle</span> and <span class="tex">L=\langle t\rangle</span>. Then <span class="tex">tat^{-1}=a^u</span> where <span class="tex">u^2\equiv1\pmod{15}</span>. Solving gives <span class="tex">u=1,4,11,14</span> modulo <span class="tex">15</span> and hence four groups, <span class="tex">\mathbb Z_{30}</span>, <span class="tex">\mathbb Z_3\times D_{10}</span>, <span class="tex">\mathbb Z_5\times S_3</span> and <span class="tex">D_{30}</span>. Here <span class="tex">D_{2m}</span> denotes the dihedral group of order <span class="tex">2m</span>. Their centers have orders <span class="tex">30,3,5,1</span> respectively, so they are pairwise nonisomorphic.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=7" target="_blank" rel="noopener noreferrer">PDF p. 7</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.4.9"><a href="#q-3.4.9"><span class="number">3.4.9</span> Simplicity of the alternating group</a></h3>
+<p>For <span class="tex">n\ge5</span>, prove simplicity of <span class="tex">A_n</span> by showing generation by three-cycles and reducing to finding one such cycle in any nontrivial normal subgroup. Use an element with as many fixed points as possible.</p>
+<details class="proof"><summary>Solution</summary><div><p>Assume <span class="tex">n\ge5</span>.</p><p>Step 1. An even permutation is a product of an even number of transpositions. The product of two distinct transpositions sharing a letter is a <span class="tex">3</span>-cycle. For two disjoint transpositions their product can be written as a product of two <span class="tex">3</span>-cycles. Thus <span class="tex">A_n</span> is generated by <span class="tex">3</span>-cycles.</p><p>Step 2. If <span class="tex">H\trianglelefteq A_n</span> contains a <span class="tex">3</span>-cycle, by normality it contains the conjugacy class of this <span class="tex">3</span>-cycle. When <span class="tex">n\ge5</span>, in <span class="tex">A_n</span> all <span class="tex">3</span>-cycles are conjugate, so <span class="tex">H=A_n</span>.</p><p>Step 3. The elements <span class="tex">u=\sigma\tau\sigma^{-1}\tau^{-1}</span> used below all belong to <span class="tex">H</span>. Choose <span class="tex">1\ne\sigma\in H</span> with the largest number of fixed points, equivalently with smallest support. If <span class="tex">\sigma</span> has a cycle of length at least <span class="tex">4</span>, take consecutive letters <span class="tex">a,b,c,d</span> on that cycle and put <span class="tex">\tau=(abc)</span>. Then <span class="tex">\sigma\tau\sigma^{-1}=(bcd)</span>, so <span class="tex">u=\sigma\tau\sigma^{-1}\tau^{-1}=(adb)</span> is a <span class="tex">3</span>-cycle belonging to <span class="tex">H</span>.</p><p>If <span class="tex">\sigma</span> contains a <span class="tex">3</span>-cycle <span class="tex">(abc)</span> and another nontrivial cycle, take <span class="tex">d</span> in the latter, write <span class="tex">\sigma(d)=e\ne d</span> and put <span class="tex">\tau=(abd)</span>. Then <span class="tex">\sigma\tau\sigma^{-1}=(bce)</span>, so <span class="tex">u=\sigma\tau\sigma^{-1}\tau^{-1}</span> is a <span class="tex">5</span>-cycle. By the previous case of a cycle of length at least <span class="tex">4</span>, the subgroup <span class="tex">H</span> still contains a <span class="tex">3</span>-cycle.</p><p>It remains to consider products of transpositions alone. Since <span class="tex">\sigma\in A_n</span> the number of transpositions is even. If there are at least four, take two transpositions in <span class="tex">\sigma</span>, say <span class="tex">(ab),(cd)</span>, and put <span class="tex">\tau=(abc)</span>. Then <span class="tex">u=\sigma\tau\sigma^{-1}\tau^{-1}</span> is a product of two disjoint transpositions, reducing the support from at least <span class="tex">8</span> letters to <span class="tex">4</span>. If there are exactly two, write <span class="tex">\sigma=(ab)(cd)</span>, take a fixed point <span class="tex">e</span> and put <span class="tex">\tau=(abe)</span>. Then <span class="tex">\sigma\tau\sigma^{-1}=\tau^{-1}</span>, hence <span class="tex">u=\sigma\tau\sigma^{-1}\tau^{-1}=\tau</span>. Thus <span class="tex">H</span> must contain a <span class="tex">3</span>-cycle, giving <span class="tex">H=A_n</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=7" target="_blank" rel="noopener noreferrer">PDF p. 7</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.4.10"><a href="#q-3.4.10"><span class="number">3.4.10</span> Series of triangular groups</a></h3>
+<p>Let <span class="tex">B_n(F)</span> be the invertible upper triangular group and <span class="tex">U_n(F)</span> its unitriangular subgroup.</p>
+<p class="prompt" id="q-3.4.10-1"><a class="part-num" href="#q-3.4.10-1">(1)</a> Find their lower and upper central series.</p><details class="proof"><summary>Solution (1)</summary><div><p>Write <span class="tex">U^{(r)}=\{I+A\in U_n(F):A_{ij}=0\text{ if  }0&lt;j-i&lt;r\}</span>, with <span class="tex">U^{(1)}=U_n(F)</span> and <span class="tex">U^{(n)}=\{I\}</span>. Matrix multiplication gives <span class="tex">[U^{(r)},U^{(s)}]\subseteq U^{(r+s)}</span> directly, and commutators of elementary matrices give the required generators.</p><p>For <span class="tex">U_n(F)</span> the lower central series is <span class="tex">\gamma_r(U_n)=U^{(r)}</span> for <span class="tex">1\le r\le n</span> and the upper central series is <span class="tex">Z_r(U_n)=U^{(n-r)}</span> for <span class="tex">0\le r\le n-1</span>, where <span class="tex">U^{(0)}</span> denotes <span class="tex">U_n</span>.</p><p>When <span class="tex">|F|&gt;2</span>, we have <span class="tex">Z(B_n(F))=\{aI:a\in F^\times\}</span> and <span class="tex">B_n(F)/Z(B_n(F))</span> has trivial center. Thus the upper central series of <span class="tex">B_n(F)</span> stabilizes after the first step at <span class="tex">Z(B_n(F))</span>. Also <span class="tex">[B_n(F),B_n(F)]=U_n(F)</span> and <span class="tex">[B_n(F),U_n(F)]=U_n(F)</span>, so the lower central series is <span class="tex">B_n(F)\trianglerighteq U_n(F)\trianglerighteq U_n(F)\trianglerighteq\cdots</span>.</p><p>When <span class="tex">F=\mathbb F_2</span> we have <span class="tex">B_n(F)=U_n(F)</span>, with the central series of <span class="tex">U_n</span> given above.</p></div></details>
+<p class="prompt" id="q-3.4.10-2"><a class="part-num" href="#q-3.4.10-2">(2)</a> Compute the derived series of <span class="tex">B_n(F)</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>When <span class="tex">|F|&gt;2</span>, we have <span class="tex">B_n(F)^{(1)}=U^{(1)}</span> and <span class="tex">B_n(F)^{(r)}=U^{(2^{r-1})}</span> for <span class="tex">r\ge1</span>. When <span class="tex">F=\mathbb F_2</span>, we have <span class="tex">B_n(F)^{(r)}=U^{(2^r)}</span> for <span class="tex">r\ge0</span>. Thus the derived series terminates and <span class="tex">B_n(F)</span> is solvable.</p></div></details>
+<p class="prompt" id="q-3.4.10-3"><a class="part-num" href="#q-3.4.10-3">Optional</a> Explain the Sylow decomposition of <span class="tex">U_n(\mathbb Z/m\mathbb Z)</span>.</p><details class="proof"><summary>Solution Optional</summary><div><p>By the Chinese remainder theorem <span class="tex">\mathbb Z/m\mathbb Z\cong\prod_{p^a\Vert m}\mathbb Z/p^a\mathbb Z</span>, so <span class="tex">U_n(\mathbb Z/m\mathbb Z)\cong\prod_{p^a\Vert m}U_n(\mathbb Z/p^a\mathbb Z)</span>. Each factor is a <span class="tex">p</span>-group, giving precisely the direct product of the Sylow subgroups.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=8" target="_blank" rel="noopener noreferrer">PDF p. 8</a></div></div>
+
+<div class="exercise">
+<h3 id="q-3.4.11"><a href="#q-3.4.11"><span class="number">3.4.11</span> Complements in permutation representations</a></h3>
+<p>Let a finite group <span class="tex">G</span> act on a finite set <span class="tex">X</span>, let <span class="tex">V=\mathbb C[X]</span> and let <span class="tex">W</span> be spanned by <span class="tex">\sum_{x\in X}[x]</span>.</p>
+<p class="prompt" id="q-3.4.11-1"><a class="part-num" href="#q-3.4.11-1">(1)</a> Show that the subspace <span class="tex">W^\circ</span> of coefficient sum zero is an invariant complement.</p><details class="proof"><summary>Solution (1)</summary><div><p>The group <span class="tex">G</span> merely permutes <span class="tex">\{[x]\}</span>, so it preserves the sum of coefficients. Thus <span class="tex">W^\circ</span> is a subrepresentation. Also <span class="tex">W\cap W^\circ=\{0\}</span>, and <span class="tex">\dim W=1</span> and <span class="tex">\dim W^\circ=|X|-1</span>, so <span class="tex">V=W\oplus W^\circ</span>.</p></div></details>
+<p class="prompt" id="q-3.4.11-2"><a class="part-num" href="#q-3.4.11-2">(2)</a> Prove uniqueness of this complement for transitive actions.</p><details class="proof"><summary>Solution (2)</summary><div><p>Let <span class="tex">W'</span> be another <span class="tex">G</span>-invariant complement. Projection along <span class="tex">W'</span> onto <span class="tex">W</span> gives a map <span class="tex">\pi:V\to W</span> which is a <span class="tex">G</span>-homomorphism with <span class="tex">\pi|_W=\operatorname{id}_W</span>. Since <span class="tex">G</span> is transitive on <span class="tex">X</span>, every <span class="tex">G</span>-invariant linear functional has the same value on all basis vectors <span class="tex">[x]</span>. Thus maps to <span class="tex">W</span> intertwining the <span class="tex">G</span>-action differ by at most a constant factor. The condition <span class="tex">\pi|_W=\operatorname{id}</span> uniquely determines that factor, so <span class="tex">\ker\pi=W^\circ</span> and <span class="tex">W'=W^\circ</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf#page=8" target="_blank" rel="noopener noreferrer">PDF p. 8</a></div></div>
+
+</section></article><div class="sequence"><a href="../homework-2/index.html" rel="prev">← Homework 2</a><a href="../homework-4/index.html" rel="next">Homework 4 →</a></div><footer><a href="#overview">Back to top</a><a href="../../../index.html#teaching/honor-algebra-i-2026">Course page</a></footer></main></div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>

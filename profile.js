@@ -60,7 +60,7 @@ We initially worked on this problem independently. In this joint work, we extend
     }
   ],
   // Seminar details, talks and reading lists live in content/seminars.js.
-  // Videos open off site. Use pdf for course notes and chapters for links into the PDF.
+  // Videos open off site. Full handouts and individual HTML readings are separate resources.
   lectures: [
     {
       id: 'honor-algebra-i-2026',
@@ -70,18 +70,67 @@ We initially worked on this problem independently. In this joint work, we extend
       url: 'https://www.bilibili.com/video/BV1T6eA6GE8n/',
       videoLabel: 'Watch on Bilibili',
       pdf: 'assets/honor-algebra-i-tutorials-fall-2026.pdf',
-      pages: 103,
-      chapters: [
-        { date: 'Sep 10', title: 'Examples of classical groups', page: 4 },
-        { date: 'Sep 24', title: 'Decompositions of algebraic groups', page: 12 },
-        { date: 'Oct 8', title: 'Representation theory of the symmetric group', page: 46 },
-        { date: 'Oct 22', title: 'Category theory', page: 59 },
-        { date: 'Nov 5', title: 'Commutative algebra', page: 66 },
-        { date: 'Nov 19', title: 'Functors of points, sheaves and stacks', page: 71 },
-        { date: 'Dec 3', title: 'The étale site of a point and Hilbert 90', page: 77 },
-        { date: 'Dec 17', title: 'Galois theory and number theory', page: 80 },
-        { title: 'Selected topics', page: 88 }
-      ]
+      pages: 111,
+      chapters: honorTutorials,
+      university: 'Peking University',
+      solutionsBy: 'Haoren Zhu',
+      entryYear: '2025',
+      homework: [{
+        title: 'Homework 1',
+        subject: 'Groups and homomorphisms',
+        page: 'notes/honor-algebra-i/homework-1/index.html',
+        count: 59,
+        pdf: 'https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework1.pdf'
+      }, {
+        title: 'Homework 2',
+        subject: 'Direct products, group actions and abelian groups',
+        page: 'notes/honor-algebra-i/homework-2/index.html',
+        count: 68,
+        pdf: 'https://faculty.bicmr.pku.edu.cn/~lxiao/2023fall/Homework2.pdf'
+      }, {
+        title: 'Homework 3',
+        subject: 'Sylow theory, solvable groups and representations',
+        page: 'notes/honor-algebra-i/homework-3/index.html',
+        count: 62,
+        pdf: 'https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework3.pdf'
+      }, {
+        title: 'Homework 4',
+        subject: 'Characters, representations and rings',
+        page: 'notes/honor-algebra-i/homework-4/index.html',
+        count: 61,
+        pdf: 'https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework4.pdf'
+      }, {
+        title: 'Homework 5',
+        subject: 'Factorization, ideals and modules',
+        page: 'notes/honor-algebra-i/homework-5/index.html',
+        count: 76,
+        pdf: 'https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework5.pdf'
+      }, {
+        title: 'Homework 6',
+        subject: 'Field extensions, separability and finite fields',
+        page: 'notes/honor-algebra-i/homework-6/index.html',
+        count: 58,
+        pdf: 'https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework6.pdf'
+      }, {
+        title: 'Homework 7',
+        subject: 'Galois theory and cyclotomic fields',
+        page: 'notes/honor-algebra-i/homework-7/index.html',
+        count: 63,
+        pdf: 'https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf'
+      }],
+      exams: [{
+        title: 'Practice final',
+        subject: 'Fall 2021',
+        page: 'notes/honor-algebra-i/practice-final-2021/index.html',
+        count: 10,
+        pdf: 'https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exercise-2021.pdf'
+      }, {
+        title: 'Alternative final',
+        subject: 'Fall 2022 · Version B',
+        page: 'notes/honor-algebra-i/alternative-final-2022/index.html',
+        count: 18,
+        pdf: 'https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf'
+      }]
     },
     {
       id: 'competition-number-theory-2025',

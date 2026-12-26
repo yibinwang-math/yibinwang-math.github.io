@@ -35,7 +35,8 @@ function allNotes(){
   const result=new Map(library.filter(n=>!n.sample).map(n=>[n.id,n]))
   localNotes.forEach(n=>result.set(n.id,n))
   articles.forEach(n=>result.set(n.id,n))
-  return [...result.values()].sort((a,b)=>b.date.localeCompare(a.date))
+  // Keep the tutorials in course order below the other notes.
+  return [...result.values()].sort((a,b)=>b.date.localeCompare(a.date)).concat(honorTutorials)
 }
 const findNote=id=>allNotes().find(n=>n.id===id)
 const isLocal=id=>localNotes.some(n=>n.id===id)
@@ -78,9 +79,15 @@ function searchSite(){
         const detail=q&&i!==-1?((i>24?'…':'')+n.body.slice(Math.max(i-24,0),i+55).replace(/[#*$]/g,'')):n.summary
         return result(n.page||'note/'+n.id,n.title,[n.designation||(n.sample?'Sample note':'Notes'),...noteTopics(n)].join(' · '),detail)
       }),
-      ...courses().filter(l=>matchText([navNames.teaching,'Lectures Video',l.videoLabel,l.pdf&&'Tutorial notes PDF',l.title,l.term,l.series,l.description,
-        ...(l.topics||[]),...(l.chapters||[]).map(c=>[c.date,c.title].join(' '))].join(' '),q))
+      ...courses().filter(l=>matchText([navNames.teaching,'Lectures Video',l.videoLabel,l.pdf&&'Full tutorial notes PDF',l.title,l.term,l.series,l.description,l.university,
+        ...(l.topics||[])].join(' '),q))
         .map(l=>result(coursePath(l),l.title,navNames.teaching,l.series||l.term||l.description)),
+      ...courses().flatMap(l=>(l.exams||[])
+        .filter(h=>matchText([h.title,h.subject,l.title,'Exam solutions English',l.university].join(' '),q))
+        .map(h=>result(h.page,h.title+' · '+h.subject,'Exam solutions · '+l.title,l.university))),
+      ...courses().flatMap(l=>(l.homework||[])
+        .filter(h=>matchText([h.title,h.subject,l.title,'Homework solutions English',l.solutionsBy,l.university,l.entryYear].join(' '),q))
+        .map(h=>result(h.page,h.title+' · '+h.subject,'Homework solutions · '+l.title,l.solutionsBy+' · '+l.university))),
       ...latestSeminars().flatMap(s=>{
         const path='seminars/'+s.id
         const label=seminarTerm(s)+' · '+s.title

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Étale sheaves, Galois actions, descent and degree-one étale cohomology.">
+<meta name="referrer" content="no-referrer">
+<title>The étale site of a point and Hilbert 90 · Honor Algebra I · Yibin Wang</title>
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../section-art.css">
+<link rel="stylesheet" href="tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../vendor/katex/katex.min.js"></script>
+<script defer src="macros.js"></script>
+<script defer src="../categorical-local-langlands/note.js?v=toc-1"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Fall 2026</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<details name="chapters"><summary><span>27</span>The étale site of a point</summary><div class="branch">
+<a class="section-start" href="#s-27">Section 27</a>
+<a class="l3" href="#s-27-1"><span>27.1</span>Comparison with covering spaces</a>
+</div></details>
+<a class="toc-root" href="#s-28"><span>28</span>Étale sheaves on a point</a>
+<details name="chapters"><summary><span>29</span>Degree-one étale cohomology</summary><div class="branch">
+<a class="section-start" href="#s-29">Section 29</a>
+<a class="l3" href="#s-29-1"><span>29.1</span>The Galois cocycle description</a>
+</div></details></nav>
+  </aside>
+  <main id="overview" tabindex="-1">
+    <article>
+      <header class="opening">
+        <span class="kicker">Tutorial 7 · Dec 3, 2026</span>
+        <h1>The étale site of a point and Hilbert 90</h1>
+        <div class="reading-links">
+          <a href="../../assets/honor-algebra-i-tutorials-fall-2026.pdf?v=111" target="_blank" rel="noopener">Full notes (PDF)</a>
+          <a href="../../index.html#notes">All notes</a>
+        </div>
+        
+      </header>
+<section class="chapter" id="s-27">
+<h2><span class="kicker">Section 27</span><a href="#s-27">The étale site of a point</a></h2>
+<p>Fix a field <span class="tex">k</span>, a separable closure <span class="tex">k^s</span>, and <span class="tex">G_k=\operatorname{Gal}(k^s/k)</span> with its profinite topology. An étale <span class="tex">k</span>-scheme is a disjoint union <span class="tex">U=\coprod_{i\in I}\operatorname{Spec}L_i</span>, with each <span class="tex">L_i/k</span> finite separable. The small étale site of <span class="tex">S=\operatorname{Spec}k</span> has these objects, <span class="tex">k</span>-morphisms as arrows, and jointly surjective families as coverings. Finite étale objects form a basis for this site and suffice to determine its sheaves. A separable closure serves as a base point for the fiber functor; one may choose an algebraic closure if a geometric point is required to have algebraically closed residue field.</p>
+<p>For <span class="tex">U=\coprod_i\operatorname{Spec}L_i</span>, the geometric fiber is</p>
+<div class="display"><span class="tex">\omega(U)=U(k^s)=\operatorname{Hom}_k(\operatorname{Spec}k^s,U)
+ =\coprod_i\operatorname{Hom}_{k\text{-alg}}(L_i,k^s).</span></div>
+<p>It is finite for finite étale <span class="tex">U</span>. The action is <span class="tex">\sigma\cdot\varphi=\sigma\circ\varphi</span>. In particular, a map from the spectrum of a field to a disjoint union chooses one component; the displayed fiber is a disjoint union, not a product.</p>
+<div class="statement thm" id="result-27-1"><div class="label"><a href="#result-27-1">Theorem 27.1</a></div>
+<p>The fiber functor induces an equivalence between finite étale <span class="tex">k</span>-schemes and finite continuous <span class="tex">G_k</span>-sets. Under it, <span class="tex">\pi_1^{\mathrm{\acute et}}(\operatorname{Spec}k,\overline s)\cong G_k</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>A transitive finite continuous <span class="tex">G_k</span>-set is <span class="tex">G_k/H</span> for an open subgroup <span class="tex">H</span>; it corresponds to <span class="tex">\operatorname{Spec}(k^s)^H</span>. A finite <span class="tex">G_k</span>-set is a disjoint union of its orbits. The Galois correspondence identifies the morphisms as well. Automorphisms of the resulting fiber functor recover <span class="tex">G_k</span>.</p>
+</div></details>
+<p>One may also write <span class="tex">G_k=\varprojlim_{L/k\text{ finite Galois},\ L\subset k^s}\operatorname{Gal}(L/k)</span>. This limit must use finite <em>Galois</em> subextensions. For arbitrary finite separable extensions, automorphisms need not restrict along every inclusion. Scheme automorphisms also reverse composition relative to field automorphisms; the fiber-functor convention fixes this harmless opposite-group issue.</p>
+<h3 id="s-27-1"><span class="number">27.1</span> <a href="#s-27-1">Comparison with covering spaces</a></h3>
+<p>For a connected, locally path-connected, semilocally simply connected space <span class="tex">X</span> and <span class="tex">x\in X</span>, a covering <span class="tex">E\to X</span> has fiber <span class="tex">M</span> over <span class="tex">x</span>. A loop <span class="tex">\gamma</span> and <span class="tex">m\in M</span> have a unique lift starting at <span class="tex">m</span>; its endpoint defines monodromy:</p>
+<div class="display"><img src="diagrams/diagram-32.svg?v=svg3" width="303" height="81" alt="Lifting a loop starting at m gives monodromy by its endpoint"></div>
+<p>With a consistent convention for path composition this gives an action of <span class="tex">\pi_1(X,x)</span> on <span class="tex">M</span>, and covering spaces correspond to <span class="tex">\pi_1(X,x)</span>-sets. For <span class="tex">\mathbf R\to S^1</span>, <span class="tex">t\mapsto e^{2\pi it}</span>, the fiber <span class="tex">\mathbf Z</span> is acted on by translation. Monodromy is an action on a fiber; it is not in general a group of deck transformations of <span class="tex">E</span>. Rather <span class="tex">\operatorname{Aut}_X(E)\cong\operatorname{Aut}_{\pi_1(X,x)}(M)</span>. The étale version uses a profinite group and continuous actions on discrete sets; finite covers see the profinite completion in the topological case.</p>
+</section>
+<section class="chapter" id="s-28">
+<h2><span class="kicker">Section 28</span><a href="#s-28">Étale sheaves on a point</a></h2>
+<div class="statement df" id="result-28-1"><div class="label"><a href="#result-28-1">Definition 28.1</a></div>
+<p>A sheaf of sets is a contravariant functor <span class="tex">\mathcal F</span> satisfying the equalizer condition for every covering family:</p>
+<div class="display"><span class="tex">\mathcal F(U)\longrightarrow\prod_i\mathcal F(U_i)
+\rightrightarrows\prod_{i,j}\mathcal F(U_i\times_U U_j).</span></div>
+<p>The first arrow identifies <span class="tex">\mathcal F(U)</span> with the equalizer of the two restriction maps. In particular <span class="tex">\mathcal F(\varnothing)=\{*\}</span> and <span class="tex">\mathcal F(\coprod_iU_i)=\prod_i\mathcal F(U_i)</span>. For abelian sheaves the equalizer may instead be written as the kernel of the difference of the two maps.</p>
+</div>
+<p>If <span class="tex">L/K</span> is finite Galois, then</p>
+<div class="display"><span class="tex">L\otimes_KL\xrightarrow{\sim}\prod_{\sigma\in\operatorname{Gal}(L/K)}L,
+\qquad a\otimes b\longmapsto(a\sigma(b))_\sigma.</span></div>
+<p>Applying the sheaf condition to <span class="tex">\operatorname{Spec}L\to\operatorname{Spec}K</span> therefore gives <span class="tex">\mathcal F(K)\cong\mathcal F(L)^{\operatorname{Gal}(L/K)}</span>. Indeed the two maps are <span class="tex">s\mapsto(s)_\sigma</span> and <span class="tex">s\mapsto(\sigma s)_\sigma</span>. Together with compatibility with disjoint unions, these Galois descent conditions characterize sheaves on the finite étale basis: every finite separable cover has a finite Galois refinement.</p>
+<div class="statement thm" id="result-28-2"><div class="label"><a href="#result-28-2">Theorem 28.2</a></div>
+<p>There is an equivalence <span class="tex">\mathsf{Sh}(S_{\mathrm{\acute et}})\simeq G_k\text{-}\mathsf{Set}_{\mathrm{disc,cont}}</span>. It sends <span class="tex">\mathcal F</span> to <span class="tex">\mathcal F_{\overline s}=\operatorname*{colim}_{k\subset L\subset k^s,
+[L:k]&lt;\infty}\mathcal F(L)</span>. The inverse sends <span class="tex">M</span> to <span class="tex">\mathcal F_M(U)=\operatorname{Hom}_{G_k}(U(k^s),M)</span>.</p>
+</div>
+<p>Here a continuous action on a discrete set means that every element has open stabilizer, equivalently is fixed by <span class="tex">G_L</span> for some finite separable <span class="tex">L/k</span>. The whole action need not factor through a single finite quotient.</p>
+<details class="proof" open><summary>Description of the equivalence</summary><div>
+<p>For <span class="tex">L\subset k^s</span>, equivariant maps <span class="tex">G_k/G_L\to M</span> are exactly <span class="tex">M^{G_L}</span>. The formulas therefore say <span class="tex">\mathcal F_M(L)=M^{G_L}</span>, with products on disjoint unions. These satisfy Galois descent. Conversely, the maps <span class="tex">\mathcal F(L)\to\mathcal F_{\overline s}</span> are injective by the sheaf condition for field-extension covers. If a germ is <span class="tex">G_L</span>-fixed, represent it over a finite extension, enlarge to a finite Galois extension of <span class="tex">L</span>, and apply the invariant description above to descend it to <span class="tex">L</span>. Thus <span class="tex">\mathcal F(L)=(\mathcal F_{\overline s})^{G_L}</span>, proving the two constructions are inverse on the basis and hence on all objects.</p>
+</div></details>
+</section>
+<section class="chapter" id="s-29">
+<h2><span class="kicker">Section 29</span><a href="#s-29">Degree-one étale cohomology</a></h2>
+<p>Abelian group objects give <span class="tex">\mathsf{Sh}(S_{\mathrm{\acute et}},\mathsf{Ab})\simeq
+G_k\text{-}\mathsf{Mod}_{\mathrm{disc,cont}}</span>. Global sections correspond to invariants; their derived functors give <span class="tex">H^i_{\mathrm{\acute et}}(S,\mathcal F)\cong
+H^i_{\mathrm{cont}}(G_k,\mathcal F_{\overline s})</span>. Only degree one will be needed below.</p>
+<p>Following the manuscript, we do not develop the general cohomology theory; we compute the particular degree-one group associated with <span class="tex">\mathbf G_m(\operatorname{Spec}L)=L^\times</span>.</p>
+<p>For a sheaf of groups <span class="tex">G</span>, <span class="tex">H^1(S,G)</span> is the pointed set of isomorphism classes of <span class="tex">G</span>-torsors. For an abelian sheaf it is an abelian group and agrees with the first derived-functor cohomology group. A torsor is locally isomorphic, compatibly with the action, to <span class="tex">G</span> acting on itself. Choosing trivializations over a cover <span class="tex">\mathcal U=\{U_i\to S\}</span> gives transition functions <span class="tex">g_{ij}\in G(U_i\times_SU_j)</span> such that <span class="tex">g_{ij}g_{jk}=g_{ik}</span> after pullback to triple overlaps. Changing trivializations replaces <span class="tex">g_{ij}</span> by <span class="tex">b_i^{-1}g_{ij}b_j</span>. Thus <span class="tex">\check H^1(\mathcal U,G)</span> classifies torsors trivialized by this cover; all torsors are obtained after allowing refinements:</p>
+<div class="display"><span class="tex">H^1(S,G)=\operatorname*{colim}_{\mathcal U}\check H^1(\mathcal U,G).</span></div>
+<p>A fixed arbitrary cover need not trivialize every torsor. The direct-limit notation in the nonabelian case means the corresponding equivalence relation on cocycles under refinement.</p>
+<p>For <span class="tex">\mathbf G_m</span>, the comparison we want is</p>
+<div class="display"><span class="tex">\begin{aligned}
+H^1_{\mathrm{\acute et}}(S,\mathbf G_m)
+&amp;\cong\{\text{line bundles on }S\}/\cong\\
+&amp;=\operatorname{Pic}(S)
+\cong H^1_{\mathrm{Zar}}(S,\mathbf G_m).
+\end{aligned}</span></div>
+<p>To justify this comparison, transition functions glue trivial line bundles, so effective descent for modules gives <span class="tex">H^1_{\mathrm{\acute et}}(S,\mathbf G_m)\cong\operatorname{Pic}(S)</span>. It is essential here to justify descent from étale-local line bundles to ordinary line bundles; the fact that the underlying space of <span class="tex">S</span> has one point does not itself supply that justification.</p>
+<div class="statement lem" id="result-29-1"><div class="label"><a href="#result-29-1">Lemma 29.1 (Finite Galois descent for vector spaces)</a></div>
+<p>Let <span class="tex">L/k</span> be finite Galois with group <span class="tex">G</span> and let <span class="tex">V</span> be a finite-dimensional <span class="tex">L</span>-vector space with semilinear <span class="tex">G</span>-action. Then <span class="tex">L\otimes_k V^G\to V</span> is an isomorphism.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Let <span class="tex">W</span> be the <span class="tex">L</span>-span of <span class="tex">V^G</span>. For <span class="tex">c\in L</span> and <span class="tex">v\in V</span> the vector <span class="tex">\sum_{\sigma\in G}\sigma(c)\,\sigma(v)</span> is invariant. If <span class="tex">W\ne V</span>, choose a nonzero <span class="tex">L</span>-linear functional <span class="tex">\lambda</span> vanishing on <span class="tex">W</span>. For every <span class="tex">v,c</span> we get <span class="tex">\sum_\sigma\lambda(\sigma(v))\sigma(c)=0</span>. Distinct field automorphisms are linearly independent as functions on <span class="tex">L</span> (Artin's independence lemma), so <span class="tex">\lambda(v)=0</span> for every <span class="tex">v</span>, a contradiction. Thus invariant vectors span <span class="tex">V</span>. Choose an invariant <span class="tex">L</span>-basis. An invariant linear combination of that basis has coefficients in <span class="tex">L^G=k</span>, proving the claim. For completeness, Artin's lemma follows from a shortest nontrivial relation <span class="tex">\sum a_i\sigma_i=0</span>: evaluating at <span class="tex">bc</span> and subtracting <span class="tex">\sigma_1(b)</span> times the relation evaluated at <span class="tex">c</span> yields a shorter relation for a suitable <span class="tex">b</span>.</p>
+</div></details>
+<p>Every étale trivialization over <span class="tex">k</span> can be refined by a finite Galois extension. The lemma therefore supplies the needed effective descent here, without assuming Hilbert 90. A descended line is a one-dimensional <span class="tex">k</span>-vector space, which is free. Consequently</p>
+<div class="display"><span class="tex">H^1_{\mathrm{\acute et}}(\operatorname{Spec}k,\mathbf G_m)
+\cong\operatorname{Pic}(\operatorname{Spec}k)=0.</span></div>
+<h3 id="s-29-1"><span class="number">29.1</span> <a href="#s-29-1">The Galois cocycle description</a></h3>
+<p>The stalk of <span class="tex">\mathbf G_m</span> is <span class="tex">(k^s)^\times</span> with its discrete continuous <span class="tex">G_k</span>-action. A continuous multiplicative <span class="tex">1</span>-cocycle is a map <span class="tex">c:G_k\to(k^s)^\times</span> with <span class="tex">c_{\sigma\tau}=c_\sigma\sigma(c_\tau)</span>. Two cocycles are equivalent if <span class="tex">c'_\sigma=b^{-1}c_\sigma\sigma(b)</span>; coboundaries have the form <span class="tex">c_\sigma=a^{-1}\sigma(a)</span>. Hence</p>
+<div class="display"><span class="tex">H^1_{\mathrm{cont}}(G_k,(k^s)^\times)=0.</span></div>
+<p>Continuity and compactness allow every such cocycle to be represented over a finite Galois extension: choose an open normal subgroup on which the cocycle is trivial and which fixes its finite image.</p>
+<div class="statement cor" id="result-29-2"><div class="label"><a href="#result-29-2">Corollary 29.2 (Classical Hilbert 90)</a></div>
+<p>For a cyclic extension <span class="tex">L/K</span> with generator <span class="tex">\sigma</span>, <span class="tex">u\in L^\times</span> has norm <span class="tex">1</span> if and only if <span class="tex">u=\sigma(a)/a</span> for some <span class="tex">a\in L^\times</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>If <span class="tex">[L:K]=n</span> and <span class="tex">N(u)=1</span>, define <span class="tex">c_{\sigma^r}=u\sigma(u)\cdots\sigma^{r-1}(u)</span> for <span class="tex">0\leq r&lt;n</span>, with <span class="tex">c_1=1</span>. The norm condition makes this a well-defined cocycle on the cyclic group: <span class="tex">c_{\sigma^n}=N(u)=1</span>, and splitting the product shows <span class="tex">c_{\sigma^{r+s}}=c_{\sigma^r}\sigma^r(c_{\sigma^s})</span>, including when <span class="tex">r+s\geq n</span>. Finite Galois descent, or the preceding vanishing, makes it a coboundary. If one uses the absolute-group vanishing, inflate the cocycle; the resulting <span class="tex">a\in K^s</span> is fixed by <span class="tex">G_L</span>, since <span class="tex">c_\tau=1</span> there, so <span class="tex">a\in L</span>. The converse follows by telescoping the norm product.</p>
+</div></details>
+<div class="statement thm" id="result-29-3"><div class="label"><a href="#result-29-3">Theorem 29.3 (Hilbert 90 for <span class="tex">\mathrm{GL}_n</span>)</a></div>
+<p><span class="tex">H^1_{\mathrm{cont}}(G_k,\mathrm{GL}_n(k^s))</span> is a singleton. Equivalently every continuous cocycle <span class="tex">A_{\sigma\tau}=A_\sigma\sigma(A_\tau)</span> has the form <span class="tex">A_\sigma=B^{-1}\sigma(B)</span> for some <span class="tex">B\in\mathrm{GL}_n(k^s)</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Over a finite Galois extension containing the cocycle, put <span class="tex">\sigma*v=A_\sigma\sigma(v)</span> on <span class="tex">L^n</span>. The cocycle identity makes this a semilinear action. By Lemma <a class="xref" href="#result-29-1">29.1</a>, choose an invariant basis whose column matrix is <span class="tex">P</span>. Then <span class="tex">A_\sigma\sigma(P)=P</span>, so <span class="tex">B=P^{-1}</span> has the required property. Equivalently, torsors under <span class="tex">\mathrm{GL}_n</span> classify rank-<span class="tex">n</span> vector bundles, and every such bundle on <span class="tex">\operatorname{Spec}k</span> is free.</p>
+</div></details>
+<p>For <span class="tex">n&gt;1</span> this is a pointed-set statement, not a statement about a naturally defined cohomology group. This argument uses <span class="tex">\mathrm{GL}_n</span>-torsors; it does not treat <span class="tex">B\mathrm{GL}_n</span> as a group object.</p>
+</section>
+    </article>
+    <div class="sequence"><a href="sheaves-and-stacks.html" rel="previous"><small>Previous</small>Functors of points, sheaves and stacks</a><a href="galois-and-number-theory.html" rel="next"><small>Next</small>Galois theory and number theory</a></div>
+    <footer><a href="#overview">Back to top</a><a href="../../index.html#teaching/honor-algebra-i-2026">All tutorials</a></footer>
+  </main>
+</div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>

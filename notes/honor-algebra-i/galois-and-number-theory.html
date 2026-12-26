@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Radicals, counting roots of x³ − x − 1, class field theory, modular forms and Artin and Hecke L-functions.">
+<meta name="referrer" content="no-referrer">
+<title>Galois theory and number theory · Honor Algebra I · Yibin Wang</title>
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../section-art.css">
+<link rel="stylesheet" href="tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../vendor/katex/katex.min.js"></script>
+<script defer src="macros.js"></script>
+<script defer src="../categorical-local-langlands/note.js?v=toc-1"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Fall 2026</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<details name="chapters"><summary><span>30</span>Galois theory</summary><div class="branch">
+<a class="section-start" href="#s-30">Section 30</a>
+<a class="l3" href="#s-30-1"><span>30.1</span>A nested radical in a cyclotomic field</a>
+</div></details>
+<details name="chapters"><summary><span>31</span>Galois representations, class field theory and L-functions</summary><div class="branch">
+<a class="section-start" href="#s-31">Section 31</a>
+<a class="l3" href="#s-31-1"><span>31.1</span>Counting roots by a permutation representation</a>
+<a class="l3" href="#s-31-2"><span>31.2</span>Step 1. Rings of integers and Dedekind–Kummer</a>
+<a class="l3" href="#s-31-3"><span>31.3</span>Step 2. Passing to the Galois closure</a>
+<a class="l3" href="#s-31-4"><span>31.4</span>Step 3. The Hilbert class field and the ideal class group</a>
+<a class="l3" href="#s-31-5"><span>31.5</span>From ideals to binary quadratic forms</a>
+<a class="l3" href="#s-31-6"><span>31.6</span>A weight one modular form</a>
+<a class="l3" href="#s-31-7"><span>31.7</span>Artin and Hecke L-functions</a>
+<a class="l3" href="#s-31-8"><span>31.8</span>Why the two L-functions agree in dimension one</a>
+<a class="l3" href="#s-31-9"><span>31.9</span>The cubic revisited</a>
+<a class="l4" href="#topic-31-1">Induction and the Euler factors</a>
+<a class="l4" href="#topic-31-2">The Fourier coefficients at arbitrary integers</a>
+<a class="l3" href="#s-31-10"><span>31.10</span>Two further polynomials</a>
+<a class="l4" href="#topic-31-3">The corrected modular form for x⁴-2</a>
+</div></details>
+<a class="toc-root" href="#references">References for the continuation</a></nav>
+  </aside>
+  <main id="overview" tabindex="-1">
+    <article>
+      <header class="opening">
+        <span class="kicker">Tutorial 8 · Dec 17, 2026</span>
+        <h1>Galois theory and number theory</h1>
+        <div class="reading-links">
+          <a href="../../assets/honor-algebra-i-tutorials-fall-2026.pdf?v=111" target="_blank" rel="noopener">Full notes (PDF)</a>
+          <a href="../../index.html#notes">All notes</a>
+        </div>
+        
+      </header>
+<section class="chapter" id="s-30">
+<h2><span class="kicker">Section 30</span><a href="#s-30">Galois theory</a></h2>
+<div class="statement ex" id="result-30-1"><div class="label"><a href="#result-30-1">Exercise 30.1 (Manuscript Exercise 1)</a></div>
+<p>An irreducible polynomial <span class="tex">f\in\mathbf Q[x]</span> cannot have three distinct roots <span class="tex">x_1,x_2,x_3</span> with <span class="tex">x_1+x_3=2x_2</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Embed its splitting field in <span class="tex">\mathbf C</span>. Order the finite set of roots lexicographically by <span class="tex">(\operatorname{Re}z,\operatorname{Im}z)</span>. By transitivity of the Galois action, choose <span class="tex">\sigma</span> taking <span class="tex">x_2</span> to the least root <span class="tex">m</span>. The real parts of <span class="tex">\sigma(x_1),\sigma(x_3)</span> are at least <span class="tex">\operatorname{Re}m</span> and average to it, so both equal it. Their imaginary parts are then at least <span class="tex">\operatorname{Im}m</span> and also average to it. Both roots equal <span class="tex">m</span>, contradicting distinctness.</p>
+</div></details>
+<div class="statement ex" id="result-30-2"><div class="label"><a href="#result-30-2">Exercise 30.2 (Manuscript Exercise 2)</a></div>
+<p>Two distinct roots of an irreducible polynomial over <span class="tex">\mathbf Q</span> cannot differ by a rational number.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>As suggested in the manuscript, use the same extremal-root method. Suppose <span class="tex">\alpha-\beta=r\in\mathbf Q\setminus\{0\}</span>. Exchange the two roots if necessary to make <span class="tex">r&gt;0</span>. By transitivity choose <span class="tex">\sigma</span> taking <span class="tex">\alpha</span> to the lexicographically least root. Then <span class="tex">\sigma(\beta)=\sigma(\alpha)-r</span> has smaller real part, a contradiction.</p>
+<p>An equivalent finite-orbit argument is also useful. If <span class="tex">\tau(\beta)=\alpha</span>, then <span class="tex">\tau^j(\beta)=\beta+jr</span>; the finite order of <span class="tex">\tau</span> forces <span class="tex">r=0</span>.</p>
+</div></details>
+<h3 id="s-30-1"><span class="number">30.1</span> <a href="#s-30-1">A nested radical in a cyclotomic field</a></h3>
+<div class="statement ex" id="result-30-3"><div class="label"><a href="#result-30-3">Exercise 30.3 (Manuscript Exercise 3)</a></div>
+<p>Let <span class="tex">p,q</span> be primes, possibly equal, and <span class="tex">a&gt;1</span> an integer which is not a <span class="tex">q</span>-th power. Determine all positive real numbers <span class="tex">\alpha=\sqrt[p]{2021+\sqrt[q]{a}}</span> expressible as a rational linear combination of roots of unity.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>The condition means <span class="tex">F=\mathbf Q(\alpha)\subset\mathbf Q(\zeta_N)</span> for some <span class="tex">N</span>. Since the cyclotomic Galois group is abelian, <span class="tex">F/\mathbf Q</span> is Galois and abelian. Also <span class="tex">F\subset\mathbf R</span>. The polynomial <span class="tex">X^q-a</span> is irreducible: choose a prime valuation of <span class="tex">a</span> whose exponent is not divisible by <span class="tex">q</span>; the ramification index in <span class="tex">\mathbf Q(\sqrt[q]{a})</span> is then divisible by <span class="tex">q</span>, so its degree is <span class="tex">q</span>. Since <span class="tex">\sqrt[q]{a}=\alpha^p-2021\in F</span> and <span class="tex">F</span> is normal, all conjugates <span class="tex">\zeta_q^j\sqrt[q]{a}</span> lie in <span class="tex">F</span>. They must be real, forcing <span class="tex">q=2</span>. Put <span class="tex">K=\mathbf Q(\sqrt a)</span>.</p>
+<p><em>Case <span class="tex">p=2</span>.</em> Let <span class="tex">\sigma\in\operatorname{Gal}(F/\mathbf Q)</span> send <span class="tex">\sqrt a</span> to <span class="tex">-\sqrt a</span>, and put <span class="tex">\beta=\sigma(\alpha)</span>. Then <span class="tex">\beta^2=2021-\sqrt a&gt;0</span>, so <span class="tex">a&lt;2021^2</span>. For <span class="tex">\tau\in\operatorname{Gal}(F/K)</span>, <span class="tex">\tau(\alpha)=\varepsilon\alpha</span> with <span class="tex">\varepsilon=\pm1</span>. Abelianity gives <span class="tex">\tau(\beta)=\sigma\tau(\alpha)=\varepsilon\beta</span>, hence <span class="tex">\alpha\beta\in K</span>. Writing <span class="tex">\alpha\beta=u+v\sqrt a</span> and squaring shows <span class="tex">uv=0</span>, since <span class="tex">(\alpha\beta)^2=2021^2-a\in\mathbf Q</span>. Thus either <span class="tex">2021^2-a</span> is a rational square or <span class="tex">(2021^2-a)/a</span> is a rational square.</p>
+<p>The latter alternative is impossible. Write <span class="tex">a=ds^2</span> with <span class="tex">d&gt;1</span> squarefree. Then <span class="tex">2021^2-a=dr^2</span> for some integer <span class="tex">r&gt;0</span>, so <span class="tex">d(r^2+s^2)=2021^2=43^2\cdot47^2</span>. Hence <span class="tex">d</span> is one of <span class="tex">43,47,2021</span>. In each case <span class="tex">2021^2/d</span> has a prime congruent to <span class="tex">3</span> modulo <span class="tex">4</span> to an odd power, and cannot be a sum of two squares. (If such a prime divides a sum of two squares, it divides both terms, so its valuation in the sum is even.) Therefore <span class="tex">2021^2-a=m^2</span> for an integer <span class="tex">1\leq m\leq2020</span>, and</p>
+<div class="display"><span class="tex">\alpha=\sqrt{\frac{2021+m}{2}}+\sqrt{\frac{2021-m}{2}}.</span></div>
+<p>Every such <span class="tex">a=2021^2-m^2</span> is <span class="tex">&gt;1</span> and nonsquare: a nontrivial integer solution of <span class="tex">a+m^2=2021^2</span> with <span class="tex">a</span> a square would contradict the same sum-of-two-squares argument for the factors <span class="tex">43,47</span>.</p>
+<p><em>Case <span class="tex">p</span> odd.</em> If <span class="tex">\tau\in\operatorname{Gal}(F/K)</span>, then <span class="tex">\tau(\alpha)^p=\alpha^p</span>; both numbers are real, so <span class="tex">\tau(\alpha)=\alpha</span>. Thus <span class="tex">F=K</span>. Write <span class="tex">\beta</span> for the conjugate of <span class="tex">\alpha</span> in <span class="tex">K</span>. The number <span class="tex">\alpha</span> is integral, being a root of <span class="tex">(X^p-2021)^2-a</span>; hence</p>
+<div class="display"><span class="tex">t=\alpha+\beta\in\mathbf Z,\qquad n=\alpha\beta\in\mathbf Z,
+\qquad \alpha^p+\beta^p=4042.</span></div>
+<p>Since <span class="tex">\alpha&gt;|\beta|</span>, <span class="tex">t&gt;0</span>. Let <span class="tex">S_j=\alpha^j+\beta^j</span>. Then <span class="tex">S_0=2</span>, <span class="tex">S_1=t</span>, and <span class="tex">S_{j+2}=tS_{j+1}-nS_j</span>. Induction gives <span class="tex">t\mid S_j</span> for odd <span class="tex">j</span>, so <span class="tex">t\mid4042=2\cdot43\cdot47</span>. Writing <span class="tex">\alpha=t/2+s</span>, <span class="tex">\beta=t/2-s</span> with <span class="tex">s&gt;0</span>, the binomial expansion gives <span class="tex">4042&gt;2(t/2)^p</span>. Thus <span class="tex">t&lt;2\sqrt[p]{2021}\leq2\sqrt[3]{2021}&lt;26</span>, and <span class="tex">t=1</span> or <span class="tex">2</span>.</p>
+<p>If <span class="tex">t=1</span> and <span class="tex">n</span> is even, all <span class="tex">S_j</span> for <span class="tex">j\geq1</span> are odd, a contradiction. If <span class="tex">n</span> is odd, the recurrence modulo <span class="tex">2</span> has period <span class="tex">0,1,1</span>; thus evenness of <span class="tex">S_p</span> forces <span class="tex">3\mid p</span>, hence <span class="tex">p=3</span>. Now <span class="tex">4042=S_3=1-3n</span>, so <span class="tex">n=-1347</span> and</p>
+<div class="display"><span class="tex">\alpha=\frac{1+\sqrt{5389}}2,\qquad
+\alpha^3=2021+674\sqrt{5389},\qquad a=674^2\cdot5389.</span></div>
+<p>The integer <span class="tex">5389</span> is nonsquare (<span class="tex">73^2&lt;5389&lt;74^2</span>), so this <span class="tex">a</span> is nonsquare.</p>
+<p>If <span class="tex">t=2</span>, write <span class="tex">\alpha=1+\sqrt d</span>, <span class="tex">\beta=1-\sqrt d</span> with <span class="tex">d=1-n\in\mathbf Z_{&gt;0}</span>. Then</p>
+<div class="display"><span class="tex">2021=\sum_{j=0}^{(p-1)/2}\binom p{2j}d^j\equiv1\pmod p.</span></div>
+<p>Thus <span class="tex">p\mid2020</span> and <span class="tex">p=5</span> or <span class="tex">101</span>. For <span class="tex">p=101</span>, the right side is at least <span class="tex">2^{100}&gt;2021</span>. For <span class="tex">p=5</span>, it gives <span class="tex">1+10d+5d^2=2021</span>, or <span class="tex">(d+1)^2=405</span>, impossible. This completes the necessity argument.</p>
+<p>To verify sufficiency without invoking the full Kronecker–Weber theorem, observe that for <span class="tex">N\geq2</span>,</p>
+<div class="display"><span class="tex">\sqrt N=i^{-(N-1)}\prod_{j=1}^{N-1}
+(\zeta_{4N}^{j}-\zeta_{4N}^{-j}).</span></div>
+<p>Indeed this is the positive product <span class="tex">\prod_{j=1}^{N-1}2\sin(\pi j/(2N))
+=\sqrt N</span>, obtained by pairing factors in the standard sine product. Expansion is a finite sum of roots of unity with rational coefficients. Also <span class="tex">\sqrt{u/v}=\sqrt{uv}/v</span> for positive integers <span class="tex">u,v</span>. All displayed answers therefore have the required form.</p>
+</div></details>
+<p>The complete answer is <span class="tex">q=2</span> and either <span class="tex">p=2</span>, <span class="tex">a=2021^2-m^2</span> (<span class="tex">1\leq m\leq2020</span>), or <span class="tex">p=3</span>, <span class="tex">a=674^2\cdot5389</span>.</p>
+<div class="statement ex" id="result-30-4"><div class="label"><a href="#result-30-4">Exercise 30.4 (Manuscript Exercise 4: sums of positive radicals)</a></div>
+<p>For positive integers <span class="tex">a_i</span> and positive integers <span class="tex">p_i</span>, <span class="tex">\sum_{i=1}^n\sqrt[p_i]{a_i}\in\mathbf Q</span> if and only if every <span class="tex">\sqrt[p_i]{a_i}</span> is an integer. Distinctness of the <span class="tex">a_i</span> is unnecessary.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Put <span class="tex">r_i=\sqrt[p_i]{a_i}&gt;0</span> and take a splitting field containing all <span class="tex">r_i</span> and the relevant roots of unity. Every conjugate of <span class="tex">r_i</span> has absolute value <span class="tex">r_i</span>, so <span class="tex">\operatorname{Re}\sigma(r_i)\leq r_i</span>, with equality only if <span class="tex">\sigma(r_i)=r_i</span>. If the sum is rational, taking real parts of <span class="tex">\sum_i\sigma(r_i)=\sum_i r_i</span> forces equality for every term and every <span class="tex">\sigma</span>. Thus all <span class="tex">r_i</span> are rational. Being algebraic integers, they are integers. The reverse implication is immediate.</p>
+</div></details>
+</section>
+<section class="chapter" id="s-31">
+<h2><span class="kicker">Section 31</span><a href="#s-31">Galois representations, class field theory and <span class="tex">L</span>-functions</a></h2>
+<p>Let <span class="tex">p</span> be a prime. We want to calculate</p>
+<div class="display"><span class="tex">N_p(f)=\#\{x\in\mathbf F_p\mid f(x)=0\},
+    \qquad f(x)=x^3-x-1.</span></div>
+<p>Here we count distinct roots. Let us first look at two examples.</p>
+<div class="display"><span class="tex">\begin{array}{c|c|c}
+p&amp;\text{roots of }f\text{ in }\mathbf F_p&amp;N_p(f)\\ \hline
+13&amp;\varnothing&amp;0\\
+59&amp;4,\ 13,\ 42&amp;3
+\end{array}</span></div>
+<p>Why do we put these two primes together? We have</p>
+<div class="display"><span class="tex">13\equiv59\pmod {23},\qquad
+    \disc(f)=-4(-1)^3-27(-1)^2=-23.</span></div>
+<p>Thus even knowing <span class="tex">p</span> modulo <span class="tex">|\disc(f)|</span> does not determine <span class="tex">N_p(f)</span>. We will prove the following result.</p>
+<div class="statement thm" id="result-31-1"><div class="label"><a href="#result-31-1">Theorem 31.1</a></div>
+<p>For <span class="tex">x,y\in\mathbf Z</span>, put</p>
+<div class="display"><span class="tex">Q_1(x,y)=x^2+xy+6y^2,\qquad Q_2(x,y)=2x^2+xy+3y^2.</span></div>
+<p>Then</p>
+<div class="display"><span class="tex">\boxed{\displaystyle
+    N_p(f)=
+    \begin{cases}
+       2,&amp;p=23,\\
+       1,&amp;\left(\frac p{23}\right)=-1,\\
+       3,&amp;p\ne23,\quad p=Q_1(x,y)\text{ for some }x,y,\\
+       0,&amp;p\ne23,\quad p=Q_2(x,y)\text{ for some }x,y.
+    \end{cases}}</span></div>
+</div>
+<p>Here is another way to state the answer. Write <span class="tex">q=e^{2\pi iz}</span> for <span class="tex">\operatorname{Im}z&gt;0</span>. We will also see that</p>
+<div class="display"><span class="tex">q\prod_{n\geq1}(1-q^n)(1-q^{23n})=\sum_{n\geq1}a_nq^n
+    \qquad\Longrightarrow\qquad
+    \boxed{N_p(f)=1+a_p.}</span></div>
+<p>How are these two answers related?</p>
+<h3 id="s-31-1"><span class="number">31.1</span> <a href="#s-31-1">Counting roots by a permutation representation</a></h3>
+<p>Let <span class="tex">P\in\mathbf Z[x]</span> be monic and separable. Denote its roots by <span class="tex">\alpha_1,\ldots,\alpha_n</span> and its splitting field by <span class="tex">M</span>. As in our discussion of representations of <span class="tex">S_n</span>, we have a permutation representation</p>
+<div class="display"><span class="tex">\rho_P:\Gal(M/\mathbf Q)\longrightarrow S_n
+    \longrightarrow\mathrm{GL}_n(\mathbf C),\qquad
+    \rho_P(\sigma)e_i=e_j\quad\text{if }\sigma(\alpha_i)=\alpha_j.</span></div>
+<div class="statement prop" id="result-31-2"><div class="label"><a href="#result-31-2">Proposition 31.2</a></div>
+<p>For <span class="tex">p\nmid\disc(P)</span> and <span class="tex">r\geq1</span>, we have</p>
+<div class="display"><span class="tex">\#\{x\in\mathbf F_{p^r}\mid P(x)=0\}
+    =\tr\bigl(\rho_P(\Frob_p)^r\bigr).</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Choose <span class="tex">\mathfrak P\mid p</span> in <span class="tex">M</span> and embed its residue field into <span class="tex">\overline{\mathbf F}_p</span>. The roots are integral and their reductions are distinct, since</p>
+<div class="display"><span class="tex">\prod_{i&lt;j}(\alpha_i-\alpha_j)^2=\disc(P)\notin\mathfrak P.</span></div>
+<p>In particular inertia fixes every root. The arithmetic Frobenius <span class="tex">\sigma</span> at <span class="tex">\mathfrak P</span> satisfies <span class="tex">\overline{\sigma(a)}=\bar a^p</span>. Hence</p>
+<div class="display"><span class="tex">\bar\alpha_i\in\mathbf F_{p^r}
+    \iff \bar\alpha_i^{\,p^r}=\bar\alpha_i
+    \iff \sigma^r(\alpha_i)=\alpha_i.</span></div>
+<p>The <span class="tex">i</span>-th diagonal entry of <span class="tex">\rho_P(\sigma)^r</span> is <span class="tex">1</span> precisely in this case, and is <span class="tex">0</span> otherwise. Changing <span class="tex">\mathfrak P</span> conjugates <span class="tex">\sigma</span> and leaves the trace unchanged.</p>
+</div></details>
+<div class="statement eg" id="result-31-3"><div class="label"><a href="#result-31-3">Example 31.3 (Quadratic reciprocity)</a></div>
+<p>For <span class="tex">P=x^2-d</span> with <span class="tex">d</span> a nonsquare, use the basis <span class="tex">e_1+e_2,e_1-e_2</span>. The two lines give</p>
+<div class="display"><span class="tex">\rho_P=\mathbf1\oplus\chi_d,\qquad
+    \chi_d(\sigma)=\frac{\sigma(\sqrt d)}{\sqrt d}.</span></div>
+<p>If <span class="tex">p\nmid2d</span>, Euler's criterion gives <span class="tex">\chi_d(\Frob_p)=(\frac dp)</span>. For <span class="tex">d=-23</span>, quadratic reciprocity gives</p>
+<div class="display"><span class="tex">N_p(x^2+23)=1+\left(\frac{-23}{p}\right)
+                    =1+\left(\frac p{23}\right).</span></div>
+<p>In this case knowing <span class="tex">p\bmod23</span> suffices.</p>
+</div>
+<h3 id="s-31-2"><span class="number">31.2</span> <a href="#s-31-2">Step 1. Rings of integers and Dedekind–Kummer</a></h3>
+<p>Recall that <span class="tex">\mathcal O_K</span> consists of the elements of a number field <span class="tex">K</span> satisfying a monic polynomial over <span class="tex">\mathbf Z</span>. Every nonzero integral ideal is a product of prime ideals, uniquely up to order. For example,</p>
+<div class="display"><span class="tex">\mathcal O_{\mathbf Q(i)}=\mathbf Z[i],\qquad
+    \mathcal O_{\mathbf Q(\sqrt5)}=\mathbf Z[(1+\sqrt5)/2].</span></div>
+<div class="statement thm" id="result-31-4"><div class="label"><a href="#result-31-4">Theorem 31.4 (Dedekind–Kummer)</a></div>
+<p>Let <span class="tex">K=\mathbf Q(\alpha)</span>, where <span class="tex">\alpha</span> is integral with minimal polynomial <span class="tex">f</span>. Suppose <span class="tex">p\nmid[\mathcal O_K:\mathbf Z[\alpha]]</span>. If <span class="tex">\bar f=\prod_i\bar g_i^{e_i}</span> with the <span class="tex">\bar g_i</span> distinct monic irreducible polynomials in <span class="tex">\mathbf F_p[x]</span>, then</p>
+<div class="display"><span class="tex">p\mathcal O_K=\prod_i\mathfrak p_i^{e_i},\qquad
+    \mathfrak p_i=(p,g_i(\alpha)),\qquad
+    [\mathcal O_K/\mathfrak p_i:\mathbf F_p]=\deg\bar g_i,</span></div>
+<p>where <span class="tex">g_i</span> is any lift of <span class="tex">\bar g_i</span> to <span class="tex">\mathbf Z[x]</span>.</p>
+</div>
+<p>The same argument over a number field requires the corresponding index condition at the prime under consideration.</p>
+<p>Return to <span class="tex">f=x^3-x-1</span>. It has no rational root, so it is irreducible. For a root <span class="tex">\alpha</span> and <span class="tex">K=\mathbf Q(\alpha)</span> we have</p>
+<div class="display"><span class="tex">-23=\disc(1,\alpha,\alpha^2)
+       =[\mathcal O_K:\mathbf Z[\alpha]]^2\disc(K).</span></div>
+<p>Thus <span class="tex">\mathcal O_K=\mathbf Z[\alpha]</span> and <span class="tex">\disc(K)=-23</span>. We can already see the degree-one primes from the following isomorphism, valid for every <span class="tex">p</span>,</p>
+<div class="display"><span class="tex">\mathcal O_K/p\mathcal O_K\simeq\mathbf F_p[x]/(\bar f).</span></div>
+<p>In fact <span class="tex">u\mapsto(p,\alpha-u)</span> gives a bijection</p>
+<div class="display"><span class="tex">\{u\in\mathbf F_p\mid f(u)=0\}
+    \xrightarrow{\ \sim\ }
+    \{\mathfrak p\subset\mathcal O_K\text{ prime}\mid N\mathfrak p=p\}.</span></div>
+<p>Here and below <span class="tex">N\mathfrak a=\#(\mathcal O_K/\mathfrak a)</span> for a nonzero integral ideal of <span class="tex">K</span>, and similarly for other number fields.</p>
+<h3 id="s-31-3"><span class="number">31.3</span> <a href="#s-31-3">Step 2. Passing to the Galois closure</a></h3>
+<p>Let <span class="tex">L</span> be the splitting field of <span class="tex">f</span>. The action on the roots is transitive. A permutation acts on <span class="tex">\prod_{i&lt;j}(\alpha_i-\alpha_j)</span> by its sign, and the square of this product is <span class="tex">-23</span>. Consequently</p>
+<div class="display"><span class="tex">\Gal(L/\mathbf Q)=S_3,\qquad
+    F=L^{A_3}=\mathbf Q(\sqrt{-23}),\qquad L=K(\sqrt{-23}).</span></div>
+<div class="display"><img src="diagrams/diagram-33.svg?v=svg3" width="225" height="115" alt="Fields between ℚ and L. K has degree three and F has degree two over ℚ."></div>
+<p>The constant vectors give a trivial subrepresentation. Its orthogonal complement consists of the vectors whose coordinates sum to zero. Thus</p>
+<div class="display"><span class="tex">\mathbf C^3=\mathbf C(1,1,1)\oplus
+    \underbrace{\{(x,y,z)\in\mathbf C^3\mid x+y+z=0\}}_{V},
+    \qquad \rho_f=\mathbf1\oplus\rho_{\mathrm{std}}.</span></div>
+<p>A permutation has trace equal to its number of fixed letters on <span class="tex">\mathbf C^3</span>. Subtracting <span class="tex">1</span> gives the trace on <span class="tex">V</span>.</p>
+<div class="display"><span class="tex">\begin{array}{c|c|c|r|r}
+\sigma&amp;\text{cycle lengths}&amp;\tr\rho_f(\sigma)&amp;
+\tr\rho_{\mathrm{std}}(\sigma)&amp;\det\rho_{\mathrm{std}}(\sigma)\\\hline
+1&amp;(1,1,1)&amp;3&amp;2&amp;1\\
+(12)&amp;(1,2)&amp;1&amp;0&amp;-1\\
+(123)&amp;(3)&amp;0&amp;-1&amp;1
+\end{array}</span></div>
+<p>The cycle lengths of <span class="tex">\Frob_p</span> are the degrees of the irreducible factors of <span class="tex">\bar f</span>, since the conjugates of a root form its Frobenius orbit. For <span class="tex">p\ne23</span> we have</p>
+<div class="display"><span class="tex">\boxed{\begin{aligned}
+      \tr\rho_{\mathrm{std}}(\Frob_p)&amp;=N_p(f)-1,\\
+      \det\rho_{\mathrm{std}}(\Frob_p)&amp;=\operatorname{sgn}(\Frob_p)
+                                    =\left(\frac p{23}\right).
+    \end{aligned}}</span></div>
+<p>For odd <span class="tex">p</span> the last equality follows from the quadratic example above. At <span class="tex">2</span> use <span class="tex">\omega=(1+\sqrt{-23})/2</span>. We have</p>
+<div class="display"><span class="tex">\mathcal O_F=\mathbf Z[\omega],\qquad
+    \omega^2-\omega+6=0,\qquad
+    X^2-X+6\equiv X(X-1)\pmod2.</span></div>
+<p>Thus <span class="tex">2</span> splits in <span class="tex">F</span> and <span class="tex">(\frac2{23})=1</span>. If <span class="tex">(\frac p{23})=-1</span>, the table gives <span class="tex">N_p(f)=1</span>. If <span class="tex">(\frac p{23})=1</span>, how do we distinguish the identity from a <span class="tex">3</span>-cycle?</p>
+<h3 id="s-31-4"><span class="number">31.4</span> <a href="#s-31-4">Step 3. The Hilbert class field and the ideal class group</a></h3>
+<div class="statement prop" id="result-31-5"><div class="label"><a href="#result-31-5">Proposition 31.5</a></div>
+<p>The extension <span class="tex">L/F</span> is the Hilbert class field of <span class="tex">F</span>. In particular,</p>
+<div class="display"><span class="tex">\Cl(\mathcal O_F)\xrightarrow{\ \sim\ }\Gal(L/F)=A_3,\qquad
+    {}[\mathfrak p]\longmapsto\Frob_{\mathfrak p}(L/F).</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>First we check that <span class="tex">L/F</span> is unramified. Away from <span class="tex">23</span> this follows from the discriminant. At <span class="tex">23</span> we have</p>
+<div class="display"><span class="tex">f(x)\equiv(x-3)(x-10)^2\pmod{23}.</span></div>
+<p>By Dedekind–Kummer a prime of <span class="tex">K</span> has ramification index <span class="tex">2</span>. Inertia in <span class="tex">L/\mathbf Q</span> fixes the unique root reducing to <span class="tex">3</span>, so it has order at most <span class="tex">2</span>. It therefore consists of the identity and a transposition. Hence for <span class="tex">\mathfrak P\mid23</span>,</p>
+<div class="display"><span class="tex">I_{\mathfrak P}(L/F)=I_{\mathfrak P}(L/\mathbf Q)\cap A_3=1.</span></div>
+<p>The field <span class="tex">F</span> has no real places. By the Hilbert class field theorem, the maximal unramified abelian extension <span class="tex">H_F</span> of <span class="tex">F</span> satisfies</p>
+<div class="display"><span class="tex">\Cl(\mathcal O_F)\simeq\Gal(H_F/F).</span></div>
+<p>Since <span class="tex">L/F</span> is cyclic of degree <span class="tex">3</span>, it suffices to show <span class="tex">h_F=3</span>.</p>
+<p>Let <span class="tex">\mathfrak q=(2,\omega)</span> and <span class="tex">\mathfrak r=(3,\omega)</span>. Both <span class="tex">2</span> and <span class="tex">3</span> split, as is clear from <span class="tex">X^2-X+6</span> modulo these primes. By Minkowski's bound every ideal class contains an integral ideal of norm</p>
+<div class="display"><span class="tex">\leq\frac{2}{\pi}\sqrt{23}&lt;4.</span></div>
+<p>Thus it suffices to consider <span class="tex">\mathcal O_F,\mathfrak q,\mathfrak r</span> and their conjugates. Now</p>
+<div class="display"><span class="tex">(\omega)=\mathfrak q\mathfrak r,\qquad
+    (\omega-2)=\mathfrak q^3.</span></div>
+<p>Indeed <span class="tex">N(\omega)=6</span>, while <span class="tex">N(\omega-2)=8</span> and <span class="tex">\omega-2</span> belongs to <span class="tex">\mathfrak q</span> but not to <span class="tex">\overline{\mathfrak q}=(2,\omega-1)</span>. Moreover,</p>
+<div class="display"><span class="tex">N(x+y\omega)=x^2+xy+6y^2
+      =\left(x+\frac y2\right)^2+\frac{23}4y^2</span></div>
+<p>never equals <span class="tex">2</span> for <span class="tex">x,y\in\mathbf Z</span>. Thus <span class="tex">c=[\mathfrak q]</span> is nontrivial, <span class="tex">c^3=1</span> and <span class="tex">[\mathfrak r]=c^{-1}</span>. Thus</p>
+<div class="display"><span class="tex">\Cl(\mathcal O_F)=\{1,c,c^{-1}\},\qquad
+  [H_F:F]=3=[L:F],</span></div>
+<p>and since <span class="tex">L\subseteq H_F</span>, we get <span class="tex">L=H_F</span>. As a check, the discriminant formula in the tower gives <span class="tex">\disc(L)=\disc(F)^3=-23^3</span>.</p>
+</div></details>
+<div class="statement rmk" id="result-31-6"><div class="label"><a href="#result-31-6">Remark 31.6</a></div>
+<p>For a tower <span class="tex">\mathfrak P\mid\mathfrak p\mid p</span> in <span class="tex">L/F/\mathbf Q</span> with <span class="tex">p\ne23</span>, which power of Frobenius occurs in the Artin map? Writing <span class="tex">d=[\mathcal O_F/\mathfrak p:\mathbf F_p]</span>, we have</p>
+<div class="display"><span class="tex">\Frob_{\mathfrak P}(L/F)=\Frob_{\mathfrak P}(L/\mathbf Q)^d.</span></div>
+<p>Indeed the two relative Frobenius maps on the residue field upstairs are <span class="tex">u\mapsto u^{N\mathfrak p}=u^{p^d}</span> and <span class="tex">u\mapsto u^p</span>, respectively.</p>
+</div>
+<h3 id="s-31-5"><span class="number">31.5</span> <a href="#s-31-5">From ideals to binary quadratic forms</a></h3>
+<p>Take a nonzero integral ideal <span class="tex">I=\mathbf Z\alpha+\mathbf Z\beta</span> in <span class="tex">F</span>. Why do we divide the norm form by <span class="tex">N(I)</span>? For <span class="tex">u=x\alpha+y\beta\ne0</span> we have <span class="tex">(u)\subseteq I</span>, whence</p>
+<div class="display"><span class="tex">\mathfrak a=(u)I^{-1}\subseteq\mathcal O_F,\qquad
+    [\mathfrak a]=[I]^{-1},\qquad
+    N\mathfrak a=\frac{N(x\alpha+y\beta)}{N(I)}.</span></div>
+<p>Conversely, if <span class="tex">[\mathfrak a]=[I]^{-1}</span> then <span class="tex">\mathfrak a I=(u)</span> for some <span class="tex">u\in I</span>. Since <span class="tex">\mathcal O_F^\times=\{\pm1\}</span>, precisely two elements <span class="tex">u,-u</span> give the same <span class="tex">\mathfrak a</span>. For <span class="tex">n\geq1</span> we get</p>
+<div class="display"><span class="tex">\boxed{\displaystyle
+ \frac12\#\{(x,y)\in\mathbf Z^2\mid N(x\alpha+y\beta)=nN(I)\}
+ =\#\{\mathfrak a\subseteq\mathcal O_F\mid N\mathfrak a=n,\
+                       [\mathfrak a]=[I]^{-1}\}.}</span></div>
+<p>Here are the three calculations. In the last column we record the class of the ideal being counted.</p>
+<div class="display"><span class="tex">\begin{array}{c|c|c|c}
+I&amp;u&amp;N(u)/N(I)&amp;[\mathfrak a]\\ \hline
+\mathcal O_F&amp;x+y\omega&amp;Q_1=x^2+xy+6y^2&amp;1\\
+\mathfrak q&amp;2x+y\omega&amp;Q_2=2x^2+xy+3y^2&amp;c^{-1}\\
+\overline{\mathfrak q}&amp;2x+y(\omega-1)&amp;Q_3=2x^2-xy+3y^2&amp;c
+\end{array}</span></div>
+<p>These are also the reduced forms of discriminant <span class="tex">-23</span>. Indeed, for a reduced form <span class="tex">[a,b,c']</span> we have <span class="tex">|b|\leq a\leq c'</span> and <span class="tex">b\geq0</span> in case of equality at either boundary. Hence</p>
+<div class="display"><span class="tex">3a^2\leq 4ac'-b^2=23,\qquad a=1\text{ or }2.</span></div>
+<p>The forms <span class="tex">Q_2,Q_3</span> give different proper classes. They represent the same integers since <span class="tex">Q_3(x,y)=Q_2(x,-y)</span> and the change of variables has determinant <span class="tex">-1</span>.</p>
+<details class="proof" open><summary>Proof of Theorem <a class="xref" href="#result-31-1">31.1</a></summary><div>
+<p>For <span class="tex">p=23</span> we already found the two roots <span class="tex">3,10</span>. Suppose <span class="tex">p\ne23</span>. If <span class="tex">p</span> is inert in <span class="tex">F</span>, its Frobenius is a transposition. The prime <span class="tex">(p)</span> of <span class="tex">F</span> is principal, so it splits completely in <span class="tex">L/F</span>. Accordingly</p>
+<div class="display"><span class="tex">N_p(f)=1,\qquad N_{p^2}(f)=3.</span></div>
+<p>If <span class="tex">(p)=\mathfrak p\overline{\mathfrak p}</span> in <span class="tex">F</span>, the two Frobenius elements agree for a compatible choice of primes since <span class="tex">d=1</span>. The preceding calculation with <span class="tex">n=p</span> and Artin reciprocity give</p>
+<div class="display"><span class="tex">\begin{array}{c|c|c|c}
+    &amp;\text{representation of }p &amp;\Frob_p\text{ up to conjugacy}&amp;N_p(f)\\\hline
+    {}[\mathfrak p]=1&amp;p=Q_1(x,y)&amp;1&amp;3\\
+    {}[\mathfrak p]\ne1&amp;p=Q_2(x,y)&amp;(123)&amp;0
+\end{array}</span></div>
+<p>This proves the theorem.</p>
+</div></details>
+<p>For comparison, here are all the residue degrees in the tower. Each entry lists the degrees over <span class="tex">\mathbf F_p</span> of the primes over <span class="tex">p</span>, once for each prime. At <span class="tex">23</span> the ramification indices must be recorded separately.</p>
+<div class="display"><span class="tex">\begin{array}{c|c|c|c}
+ p\ne23&amp;F&amp;L&amp;K\\\hline
+ \text{inert in }F &amp;(2)&amp;(2,2,2)&amp;(1,2)\\
+ \text{split, principal}&amp;(1,1)&amp;(1,1,1,1,1,1)&amp;(1,1,1)\\
+ \text{split, nonprincipal}&amp;(1,1)&amp;(3,3)&amp;(3)
+\end{array}</span></div>
+<div class="statement eg" id="result-31-7"><div class="label"><a href="#result-31-7">Example 31.7</a></div>
+<p>We can now explain the examples at the beginning of the lecture.</p>
+<div class="display"><span class="tex">13=Q_2(2,1),\qquad 59=Q_1(5,2).</span></div>
+<p>Both primes split in <span class="tex">F</span>. Only the primes above <span class="tex">59</span> are principal. The factorizations over the two finite fields are</p>
+<div class="display"><span class="tex">\begin{array}{c|l}
+    \mathbf F_{13}&amp;x^3-x-1\text{ is irreducible}\\
+    \mathbf F_{59}&amp;x^3-x-1=(x-4)(x-13)(x-42).
+    \end{array}</span></div>
+</div>
+<h3 id="s-31-6"><span class="number">31.6</span> <a href="#s-31-6">A weight one modular form</a></h3>
+<p>Let <span class="tex">r_Q(n)</span> denote the number of pairs <span class="tex">(x,y)\in\mathbf Z^2</span> such that <span class="tex">Q(x,y)=n</span>. At a split prime there are two ideals of norm <span class="tex">p</span>. If they are principal, both contribute to <span class="tex">Q_1</span>. Otherwise one contributes to <span class="tex">Q_2</span> and the other to <span class="tex">Q_3</span>. Thus</p>
+<div class="display"><span class="tex">\begin{array}{c|r|r|r|r}
+ &amp;r_{Q_1}(p)&amp;r_{Q_2}(p)&amp;r_{Q_3}(p)&amp;N_p(f)-1\\\hline
+ p\text{ inert in }F &amp;0&amp;0&amp;0&amp;0\\
+ p\text{ split, principal}&amp;4&amp;0&amp;0&amp;2\\
+ p\text{ split, nonprincipal}&amp;0&amp;2&amp;2&amp;-1\\
+ p=23&amp;2&amp;0&amp;0&amp;1
+\end{array}</span></div>
+<p>In the last row <span class="tex">(\sqrt{-23})</span> is the unique ideal of norm <span class="tex">23</span>. This explains the factor <span class="tex">1/2</span> in the formula</p>
+<div class="display"><span class="tex">N_p(f)-1=\tfrac12\bigl(r_{Q_1}(p)-r_{Q_2}(p)\bigr).</span></div>
+<p>Let us put all the representation numbers into one power series. Write</p>
+<div class="display"><span class="tex">\theta_Q(z)=\sum_{x,y\in\mathbf Z}q^{Q(x,y)},\qquad
+    \eta(z)=q^{1/24}\prod_{n\geq1}(1-q^n),\qquad q=e^{2\pi iz}.</span></div>
+<div class="statement prop" id="result-31-8"><div class="label"><a href="#result-31-8">Proposition 31.8</a></div>
+<p>For <span class="tex">\operatorname{Im}z&gt;0</span> we have</p>
+<div class="display"><span class="tex">\boxed{g(z):=\tfrac12(\theta_{Q_1}(z)-\theta_{Q_2}(z))
+                =\eta(z)\eta(23z).}</span></div>
+<p>In particular, writing <span class="tex">g(z)=\sum_{n\geq1}a_nq^n</span>, we have <span class="tex">N_p(f)=1+a_p</span> for every prime <span class="tex">p</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>We give a short proof using three standard results on modular forms. The theta series theorem for primitive positive definite binary forms of discriminant <span class="tex">-23</span> gives</p>
+<div class="display"><span class="tex">\theta_{Q_i}\in M_1(\Gamma_0(23),\chi_{-23}),\qquad
+    \chi_{-23}(n)=\left(\frac n{23}\right).</span></div>
+<p>The eta product criterion puts <span class="tex">\eta(z)\eta(23z)</span> in the same space. Indeed the weight is <span class="tex">(1+1)/2</span>, both congruence sums are <span class="tex">1+23=24</span>, the character is <span class="tex">\chi_{-23}</span>, and the orders at <span class="tex">0</span> and <span class="tex">\infty</span> are both <span class="tex">1</span>. Sturm's bound in this space is</p>
+<div class="display"><span class="tex">\frac1{12}[\mathrm{SL}_2(\mathbf Z):\Gamma_0(23)]
+    =\frac{23+1}{12}=2.</span></div>
+<p>The constant terms cancel and a direct count gives</p>
+<div class="display"><span class="tex">\begin{aligned}
+    \theta_{Q_1}&amp;=1+2q+O(q^3),&amp;
+    \theta_{Q_2}&amp;=1+2q^2+O(q^3),\\
+    \tfrac12(\theta_{Q_1}-\theta_{Q_2})&amp;=q-q^2+O(q^3),&amp;
+    \eta(z)\eta(23z)&amp;=q-q^2+O(q^3).
+  \end{aligned}</span></div>
+<p>This proves the identity. Comparing coefficients at primes proves the second assertion.</p>
+</div></details>
+<div class="statement question" id="result-31-9"><div class="label"><a href="#result-31-9">Question 31.9</a></div>
+<p>We have explained <span class="tex">a_p</span> for every prime <span class="tex">p</span>. What does <span class="tex">a_n</span> count when <span class="tex">n</span> is not prime? For instance, is <span class="tex">1+a_{p^2}</span> the number of roots in <span class="tex">\mathbf F_{p^2}</span>?</p>
+</div>
+<h3 id="s-31-7"><span class="number">31.7</span> <a href="#s-31-7">Artin and Hecke <span class="tex">L</span>-functions</a></h3>
+<p>We use only the finite Euler factors. All products below converge absolutely for <span class="tex">\operatorname{Re}s&gt;1</span> for the finite order characters and finite image representations considered here.</p>
+<div class="statement df" id="result-31-10"><div class="label"><a href="#result-31-10">Definition 31.10 (Artin <span class="tex">L</span>-function)</a></div>
+<p>Let <span class="tex">M/k</span> be a finite Galois extension of number fields and <span class="tex">\rho:\Gal(M/k)\to\mathrm{GL}(V)</span> a finite-dimensional complex representation. For a prime <span class="tex">\mathfrak P</span> above <span class="tex">\mathfrak p</span>, the decomposition and inertia groups fit into the exact sequence</p>
+<div class="display"><span class="tex">1\longrightarrow I_{\mathfrak P}\longrightarrow D_{\mathfrak P}
+   \longrightarrow\Gal\bigl(\kappa(\mathfrak P)/\kappa(\mathfrak p)\bigr)
+   \longrightarrow1.</span></div>
+<p>Let <span class="tex">\sigma</span> lift <span class="tex">u\mapsto u^{N\mathfrak p}</span> in the last group. Define</p>
+<div class="display"><span class="tex">L_{\mathfrak p}(s,\rho)
+     =\det\left(1-(N\mathfrak p)^{-s}\rho(\sigma)
+                   \mid V^{I_{\mathfrak P}}\right)^{-1},
+   \qquad
+   L_k(s,\rho)=\prod_{\mathfrak p}L_{\mathfrak p}(s,\rho).</span></div>
+</div>
+<p>Two lifts differ by inertia and hence agree on <span class="tex">V^{I_{\mathfrak P}}</span>. Changing <span class="tex">\mathfrak P</span> conjugates the entire construction. If <span class="tex">\dim V=1</span> and <span class="tex">\rho=\chi</span>, this definition simplifies considerably.</p>
+<div class="display"><span class="tex">V^{I_{\mathfrak P}}=
+   \begin{cases}
+      V,&amp;\chi|_{I_{\mathfrak P}}=1,\\
+      0,&amp;\chi|_{I_{\mathfrak P}}\ne1.
+   \end{cases}
+   \qquad
+   L_{\mathfrak p}(s,\chi)=
+   \begin{cases}
+     (1-\chi(\sigma)(N\mathfrak p)^{-s})^{-1},
+          &amp;\chi|_{I_{\mathfrak P}}=1,\\
+     1,&amp;\chi|_{I_{\mathfrak P}}\ne1.
+   \end{cases}</span></div>
+<p>Indeed, a nontrivial scalar on a line fixes only <span class="tex">0</span>. In particular the ramification to consider is that of the character.</p>
+<div class="statement eg" id="result-31-11"><div class="label"><a href="#result-31-11">Example 31.11 (The trivial character)</a></div>
+<p>For any <span class="tex">M/k</span>, even at primes ramified in <span class="tex">M</span>, we have</p>
+<div class="display"><span class="tex">L_k(s,\mathbf1)=\prod_{\mathfrak p}(1-(N\mathfrak p)^{-s})^{-1}
+       =\sum_{0\ne\mathfrak a\subseteq\mathcal O_k}\frac1{(N\mathfrak a)^s}
+       =\zeta_k(s).</span></div>
+<p>The middle equality follows from unique factorization of ideals.</p>
+</div>
+<div class="statement df" id="result-31-12"><div class="label"><a href="#result-31-12">Definition 31.12 (Hecke <span class="tex">L</span>-function)</a></div>
+<p>A Hecke character of <span class="tex">k</span> is a continuous character <span class="tex">\lambda:k^\times\backslash\mathbb A_k^\times\to\mathbf C^\times</span>. Here an idèle is a tuple <span class="tex">(x_v)_v</span> with <span class="tex">x_v\in k_v^\times</span> and <span class="tex">x_v\in\mathcal O_v^\times</span> at almost every finite place. We take the quotient by the diagonal copy of <span class="tex">k^\times</span>. Write</p>
+<div class="display"><span class="tex">\lambda_{\mathfrak p}(u)=\lambda(1,\ldots,1,u,1,\ldots),
+    \qquad u\in k_{\mathfrak p}^\times.</span></div>
+<p>Here <span class="tex">\mathcal O_{\mathfrak p}</span> denotes the ring of integers of the completion <span class="tex">k_{\mathfrak p}</span>. Write <span class="tex">\varpi_{\mathfrak p}</span> for a uniformizer. The local and global factors are</p>
+<div class="display"><span class="tex">L_{\mathfrak p}(s,\lambda)=
+   \begin{cases}
+     (1-\lambda_{\mathfrak p}(\varpi_{\mathfrak p})(N\mathfrak p)^{-s})^{-1},
+         &amp;\lambda_{\mathfrak p}|_{\mathcal O_{\mathfrak p}^\times}=1,\\
+     1,&amp;\text{otherwise},
+   \end{cases}
+  \qquad L_k(s,\lambda)=\prod_{\mathfrak p}L_{\mathfrak p}(s,\lambda).</span></div>
+</div>
+<p>In the first case the value is independent of the uniformizer, since two choices differ by a unit. Set <span class="tex">\lambda(\mathfrak p)</span> equal to this value in the first case and to <span class="tex">0</span> in the second. Extending multiplicatively,</p>
+<div class="display"><span class="tex">L_k(s,\lambda)=
+   \sum_{0\ne\mathfrak a\subseteq\mathcal O_k}
+         \frac{\lambda(\mathfrak a)}{(N\mathfrak a)^s}.</span></div>
+<p>For example, a character of <span class="tex">\Cl(\mathcal O_k)</span> gives a Hecke character by sending an idèle to the class of its fractional ideal <span class="tex">\prod_{\mathfrak p}\mathfrak p^{v_{\mathfrak p}(x_{\mathfrak p})}</span>. A diagonal element gives a principal ideal, as required.</p>
+<h3 id="s-31-8"><span class="number">31.8</span> <a href="#s-31-8">Why the two <span class="tex">L</span>-functions agree in dimension one</a></h3>
+<div class="statement thm" id="result-31-13"><div class="label"><a href="#result-31-13">Theorem 31.13</a></div>
+<p>Let <span class="tex">\chi:\Gal(M/k)\to\mathbf C^\times</span> be a one-dimensional representation. There is a finite order Hecke character <span class="tex">\widetilde\chi</span> of <span class="tex">k</span> such that, at every finite prime,</p>
+<div class="display"><span class="tex">L_{\mathfrak p}(s,\chi)=L_{\mathfrak p}(s,\widetilde\chi).
+    \qquad\text{In particular}\qquad
+    \boxed{L_k(s,\chi)=L_k(s,\widetilde\chi).}</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Let <span class="tex">E=M^{\ker\chi}</span>. Since <span class="tex">\mathbf C^\times</span> is abelian, <span class="tex">E/k</span> is abelian. The images of decomposition and inertia groups in <span class="tex">\Gal(E/k)</span> are the corresponding groups for <span class="tex">E/k</span>. Hence passing from <span class="tex">M</span> to <span class="tex">E</span> does not change any factor.</p>
+<p>Apply the global reciprocity theorem to <span class="tex">E/k</span>, with the arithmetic Frobenius convention. Its reciprocity map gives an isomorphism</p>
+<div class="display"><span class="tex">\operatorname{Art}_{E/k}:
+    \mathbb A_k^\times/
+      \bigl(k^\times N_{E/k}\mathbb A_E^\times\bigr)
+       \xrightarrow{\ \sim\ }\Gal(E/k).</span></div>
+<p>View <span class="tex">\chi</span> as a character of this last group. Put <span class="tex">\widetilde\chi=\chi\circ\operatorname{Art}_{E/k}</span> on the idèle class group. This is where global reciprocity enters. In particular for every <span class="tex">a\in k^\times</span>,</p>
+<div class="display"><span class="tex">\prod_v\widetilde\chi_v(a)
+      =\chi\bigl(\operatorname{Art}_{E/k}((a)_v)\bigr)=1.</span></div>
+<p>Thus the local characters define a single Hecke character.</p>
+<p>For a prime <span class="tex">\mathfrak P\mid\mathfrak p</span> of <span class="tex">E</span>, compatibility with local reciprocity gives</p>
+<div class="display"><span class="tex">\operatorname{Art}_{\mathfrak p}(\mathcal O_{\mathfrak p}^\times)
+        =I_{\mathfrak P},\qquad
+   \operatorname{Art}_{\mathfrak p}(\varpi_{\mathfrak p})
+        \bmod I_{\mathfrak P}=\Frob_{\mathfrak p}.</span></div>
+<p>Consequently <span class="tex">\widetilde\chi_{\mathfrak p}</span> is trivial on units exactly when <span class="tex">\chi</span> is trivial on inertia. In that case</p>
+<div class="display"><span class="tex">\widetilde\chi_{\mathfrak p}(\varpi_{\mathfrak p})
+        =\chi(\Frob_{\mathfrak p}),</span></div>
+<p>so the denominators agree. In the other case both factors are <span class="tex">1</span>. Multiplying over all finite primes finishes the proof.</p>
+</div></details>
+<div class="statement eg" id="result-31-14"><div class="label"><a href="#result-31-14">Example 31.14 (The quadratic subfield)</a></div>
+<p>Take the sign character of <span class="tex">S_3</span>. Its kernel fixes <span class="tex">F=\mathbf Q(\sqrt{-23})</span>. For <span class="tex">p\ne23</span> its value on <span class="tex">\Frob_p</span> is <span class="tex">(\frac p{23})</span>. At <span class="tex">23</span> the inertia group acts by the nontrivial sign, so the factor is <span class="tex">1</span>. Thus</p>
+<div class="display"><span class="tex">L_{\mathbf Q}(s,\operatorname{sgn})
+     =\prod_{p\ne23}\left(1-\left(\frac p{23}\right)p^{-s}\right)^{-1}
+     =\sum_{n\geq1}\left(\frac n{23}\right)n^{-s}
+     =L(s,\chi_{-23}).</span></div>
+<p>This is a Dirichlet <span class="tex">L</span>-function. For <span class="tex">T=p^{-s}</span> the local denominators of <span class="tex">\zeta_F(s)</span> are <span class="tex">(1-T)^2</span>, <span class="tex">1-T^2</span> and <span class="tex">1-T</span> in the split, inert and ramified cases, respectively. Dividing by <span class="tex">\zeta(s)</span> gives</p>
+<div class="display"><span class="tex">\zeta_F(s)=\zeta(s)L(s,\chi_{-23}).</span></div>
+</div>
+<h3 id="s-31-9"><span class="number">31.9</span> <a href="#s-31-9">The cubic revisited</a></h3>
+<p>Let <span class="tex">\zeta_3=e^{2\pi i/3}</span>. Take the character <span class="tex">\psi</span> of <span class="tex">\Cl(\mathcal O_F)</span> such that <span class="tex">\psi(c)=\zeta_3</span>. Under the isomorphism of Proposition <a class="xref" href="#result-31-5">31.5</a>, we can regard <span class="tex">\psi</span> as a character of <span class="tex">\Gal(L/F)=A_3</span> by the rule</p>
+<div class="display"><span class="tex">\psi\bigl(\Frob_{\mathfrak p}(L/F)\bigr)=\psi([\mathfrak p]).</span></div>
+<p>We use the same letter for the two characters. Theorem <a class="xref" href="#result-31-13">31.13</a> identifies their <span class="tex">L</span>-functions.</p>
+<div class="statement lem" id="result-31-15"><div class="label"><a href="#result-31-15">Lemma 31.15</a></div>
+<p>As representations of <span class="tex">S_3</span>, we have</p>
+<div class="display"><span class="tex">\rho_{\mathrm{std}}\simeq\Ind_{A_3}^{S_3}\psi.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Label the roots so that <span class="tex">r=(123)</span> satisfies <span class="tex">\psi(r)=\zeta_3</span>, and put <span class="tex">\tau=(23)</span>. Take</p>
+<div class="display"><span class="tex">v=e_1+\zeta_3^2e_2+\zeta_3e_3,\qquad
+    w=\tau v=e_1+\zeta_3e_2+\zeta_3^2e_3.</span></div>
+<p>Both lie in <span class="tex">V</span>. They are independent since <span class="tex">rv=\zeta_3v</span> and <span class="tex">rw=\zeta_3^{-1}w</span>. Thus in this basis</p>
+<div class="display"><span class="tex">\rho_{\mathrm{std}}(r)=
+   \begin{pmatrix}\zeta_3&amp;0\\0&amp;\zeta_3^{-1}\end{pmatrix},
+   \qquad
+   \rho_{\mathrm{std}}(\tau)=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}.</span></div>
+<p>Recall that <span class="tex">\mathbf C_\psi</span> denotes the line on which <span class="tex">A_3</span> acts by <span class="tex">\psi</span>. The induced representation has the following basis, one vector for each coset,</p>
+<div class="display"><span class="tex">\mathbf C[S_3]\otimes_{\mathbf C[A_3]}\mathbf C_\psi
+       =\mathbf C(1\otimes1)\oplus\mathbf C(\tau\otimes1).</span></div>
+<p>Since <span class="tex">r\tau=\tau r^{-1}</span>, the matrices of <span class="tex">r,\tau</span> in this basis are exactly the two matrices above. The isomorphism sends <span class="tex">1\otimes1</span> to <span class="tex">v</span> and <span class="tex">\tau\otimes1</span> to <span class="tex">w</span>.</p>
+</div></details>
+<h4 id="topic-31-1"><a href="#topic-31-1">Induction and the Euler factors</a></h4>
+<p>For <span class="tex">H\subseteq G=\Gal(M/k)</span> and a representation <span class="tex">W</span> of <span class="tex">H</span>, Artin's induction formula reads</p>
+<div class="display"><span class="tex">L_k(s,\Ind_H^G W)=L_{M^H}(s,W).</span></div>
+<p>Let us check it directly for Lemma <a class="xref" href="#result-31-15">31.15</a>. A prime <span class="tex">\mathfrak p</span> of <span class="tex">F</span> contributes a linear denominator in <span class="tex">(N\mathfrak p)^{-s}</span>. To compare with an Euler factor over <span class="tex">\mathbf Q</span>, group together all the primes over <span class="tex">p</span>. With <span class="tex">T=p^{-s}</span>, we must check</p>
+<div class="display"><span class="tex">\det\bigl(1-T\rho_{\mathrm{std}}(\Frob_p)\mid V^{I_p}\bigr)
+  =\prod_{\mathfrak p\mid p}
+       \bigl(1-\psi([\mathfrak p])T^{[\mathcal O_F/\mathfrak p:\mathbf F_p]}\bigr).</span></div>
+<p>The matrices above give the left hand side. The ideal classes give the right hand side.</p>
+<div class="display"><span class="tex">\begin{array}{c|c|c}
+     &amp;\text{eigenvalues on }V^{I_p}&amp;\text{product on the right}\\\hline
+ p\text{ inert}&amp;1,-1&amp;1-T^2\\
+ p\text{ split, principal}&amp;1,1&amp;(1-T)^2\\
+ p\text{ split, nonprincipal}&amp;\zeta_3,\zeta_3^{-1}&amp;
+       (1-\zeta_3T)(1-\zeta_3^{-1}T)=1+T+T^2\\
+ p=23&amp;1&amp;1-T
+\end{array}</span></div>
+<p>For example, at an inert prime the single ideal <span class="tex">(p)</span> is principal and has norm <span class="tex">p^2</span>. At a split prime the two ideals have norm <span class="tex">p</span> and their classes are inverse to each other.</p>
+<p>At <span class="tex">23</span>, the decomposition group normalizes inertia. A subgroup generated by a transposition is its own normalizer in <span class="tex">S_3</span>. Therefore</p>
+<div class="display"><span class="tex">D_{23}=I_{23},\qquad \dim V^{I_{23}}=1,\qquad
+    \Frob_{23}|_{V^{I_{23}}}=1.</span></div>
+<p>On the other side the prime <span class="tex">(\sqrt{-23})</span> is principal of norm <span class="tex">23</span>. This gives the last row. Equivalently, with <span class="tex">T=p^{-s}</span>,</p>
+<div class="display"><span class="tex">L_{\mathbf Q,p}(s,\rho_{\mathrm{std}})=
+ \begin{cases}
+    \bigl(1-(N_p(f)-1)T+\chi_{-23}(p)T^2\bigr)^{-1}, &amp;p\ne23,\\
+    (1-T)^{-1}, &amp;p=23.
+ \end{cases}</span></div>
+<h4 id="topic-31-2"><a href="#topic-31-2">The Fourier coefficients at arbitrary integers</a></h4>
+<p>By unique factorization of ideals and the calculation above,</p>
+<div class="display"><span class="tex">L_{\mathbf Q}(s,\rho_{\mathrm{std}})
+      =L_F(s,\psi)
+      =\sum_{n\geq1}\frac{1}{n^s}
+        \sum_{\substack{0\ne\mathfrak a\subseteq\mathcal O_F\\N\mathfrak a=n}}
+        \psi([\mathfrak a]).</span></div>
+<p>Apply the two-to-one correspondence with lattice points separately to each of the three ideal classes. The inverse class in that correspondence accounts for the order of the two nontrivial weights.</p>
+<div class="display"><span class="tex">\begin{aligned}
+   \sum_{0\ne\mathfrak a\subseteq\mathcal O_F}
+      \psi([\mathfrak a])q^{N\mathfrak a}
+     &amp;=\tfrac12\bigl((\theta_{Q_1}-1)
+          +\zeta_3^{-1}(\theta_{Q_2}-1)+\zeta_3(\theta_{Q_3}-1)\bigr)\\
+     &amp;=\tfrac12(\theta_{Q_1}-\theta_{Q_2})
+       =\eta(z)\eta(23z).
+\end{aligned}</span></div>
+<p>Here <span class="tex">\theta_{Q_2}=\theta_{Q_3}</span> and <span class="tex">1+\zeta_3+\zeta_3^{-1}=0</span>. We have now answered the question for all <span class="tex">n\geq1</span>,</p>
+<div class="display"><span class="tex">\boxed{\displaystyle a_n=\sum_{N\mathfrak a=n}\psi([\mathfrak a]).}</span></div>
+<div class="statement eg" id="result-31-16"><div class="label"><a href="#result-31-16">Example 31.16</a></div>
+<p>Let us calculate <span class="tex">a_6</span>. Using the primes <span class="tex">\mathfrak q,\mathfrak r</span> above <span class="tex">2,3</span> from the proof of Proposition <a class="xref" href="#result-31-5">31.5</a>, the four ideals of norm <span class="tex">6</span> are</p>
+<div class="display"><span class="tex">\mathfrak q\mathfrak r,\quad
+  \overline{\mathfrak q}\,\overline{\mathfrak r},\quad
+  \mathfrak q\overline{\mathfrak r},\quad
+  \overline{\mathfrak q}\mathfrak r.</span></div>
+<p>The first two are <span class="tex">(\omega)</span> and <span class="tex">(\bar\omega)</span>. The last two represent <span class="tex">c^{-1}</span> and <span class="tex">c</span>. Thus <span class="tex">a_6=2+\zeta_3^{-1}+\zeta_3=1</span>, as in</p>
+<div class="display"><span class="tex">g(z)=q-q^2-q^3+q^6+q^8-q^{13}-q^{16}+q^{23}+O(q^{24}).</span></div>
+</div>
+<div class="statement thm" id="result-31-17"><div class="label"><a href="#result-31-17">Theorem 31.17</a></div>
+<p>For <span class="tex">K=\mathbf Q(\alpha)</span> with <span class="tex">\alpha^3-\alpha-1=0</span>, <span class="tex">F=\mathbf Q(\sqrt{-23})</span> and <span class="tex">g(z)=\eta(z)\eta(23z)</span>, we have</p>
+<div class="display"><span class="tex">\boxed{\displaystyle
+       \frac{\zeta_K(s)}{\zeta(s)}
+       =L_{\mathbf Q}(s,\rho_{\mathrm{std}})
+       =L_F(s,\psi)
+       =L(s,g)=\sum_{n\geq1}\frac{a_n}{n^s}.}</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>It remains to prove the first equality. The subgroup fixing <span class="tex">\alpha</span> is <span class="tex">\Gal(L/K)</span>, so its three cosets correspond to the three roots. Inducing the trivial character gives the permutation representation</p>
+<div class="display"><span class="tex">\Ind_{\Gal(L/K)}^{S_3}\mathbf1
+     \simeq \rho_f\simeq\mathbf1\oplus\rho_{\mathrm{std}}.</span></div>
+<p>The <span class="tex">L</span>-function of a direct sum is the product of the two <span class="tex">L</span>-functions, by the determinant formula. Induction gives <span class="tex">\zeta_K(s)=\zeta(s)L_{\mathbf Q}(s,\rho_{\mathrm{std}})</span>.</p>
+<p>One can also check this directly. At <span class="tex">p\ne23</span> a cycle of length <span class="tex">d</span> contributes <span class="tex">1-T^d</span> to the determinant on the permutation representation, exactly the denominator of the prime of <span class="tex">K</span> of residue degree <span class="tex">d</span>. At <span class="tex">23</span> both primes of <span class="tex">K</span> have degree one, so</p>
+<div class="display"><span class="tex">\frac{\zeta_{K,23}(s)}{\zeta_{23}(s)}
+       =\frac{(1-T)^{-2}}{(1-T)^{-1}}=(1-T)^{-1}.</span></div>
+<p>This agrees with the factor on the inertia-invariant line.</p>
+</div></details>
+<div class="statement eg" id="result-31-18"><div class="label"><a href="#result-31-18">Example 31.18 (What happens over <span class="tex">\mathbf F_{p^2}</span>?)</a></div>
+<p>For <span class="tex">p\ne23</span>, write <span class="tex">u,v</span> for the eigenvalues on <span class="tex">V</span>. The distinction between a trace of a power and a coefficient of an Euler factor already occurs at degree two.</p>
+<div class="display"><span class="tex">\begin{aligned}
+    N_{p^2}(f)-1&amp;=u^2+v^2,\\
+    \frac1{(1-uT)(1-vT)}
+        &amp;=1+(u+v)T+(u^2+uv+v^2)T^2+\cdots.
+  \end{aligned}</span></div>
+<p>Since <span class="tex">uv=(\frac p{23})</span>, this gives</p>
+<div class="display"><span class="tex">N_{p^2}(f)=1+a_{p^2}-\left(\frac p{23}\right).</span></div>
+<p>For instance <span class="tex">f(x)\equiv(x-2)(x^2+2x+3)\pmod5</span> and the quadratic factor is irreducible. Thus <span class="tex">N_5=1</span> and <span class="tex">N_{25}=3</span>, whereas the local factor <span class="tex">(1-T^2)^{-1}</span> gives <span class="tex">a_5=0</span> and <span class="tex">a_{25}=1</span>.</p>
+</div>
+<div class="statement ex" id="result-31-19"><div class="label"><a href="#result-31-19">Exercise 31.19</a></div>
+<p>Show that all the extension field counts can be read off from a single formal power series. For <span class="tex">p\ne23</span> prove that</p>
+<div class="display"><span class="tex">\exp\left(\sum_{r\geq1}N_{p^r}(f)\frac{T^r}{r}\right)
+     =\frac1{(1-T)(1-a_pT+\chi_{-23}(p)T^2)}.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>By Proposition <a class="xref" href="#result-31-2">31.2</a> the three summands in <span class="tex">N_{p^r}(f)</span> are <span class="tex">1,u^r,v^r</span>. Apply <span class="tex">\sum_{r\geq1}X^r/r=-\log(1-X)</span> to <span class="tex">T,uT,vT</span> and exponentiate.</p>
+</div></details>
+<h3 id="s-31-10"><span class="number">31.10</span> <a href="#s-31-10">Two further polynomials</a></h3>
+<div class="statement ex" id="result-31-20"><div class="label"><a href="#result-31-20">Exercise 31.20</a></div>
+<p>Compute <span class="tex">N_p(x^3-2)</span> and <span class="tex">N_p(x^4-2)</span>. Which one-dimensional representations occur in the two permutation representations?</p>
+</div>
+<p>For <span class="tex">x^3-2</span>, the primes <span class="tex">2,3</span> each give one distinct root. For <span class="tex">p\ne2,3</span>, the count is <span class="tex">1</span> when <span class="tex">p\equiv2\pmod3</span>. When <span class="tex">p\equiv1\pmod3</span>, it is <span class="tex">3</span> or <span class="tex">0</span> according as <span class="tex">2^{(p-1)/3}\equiv1\pmod p</span> or not. This follows from the kernel and image of cubing on the cyclic group <span class="tex">\mathbf F_p^\times</span>. The discriminant is <span class="tex">-108</span>, so the Galois group is again <span class="tex">S_3</span>. The permutation representation is <span class="tex">\mathbf1\oplus\rho_{\mathrm{std}}</span>. Here the corresponding weight one form is the level <span class="tex">108</span> newform</p>
+<div class="display"><span class="tex">\eta(6z)\eta(18z)=\sum_{n\geq1}b_nq^n
+      =q-q^7-q^{13}-q^{19}+q^{25}+2q^{31}+\cdots .</span></div>
+<p>Using this identification, <span class="tex">N_p(x^3-2)=1+b_p</span> for <span class="tex">p&gt;3</span>. For instance <span class="tex">2^2\not\equiv1\pmod7</span> and <span class="tex">2^5\equiv1\pmod{31}</span>. Thus <span class="tex">N_7=0</span> and <span class="tex">N_{31}=3</span>, in agreement with <span class="tex">b_7=-1</span> and <span class="tex">b_{31}=2</span>. The two identifications of weight one forms in this exercise are quoted from the references below.</p>
+<h4 id="topic-31-3"><a href="#topic-31-3">The corrected modular form for <span class="tex">x^4-2</span></a></h4>
+<p>For <span class="tex">P(x)=x^4-2</span>, its splitting field is <span class="tex">L=\mathbf Q(\alpha,i)</span> with <span class="tex">\alpha=\sqrt[4]{2}</span>, and <span class="tex">\operatorname{Gal}(L/\mathbf Q)\cong D_4</span>, the dihedral group of order <span class="tex">8</span>. The polynomial itself does not specify a modular form until one specifies a representation. The natural choice here is the irreducible two-dimensional representation <span class="tex">\rho</span> in the permutation action on its four roots. It is an odd Artin representation, and its associated normalized weight-one newform is</p>
+<div class="display"><span class="tex">\boxed{\quad f(z)=\frac{\eta(16z)^4}{\eta(8z)\eta(32z)}
+\in S_1^{\mathrm{new}}(\Gamma_0(256),\chi_{-4}),\quad}</span></div>
+<p>where <span class="tex">\chi_{-4}(n)=\left(\frac{-4}{n}\right)</span> is viewed as a Dirichlet character modulo <span class="tex">256</span>. This is LMFDB newform <code>256.1.c.a</code>; the associated Artin representation has conductor <span class="tex">256</span> and splitting field that of <span class="tex">x^4-2</span>. The identification uses the modularity of this dihedral Artin representation, an additional theorem beyond the elementary lecture.</p>
+<p>The eta quotient has leading term <span class="tex">q</span>, since <span class="tex">(4\cdot16-8-32)/24=1</span>, and weight <span class="tex">(4-1-1)/2=1</span>. Its expansion is</p>
+<div class="display"><span class="tex">\begin{aligned}
+f(z)={}&amp;q+q^9-2q^{17}-q^{25}-2q^{41}+q^{49}\\
+&amp;+2q^{73}+q^{81}+2q^{89}-2q^{97}+O(q^{100}).
+\end{aligned}</span></div>
+<p>Write <span class="tex">f=\sum_{n\geq1}a_nq^n</span>. The correct relation for odd primes is</p>
+<div class="display"><span class="tex">\boxed{\qquad N_p(x^4-2)=1+\left(\frac2p\right)+a_p.\qquad}</span></div>
+<p>Here is why the extra quadratic character appears. Let <span class="tex">r</span> send <span class="tex">\alpha</span> to <span class="tex">i\alpha</span> and fix <span class="tex">i</span>, and let <span class="tex">s</span> be complex conjugation. The permutation representation on <span class="tex">\{\alpha,i\alpha,-\alpha,-i\alpha\}</span> decomposes as</p>
+<div class="display"><span class="tex">\mathbf C^{\{\text{four roots}\}}\cong\mathbf1\oplus\chi_8\oplus\rho,
+\qquad\chi_8(p)=\left(\frac2p\right).</span></div>
+<p>Indeed the constant vector gives <span class="tex">\mathbf1</span>, the alternating vector around the four roots gives <span class="tex">\chi_8(r)=-1</span>, <span class="tex">\chi_8(s)=1</span>, and the remaining plane is the standard representation of the square. The kernel field of <span class="tex">\chi_8</span> is <span class="tex">\mathbf Q(\sqrt2)</span>. Also <span class="tex">\det\rho(r)=1</span> and <span class="tex">\det\rho(s)=-1</span>, so <span class="tex">\det\rho=\chi_{-4}</span>, with quadratic field <span class="tex">\mathbf Q(i)</span>. For <span class="tex">p\ne2</span>, Frobenius fixes exactly the roots visible in <span class="tex">\mathbf F_p</span>. Taking traces in this decomposition and using <span class="tex">a_p=\operatorname{tr}\rho(\operatorname{Frob}_p)</span> proves the formula.</p>
+<p>As a check against the elementary root count, put <span class="tex">d=\gcd(4,p-1)</span>. The homomorphism <span class="tex">u\mapsto u^4</span> on <span class="tex">\mathbf F_p^\times</span> has kernel of size <span class="tex">d</span>, so</p>
+<div class="display"><span class="tex">N_p(x^4-2)=
+\begin{cases}
+d,&amp;2^{(p-1)/d}\equiv1\pmod p,\\
+0,&amp;\text{otherwise}.
+\end{cases}</span></div>
+<p>For instance <span class="tex">2^4\equiv-1\pmod{17}</span> and <span class="tex">2^{10}\equiv-1\pmod{41}</span>, so both root counts are <span class="tex">0</span>, agreeing with <span class="tex">a_{17}=a_{41}=-2</span> and <span class="tex">\left(\frac2{17}\right)=\left(\frac2{41}\right)=1</span>. For <span class="tex">p=7</span> the count is <span class="tex">2</span>, with <span class="tex">a_7=0</span> and <span class="tex">(2/7)=1</span>. The ramified prime is handled separately: <span class="tex">N_2=1</span>.</p>
+<div class="statement rmk" id="result-31-21"><div class="label"><a href="#result-31-21">Remark 31.21 (Correction to the handwritten eta product)</a></div>
+<p>The expression <span class="tex">\eta(8z)\eta(16z)</span> written beside <span class="tex">x^4-2</span> must be replaced by the eta quotient above for this representation. It also cannot obey <span class="tex">a_p=N_p-1</span>: at <span class="tex">p=3</span> its coefficient is <span class="tex">0</span> while <span class="tex">N_3=0</span>. Even after adding <span class="tex">(2/p)</span> the old product is incorrect: its coefficient at <span class="tex">p=41</span> is <span class="tex">+2</span>, whereas the required coefficient is <span class="tex">-2</span>. Thus both the modular form and the root-count relation need to be specified.</p>
+</div>
+</section>
+<section class="chapter" id="references">
+<h2><a href="#references">References for the continuation</a></h2>
+<ol>
+<li>
+<p><a href="https://kerodon.net/tag/0106" rel="noreferrer" target="_blank"><em>Kerodon</em></a>, Chapters 3 and 8: homotopy limits and Yoneda.</p>
+</li><li>
+<p><em>The Stacks Project</em>, Tags <a href="https://stacks.math.columbia.edu/tag/04JI" rel="noreferrer" target="_blank">04JI</a>, <a href="https://stacks.math.columbia.edu/tag/03QW" rel="noreferrer" target="_blank">03QW</a>, <a href="https://stacks.math.columbia.edu/tag/03P7" rel="noreferrer" target="_blank">03P7</a>: étale points and Galois sheaves.</p>
+</li><li>
+<p>D. Harari, <a href="https://www.imo.universite-paris-saclay.fr/~david.harari/enseignement/geoalg13/engdec13.pdf" rel="noreferrer" target="_blank"><em>M2 Algebraic Geometry Midterm</em></a>, 4 December 2013, Part II.</p>
+</li><li>
+<p>J. S. Milne, <a href="https://www.jmilne.org/math/CourseNotes/CFT.pdf" rel="noreferrer" target="_blank"><em>Class Field Theory</em></a>, the chapters on global reciprocity and the sections on Artin and Hecke <span class="tex">L</span>-series.</p>
+</li><li>
+<p>P. Lei, <a href="https://www.math.columbia.edu/~plei/docs/short/artin.pdf" rel="noreferrer" target="_blank"><em>Artin <span class="tex">L</span>-functions</em></a>, §§1–2, in particular Proposition 2.4 on induction.</p>
+</li><li>
+<p>F. Calegari, <a href="https://galoisrepresentations.org/2017/04/25/who-proved-it-first/" rel="noreferrer" target="_blank"><em>Who proved it first?</em></a>, 25 April 2017, on the theta identity. The polynomial in that discussion is <span class="tex">-f(-x)</span>, which has the same root counts.</p>
+</li><li>
+<p>LMFDB, weight one newforms <a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/23/1/b/a/" rel="noreferrer" target="_blank"><code>23.1.b.a</code></a> and <a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/108/1/c/a/" rel="noreferrer" target="_blank"><code>108.1.c.a</code></a>, for the two cubics.</p>
+</li><li>
+<p>LMFDB, <a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/256/1/c/a/" rel="noreferrer" target="_blank">newform <code>256.1.c.a</code></a> and <a href="https://www.lmfdb.org/ArtinRepresentation/2.256.4t3.c" rel="noreferrer" target="_blank">Artin representation <code>2.256.4t3.c</code></a>: the eta quotient and dihedral representation for <span class="tex">x^4-2</span>.</p>
+</li></ol>
+</section>
+    </article>
+    <div class="sequence"><a href="hilbert-90.html" rel="previous"><small>Previous</small>The étale site of a point and Hilbert 90</a><a href="lie-algebra.html" rel="next"><small>Next</small>Lie Algebra</a></div>
+    <footer><a href="#overview">Back to top</a><a href="../../index.html#teaching/honor-algebra-i-2026">All tutorials</a></footer>
+  </main>
+</div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>

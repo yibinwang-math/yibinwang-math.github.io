@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Homework 7 · Fall 2026 · Honor Algebra I · Peking University · English translation of solutions by Haoren Zhu.">
+<meta name="referrer" content="no-referrer">
+<title>Homework 7 · Fall 2026 · Honor Algebra I · Peking University</title>
+<link rel="icon" href="../../../assets/logo.svg">
+<link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../../section-art.css">
+<link rel="stylesheet" href="../tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../../vendor/katex/katex.min.js"></script>
+<script defer src="../macros.js"></script>
+<script defer src="../../categorical-local-langlands/note.js?v=answers-1"></script>
+<link rel="stylesheet" href="../homework.css">
+<script defer src="../homework.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Peking University</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<details name="chapters"><summary><span>7.1</span>True or false</summary><div class="branch">
+<a class="section-start" href="#s-1">Section 7.1</a>
+<a href="#q-7.1.1"><span>7.1 (1)</span> Two Galois steps</a>
+<a href="#q-7.1.2"><span>7.1 (2)</span> The upper step</a>
+<a href="#q-7.1.3"><span>7.1 (3)</span> The lower step</a>
+<a href="#q-7.1.4"><span>7.1 (4)</span> Simple Galois groups</a>
+<a href="#q-7.1.5"><span>7.1 (5)</span> Intermediate base fields</a>
+<a href="#q-7.1.6"><span>7.1 (6)</span> Finite fields</a>
+<a href="#q-7.1.7"><span>7.1 (7)</span> Cyclotomic groups</a>
+<a href="#q-7.1.8"><span>7.1 (8)</span> Isomorphic Galois groups</a>
+<a href="#q-7.1.9"><span>7.1 (9)</span> Equality of intermediate fields</a>
+<a href="#q-7.1.10"><span>7.1 (10)</span> Cyclic extensions</a>
+<a href="#q-7.1.11"><span>7.1 (11)</span> Separability of rational function fields</a>
+<a href="#q-7.1.12"><span>7.1 (12)</span> A simple root</a>
+<a href="#q-7.1.13"><span>7.1 (13)</span> Intermediate finite fields</a>
+<a href="#q-7.1.14"><span>7.1 (14)</span> Quintics</a>
+<a href="#q-7.1.15"><span>7.1 (15)</span> Generating cyclic extensions</a>
+<a href="#q-7.1.16"><span>7.1 (16)</span> Isomorphic subgroups</a>
+<a href="#q-7.1.17"><span>7.1 (17)</span> Subfields of a cyclotomic field</a>
+<a href="#q-7.1.18"><span>7.1 (18)</span> An increasing union</a>
+<a href="#q-7.1.19"><span>7.1 (19)</span> A degree formula</a>
+<a href="#q-7.1.20"><span>7.1 (20)</span> Transitivity on the roots</a>
+</div></details>
+<details name="chapters"><summary><span>7.2</span>Warm-up questions</summary><div class="branch">
+<a class="section-start" href="#s-2">Section 7.2</a>
+<a href="#q-7.2.1"><span>7.2.1</span> A cyclotomic identity</a>
+<a href="#q-7.2.2"><span>7.2.2</span> A quartic Galois closure</a>
+<a href="#q-7.2.3"><span>7.2.3</span> Transporting Galois groups</a>
+<a href="#q-7.2.4"><span>7.2.4</span> A cubic and cyclotomic fields</a>
+<a href="#q-7.2.5"><span>7.2.5</span> Eighth roots of unity</a>
+<a href="#q-7.2.6"><span>7.2.6</span> Normal closure and separability</a>
+<a href="#q-7.2.7"><span>7.2.7</span> A sum of eleventh roots</a>
+<a href="#q-7.2.8"><span>7.2.8</span> Degrees in a symmetric extension</a>
+<a href="#q-7.2.9"><span>7.2.9</span> Roots of a variable</a>
+<a href="#q-7.2.10"><span>7.2.10</span> The cubic revisited</a>
+</div></details>
+<details name="chapters"><summary><span>7.3</span>Standard questions</summary><div class="branch">
+<a class="section-start" href="#s-3">Section 7.3</a>
+<a href="#q-7.3.1"><span>7.3.1</span> A cubic cyclotomic subfield</a>
+<a href="#q-7.3.2"><span>7.3.2</span> Cyclotomic polynomials modulo primes</a>
+<a href="#q-7.3.3"><span>7.3.3</span> A cyclic quartic</a>
+<a href="#q-7.3.4"><span>7.3.4</span> A dihedral quartic</a>
+<a href="#q-7.3.5"><span>7.3.5</span> The normalizer and automorphisms</a>
+<a href="#q-7.3.6"><span>7.3.6</span> Artin–Schreier extensions</a>
+<a href="#q-7.3.7"><span>7.3.7</span> A field of matrices</a>
+<a href="#q-7.3.8"><span>7.3.8</span> Factorization over a Galois extension</a>
+<a href="#q-7.3.9"><span>7.3.9</span> Towers of prime-power extensions</a>
+<a href="#q-7.3.10"><span>7.3.10</span> Maximal real subfield</a>
+<a href="#q-7.3.11"><span>7.3.11</span> Independent square roots</a>
+<a href="#q-7.3.12"><span>7.3.12</span> An inseparable splitting field</a>
+<a href="#q-7.3.13"><span>7.3.13</span> A root field with symmetric group</a>
+<a href="#q-7.3.14"><span>7.3.14</span> Permuting roots</a>
+<a href="#q-7.3.15"><span>7.3.15</span> A cubic with prescribed splitting field</a>
+<a href="#q-7.3.16"><span>7.3.16</span> Splitting fields of binomials</a>
+<a href="#q-7.3.17"><span>7.3.17</span> A rational function field over four elements</a>
+<a href="#q-7.3.18"><span>7.3.18</span> A restriction on cyclic quartics</a>
+<a href="#q-7.3.19"><span>7.3.19</span> A basis of primitive roots</a>
+<a href="#q-7.3.20"><span>7.3.20</span> The discriminant of a cubic</a>
+<a href="#q-7.3.21"><span>7.3.21</span> A quartic Galois group</a>
+<a href="#q-7.3.22"><span>7.3.22</span> A cubic Galois group</a>
+</div></details>
+<details name="chapters"><summary><span>7.4</span>More difficult questions</summary><div class="branch">
+<a class="section-start" href="#s-4">Section 7.4</a>
+<a href="#q-7.4.1"><span>7.4.1</span> An affine Galois group</a>
+<a href="#q-7.4.2"><span>7.4.2</span> Composita of Galois extensions</a>
+<a href="#q-7.4.3"><span>7.4.3</span> Automorphisms of the real field</a>
+<a href="#q-7.4.4"><span>7.4.4</span> A quaternion extension</a>
+<a href="#q-7.4.5"><span>7.4.5</span> Automorphisms of a rational function field</a>
+<a href="#q-7.4.6"><span>7.4.6</span> Index of the core</a>
+<a href="#q-7.4.7"><span>7.4.7</span> A multiple over the base field</a>
+<a href="#q-7.4.8"><span>7.4.8</span> A reciprocal sextic</a>
+<a href="#q-7.4.9"><span>7.4.9</span> Constructing symmetric Galois groups</a>
+<a href="#q-7.4.10"><span>7.4.10</span> The quadratic Gauss sum</a>
+<a href="#q-7.4.11"><span>7.4.11</span> Radicals in cyclotomic fields</a>
+</div></details></nav></aside><main id="overview" tabindex="-1"><article>
+<header class="opening">
+<span class="kicker">Honor Algebra I · Peking University · Fall 2026</span>
+<h1>Homework 7</h1>
+<p class="credit">Solutions provided by <strong>Haoren Zhu</strong>, a Peking University undergraduate who entered in 2025.</p>
+<div class="reading-links"><a href="solutions.pdf" target="_blank" rel="noopener noreferrer">Solutions (PDF)</a><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf" target="_blank" rel="noopener noreferrer">Problem sheet (PDF)</a><a href="https://zhuanlan.zhihu.com/p/2117785475280914132" target="_blank" rel="noopener noreferrer">Chinese original</a></div>
+<div class="answer-controls"><span>63 problems</span><button type="button" id="toggle-answers" hidden>Expand all solutions</button></div>
+</header>
+<section class="chapter hw-group" id="s-1"><h2><a href="#s-1"><span class="number">7.1</span> True or false</a></h2>
+<div class="exercise">
+<h3 id="q-7.1.1"><a href="#q-7.1.1"><span class="number">7.1 (1)</span> Two Galois steps</a></h3>
+<p>If <span class="tex">K/E</span> and <span class="tex">E/F</span> are Galois, so is <span class="tex">K/F</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Take <span class="tex">K=\mathbb Q(\sqrt[4]2),E=\mathbb Q(\sqrt2),F=\mathbb Q</span>. Both steps are quadratic, but <span class="tex">i\sqrt[4]2\notin K</span>, so <span class="tex">K/F</span> is not normal.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.2"><a href="#q-7.1.2"><span class="number">7.1 (2)</span> The upper step</a></h3>
+<p>If <span class="tex">K/F</span> is Galois, then <span class="tex">K/E</span> is Galois for each intermediate <span class="tex">E</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p><span class="tex">K</span> over <span class="tex">F</span> is the splitting field of a family of separable polynomials, and remains so over <span class="tex">E</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.3"><a href="#q-7.1.3"><span class="number">7.1 (3)</span> The lower step</a></h3>
+<p>If <span class="tex">K/F</span> is Galois, every intermediate <span class="tex">E</span> is Galois over <span class="tex">F</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Take <span class="tex">K=\mathbb Q(\sqrt[3]2,\zeta_3),E=\mathbb Q(\sqrt[3]2),F=\mathbb Q</span>. Then <span class="tex">E/F</span> is not normal.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.4"><a href="#q-7.1.4"><span class="number">7.1 (4)</span> Simple Galois groups</a></h3>
+<p>A finite Galois extension <span class="tex">K/F</span> has simple group exactly when no proper intermediate field other than <span class="tex">F</span> is Galois over <span class="tex">F</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>As intended take <span class="tex">K\ne F</span>. Then <span class="tex">E/F</span> is Galois if and only if <span class="tex">\operatorname{Gal}(K/E)\triangleleft G</span>, so this follows from Galois correspondence. If <span class="tex">K=F</span> is allowed and the trivial group is not considered simple, the statement is strictly speaking false.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.5"><a href="#q-7.1.5"><span class="number">7.1 (5)</span> Intermediate base fields</a></h3>
+<p>A finite Galois extension <span class="tex">K/F</span> has simple group exactly when there is no <span class="tex">F\subsetneq E\subsetneq K</span> with <span class="tex">K/E</span> Galois.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p><span class="tex">K/E</span> is always Galois, whereas the simple group <span class="tex">A_5</span> has nontrivial proper subgroups. Let <span class="tex">A_5</span> permute five independent variables and take <span class="tex">K=\mathbb Q(x_1,\ldots,x_5),F=K^{A_5}</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.6"><a href="#q-7.1.6"><span class="number">7.1 (6)</span> Finite fields</a></h3>
+<p>Finite extensions of finite fields have abelian Galois groups.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>The group is generated by Frobenius, hence cyclic.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.7"><a href="#q-7.1.7"><span class="number">7.1 (7)</span> Cyclotomic groups</a></h3>
+<p>The splitting field of <span class="tex">\Phi_n</span> over <span class="tex">\mathbb Q</span> has cyclic Galois group.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Take <span class="tex">n=8</span>. Then <span class="tex">(\mathbb Z/8\mathbb Z)^\times\cong(\mathbb Z/2\mathbb Z)^2</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.8"><a href="#q-7.1.8"><span class="number">7.1 (8)</span> Isomorphic Galois groups</a></h3>
+<p>Galois extensions <span class="tex">K_1,K_2</span> of <span class="tex">F</span> with isomorphic Galois groups are isomorphic.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p><span class="tex">\mathbb Q(\sqrt2),\mathbb Q(\sqrt3)</span> both have Galois groups of order two over <span class="tex">\mathbb Q</span>, but the latter contains no root of <span class="tex">x^2-2</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.9"><a href="#q-7.1.9"><span class="number">7.1 (9)</span> Equality of intermediate fields</a></h3>
+<p>For finite Galois <span class="tex">K/F</span>, if <span class="tex">\operatorname{Gal}(K/K_1)\simeq\operatorname{Gal}(K/K_2)</span> then <span class="tex">K_1=K_2</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Take the two fields above and put <span class="tex">K=K_1K_2,F=\mathbb Q</span>. Both subgroups have order two but <span class="tex">K_1\ne K_2</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.10"><a href="#q-7.1.10"><span class="number">7.1 (10)</span> Cyclic extensions</a></h3>
+<p>In a cyclic extension of degree <span class="tex">n</span>, there is exactly one intermediate field of degree <span class="tex">d</span> over the base for each <span class="tex">d\mid n</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>A cyclic group of order <span class="tex">n</span> has exactly one subgroup of index <span class="tex">d</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.11"><a href="#q-7.1.11"><span class="number">7.1 (11)</span> Separability of rational function fields</a></h3>
+<p><span class="tex">\mathbb F_5(y)/\mathbb F_5(y^{10})</span> is separable.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p><span class="tex">\mathbb F_5(y)/\mathbb F_5(y^5)</span> is a nontrivial purely inseparable extension.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.12"><a href="#q-7.1.12"><span class="number">7.1 (12)</span> A simple root</a></h3>
+<p>If an irreducible <span class="tex">f\in F[x]</span> has one simple root in an extension, its splitting field is separable over <span class="tex">F</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>There is a simple root, so <span class="tex">f'\ne0</span>. Irreducibility gives <span class="tex">(f,f')=1</span>, so the splitting field is separable.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.13"><a href="#q-7.1.13"><span class="number">7.1 (13)</span> Intermediate finite fields</a></h3>
+<p>For finite fields <span class="tex">K/F</span> of degree <span class="tex">n</span> and <span class="tex">d\mid n</span>, exactly one intermediate field has degree <span class="tex">d</span> over <span class="tex">F</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>As in (6) and (10). It consists of all roots of <span class="tex">x^{|F|^d}-x</span> in <span class="tex">K</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.14"><a href="#q-7.1.14"><span class="number">7.1 (14)</span> Quintics</a></h3>
+<p>No quintic over <span class="tex">\mathbb Q</span> can be solved by radicals.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>The roots of <span class="tex">x^5-2</span> are <span class="tex">\zeta_5^j\sqrt[5]2</span>, expressible by radicals.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.15"><a href="#q-7.1.15"><span class="number">7.1 (15)</span> Generating cyclic extensions</a></h3>
+<p>Every degree <span class="tex">n</span> cyclic extension <span class="tex">K/F</span> has <span class="tex">K=F(\sqrt[n]a)</span> for some <span class="tex">a\in F</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p><span class="tex">\mathbb F_8/\mathbb F_2</span> is cyclic of degree three, whereas <span class="tex">x^3-a</span> has a linear factor for every <span class="tex">a\in\mathbb F_2</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.16"><a href="#q-7.1.16"><span class="number">7.1 (16)</span> Isomorphic subgroups</a></h3>
+<p>For <span class="tex">K/F</span> finite Galois, isomorphic subgroups <span class="tex">H,H'</span> of its group have isomorphic fixed fields.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>As in (8) and (9), take <span class="tex">H=\operatorname{Gal}(K/K_1),H'=\operatorname{Gal}(K/K_2)</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.17"><a href="#q-7.1.17"><span class="number">7.1 (17)</span> Subfields of a cyclotomic field</a></h3>
+<p>Every intermediate field of <span class="tex">\mathbb Q(\mu_n)/\mathbb Q</span> is Galois over <span class="tex">\mathbb Q</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>A cyclotomic extension is abelian, so every subgroup is normal.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.18"><a href="#q-7.1.18"><span class="number">7.1 (18)</span> An increasing union</a></h3>
+<p>The union of a tower <span class="tex">K_1\subseteq K_2\subseteq\cdots</span> of finite Galois extensions of <span class="tex">F</span> is Galois over <span class="tex">F</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>Take <span class="tex">\alpha\in K</span>. Then <span class="tex">\alpha\in K_i</span> for some <span class="tex">i</span>, so its minimal polynomial is separable and splits in <span class="tex">K_i</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.19"><a href="#q-7.1.19"><span class="number">7.1 (19)</span> A degree formula</a></h3>
+<p>For <span class="tex">L=K_1K_2</span> with <span class="tex">K_1\cap K_2=F</span>, one has <span class="tex">[L:F]=[L:K_1][L:K_2]</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Take <span class="tex">K_1=\mathbb Q(\sqrt[3]2),K_2=\mathbb Q(\zeta_3\sqrt[3]2)</span>. The fields are distinct and both cubic with intersection <span class="tex">\mathbb Q</span>, but <span class="tex">6\ne2\cdot2</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.1.20"><a href="#q-7.1.20"><span class="number">7.1 (20)</span> Transitivity on the roots</a></h3>
+<p>For <span class="tex">K/F</span> Galois, its group acts transitively on the roots of each irreducible <span class="tex">f\in F[x]</span> splitting in <span class="tex">K</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>For any two roots the <span class="tex">F</span>-isomorphism <span class="tex">F(\alpha)\to F(\beta)</span> extends to an automorphism of <span class="tex">K</span> over <span class="tex">F</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+</section>
+<section class="chapter hw-group" id="s-2"><h2><a href="#s-2"><span class="number">7.2</span> Warm-up questions</a></h2>
+<div class="exercise">
+<h3 id="q-7.2.1"><a href="#q-7.2.1"><span class="number">7.2.1</span> A cyclotomic identity</a></h3>
+<p>For odd <span class="tex">n&gt;1</span> prove <span class="tex">\Phi_{2n}(x)=\Phi_n(-x)</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><span class="tex">\Phi_{2n}(x)=\prod_{d\mid 2n}(x^d-1)^{\mu(2n/d)}=\prod_{d\mid n}\left(\frac{x^{2d}-1}{x^d-1}\right)^{\mu(n/d)}=\prod_{d\mid n}(x^d+1)^{\mu(n/d)}=\Phi_n(-x)</span>, where the last step uses that <span class="tex">d</span> is odd and <span class="tex">\sum_{d\mid n}\mu(n/d)=0</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.2.2"><a href="#q-7.2.2"><span class="number">7.2.2</span> A quartic Galois closure</a></h3>
+<p>Find the Galois closure of <span class="tex">\mathbb Q(\sqrt{1+\sqrt2})/\mathbb Q</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Put <span class="tex">\alpha=\sqrt{1+\sqrt2}</span>. Its minimal polynomial is <span class="tex">(x^2-1)^2-2</span> since <span class="tex">1+\sqrt2</span> has norm <span class="tex">-1</span> and is not a square in <span class="tex">\mathbb Q(\sqrt2)</span>. The four roots are <span class="tex">\pm\sqrt{1+\sqrt2},\pm\sqrt{1-\sqrt2}</span>. The two principal square roots have product <span class="tex">i</span>, so the Galois closure is <span class="tex">\mathbb Q(i,\sqrt{1+\sqrt2})</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.2.3"><a href="#q-7.2.3"><span class="number">7.2.3</span> Transporting Galois groups</a></h3>
+<p>For <span class="tex">K/F</span> finite normal and <span class="tex">\varphi:K\to K'</span> an isomorphism taking <span class="tex">F</span> onto <span class="tex">F'</span>, prove conjugation by <span class="tex">\varphi</span> identifies the Galois groups.</p>
+<details class="proof"><summary>Solution</summary><div><p><span class="tex">\sigma|_F=\mathrm{id}\Rightarrow(\varphi\sigma\varphi^{-1})|_{F'}=\mathrm{id}</span>, so <span class="tex">\varphi\sigma\varphi^{-1}\in\operatorname{Gal}(K'/F')</span>. The map preserves the group structure and has inverse <span class="tex">\tau\mapsto\varphi^{-1}\tau\varphi</span>, as required.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.2.4"><a href="#q-7.2.4"><span class="number">7.2.4</span> A cubic and cyclotomic fields</a></h3>
+<p>Explain in one sentence why <span class="tex">\mathbb Q(\sqrt[3]2)</span> cannot lie in a cyclotomic field.</p>
+<details class="proof"><summary>Solution</summary><div><p>The Galois closure of <span class="tex">\mathbb Q(\sqrt[3]2)</span> is <span class="tex">\mathbb Q(\omega,\sqrt[3]2)</span> with Galois group isomorphic to <span class="tex">S_3</span>, which is nonabelian, so <span class="tex">\mathbb Q(\sqrt[3]2)</span> is not a subfield of a cyclotomic field.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.2.5"><a href="#q-7.2.5"><span class="number">7.2.5</span> Eighth roots of unity</a></h3>
+<p>Give the complete Galois correspondence for <span class="tex">\mathbb Q(\zeta_8)/\mathbb Q</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><span class="tex">\sigma_p:\zeta_8\mapsto\zeta_8^p,\ p=1,3,5,7</span>, <span class="tex">\sigma_3^2=\sigma_5^2=\sigma_7^2=\sigma_1</span>, so <span class="tex">G\cong(\mathbb Z/2\mathbb Z)^2</span>. From <span class="tex">i=\zeta_8^2,\sqrt2=\zeta_8+\zeta_8^{-1}</span> we get <span class="tex">\langle\sigma_3\rangle\leftrightarrow\mathbb Q(\sqrt{-2}),\langle\sigma_5\rangle\leftrightarrow\mathbb Q(i),\langle\sigma_7\rangle\leftrightarrow\mathbb Q(\sqrt2)</span>, and also <span class="tex">G\leftrightarrow\mathbb Q,\{1\}\leftrightarrow\mathbb Q(\zeta_8)</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.2.6"><a href="#q-7.2.6"><span class="number">7.2.6</span> Normal closure and separability</a></h3>
+<p>Show that the normal closure of a finite separable extension <span class="tex">K/F</span> is separable over <span class="tex">F</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>The normal closure adjoins the other roots of the minimal polynomials of <span class="tex">\alpha\in K</span> (without repeated roots). It suffices to take finitely many generators. Each new root is separable over <span class="tex">F</span> and after adjoining it the minimal polynomials of the remaining elements still divide the original minimal polynomials. Hence the normal closure is separable.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.2.7"><a href="#q-7.2.7"><span class="number">7.2.7</span> A sum of eleventh roots</a></h3>
+<p>Let <span class="tex">\zeta=\zeta_{11}</span>. Prove <span class="tex">\alpha=\zeta+\zeta^3+\zeta^4+\zeta^5+\zeta^9</span> has degree two over <span class="tex">\mathbb Q</span>, find its equation and explain the exponents.</p>
+<details class="proof"><summary>Solution</summary><div><p><span class="tex">\alpha=\sum_{k=1}^5\zeta^{k^2}</span>. Put <span class="tex">K=\mathbb Q(\zeta),H=\{1,3,4,5,9\}</span>, the subgroup of nonzero squares. We have <span class="tex">\forall a\in H,\ aH=H</span>, so <span class="tex">\alpha\in K^H,[K^H:\mathbb Q]=10/5=2</span>. Also <span class="tex">-H</span> is the set of nonsquares and <span class="tex">\alpha+\bar\alpha=-1</span>. Expanding <span class="tex">\alpha^2</span> modulo <span class="tex">11</span>, each nonzero square occurs twice and each nonsquare three times. Thus <span class="tex">\alpha^2=2\alpha+3\bar\alpha=\bar\alpha-2=-\alpha-3</span>. The discriminant of <span class="tex">x^2+x+3</span> is <span class="tex">-11</span>, so <span class="tex">[\mathbb Q(\alpha):\mathbb Q]=2</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.2.8"><a href="#q-7.2.8"><span class="number">7.2.8</span> Degrees in a symmetric extension</a></h3>
+<p>If <span class="tex">\operatorname{Gal}(K/F)\simeq S_4</span> for a Galois extension, find all degrees over <span class="tex">F</span> of elements of <span class="tex">K</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Element orders in <span class="tex">S_4</span> are <span class="tex">1,2,3,4</span>. Subgroup orders can be <span class="tex">1,2,3,4,6,8,12,24</span>, the last four realized by <span class="tex">S_3</span>, a Sylow <span class="tex">2</span>-subgroup and <span class="tex">A_4,S_4</span> respectively. The corresponding indices are again <span class="tex">1,2,3,4,6,8,12,24</span>. By the primitive element theorem all occur as degrees.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.2.9"><a href="#q-7.2.9"><span class="number">7.2.9</span> Roots of a variable</a></h3>
+<p>For <span class="tex">q=p^r</span>, prove <span class="tex">\mathbb F_q(t^{1/n})/\mathbb F_q(t)</span> is Galois exactly when <span class="tex">q\equiv1\pmod n</span>. Give the group and its action.</p>
+<details class="proof"><summary>Solution</summary><div><p><span class="tex">x^n-t</span> is irreducible by Eisenstein and <span class="tex">(x^n-t,nx^{n-1})=1\iff p\nmid n</span>. In the separable case all roots lie in <span class="tex">\mathbb F_q(t^{1/n})</span> exactly when it contains a primitive root of unity of order <span class="tex">n</span>. The elements of the rational function field algebraic over <span class="tex">\mathbb F_q</span> are constants. Now <span class="tex">\mathbb F_q^\times\cong\mathbb Z/(q-1)\mathbb Z</span> has an element of order <span class="tex">n</span> <span class="tex">\iff n\mid q-1\iff q\equiv1\bmod n</span>. In this case the Galois group is <span class="tex">\mathbb Z/n\mathbb Z</span> with <span class="tex">j:t^{1/n}\mapsto\zeta_n^jt^{1/n}</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.2.10"><a href="#q-7.2.10"><span class="number">7.2.10</span> The cubic revisited</a></h3>
+<p>Prove no cyclotomic extension of <span class="tex">\mathbb Q</span> contains <span class="tex">\mathbb Q(\sqrt[3]2)</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Same as <a class="cross-ref" href="../homework-7/index.html#q-7.2.4">7.2.4</a>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+</section>
+<section class="chapter hw-group" id="s-3"><h2><a href="#s-3"><span class="number">7.3</span> Standard questions</a></h2>
+<div class="exercise">
+<h3 id="q-7.3.1"><a href="#q-7.3.1"><span class="number">7.3.1</span> A cubic cyclotomic subfield</a></h3>
+<p>Write <span class="tex">\zeta_{13}=e^{2\pi i/13}</span>.</p>
+<p class="prompt" id="q-7.3.1-1"><a class="part-num" href="#q-7.3.1-1">(1)</a> Give a generator of the unique cubic subfield of <span class="tex">\mathbb Q(\zeta_{13})</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>Write <span class="tex">\zeta=\zeta_{13}</span>. Then <span class="tex">\alpha=\zeta+\zeta^8+\zeta^{12}+\zeta^5</span> is a generator. Indeed the exponent set is <span class="tex">H=\langle5\rangle</span>, the unique subgroup of order four in <span class="tex">(\mathbb Z/13\mathbb Z)^\times</span>.</p></div></details>
+<p class="prompt" id="q-7.3.1-2"><a class="part-num" href="#q-7.3.1-2">(2)</a> Find its minimal polynomial over <span class="tex">\mathbb Q</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p><span class="tex">\beta=\zeta^2+\zeta^3+\zeta^{11}+\zeta^{10},\gamma=\zeta^4+\zeta^6+\zeta^9+\zeta^7</span>, corresponding to <span class="tex">2H,4H</span> respectively. Since <span class="tex">\zeta,\ldots,\zeta^{12}</span> are independent the three conjugates are distinct and <span class="tex">\mathbb Q(\alpha)</span> is the required field. Expanding gives <span class="tex">\alpha+\beta+\gamma=-1,\alpha^2=4+\beta+2\gamma,\alpha\beta=\alpha+2\beta+\gamma</span> and similarly for cyclic permutations, so <span class="tex">\sum\alpha^2=9,\sum\alpha\beta=-4,\alpha\beta\gamma=\alpha\gamma+2\beta\gamma+\gamma^2=-1</span>. Hence <span class="tex">(x-\alpha)(x-\beta)(x-\gamma)=x^3+x^2-4x+1</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.2"><a href="#q-7.3.2"><span class="number">7.3.2</span> Cyclotomic polynomials modulo primes</a></h3>
+<p>For primes <span class="tex">\ell,p</span> factor <span class="tex">\Phi_\ell=(x^\ell-1)/(x-1)</span> over <span class="tex">\mathbb F_p</span>.</p>
+<p class="prompt" id="q-7.3.2-1"><a class="part-num" href="#q-7.3.2-1">(1)</a> Treat <span class="tex">p=\ell</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>For <span class="tex">p=\ell</span>, <span class="tex">\frac{x^p-1}{x-1}=\frac{(x-1)^p}{x-1}=(x-1)^{p-1}</span>.</p></div></details>
+<p class="prompt" id="q-7.3.2-2"><a class="part-num" href="#q-7.3.2-2">(2)</a> If <span class="tex">p\ne\ell</span>, put <span class="tex">f=\operatorname{ord}_\ell(p)</span>. Show the least <span class="tex">n</span> with a primitive <span class="tex">\ell</span>th root <span class="tex">\zeta</span> in <span class="tex">\mathbb F_{p^n}</span> is <span class="tex">f</span> and deduce its degree.</p><details class="proof"><summary>Solution (2)</summary><div><p><span class="tex">\mathbb F_{p^n}^\times\cong\mathbb Z/(p^n-1)\mathbb Z</span>, containing a primitive root of unity of order <span class="tex">\ell</span> <span class="tex">\iff\ell\mid p^n-1\iff f\mid n</span>. Thus the least <span class="tex">n=f</span>, <span class="tex">f\mid\ell-1</span> and <span class="tex">[\mathbb F_p(\zeta):\mathbb F_p]=f</span>, i.e. the minimal polynomial of <span class="tex">\zeta</span> has degree <span class="tex">f</span>.</p></div></details>
+<p class="prompt" id="q-7.3.2-3"><a class="part-num" href="#q-7.3.2-3">(3)</a> For <span class="tex">\ell\nmid a</span> prove <span class="tex">\mathbb F_p(\zeta)=\mathbb F_p(\zeta^a)</span> and deduce the number and degrees of irreducible factors.</p><details class="proof"><summary>Solution (3)</summary><div><p><span class="tex">\exists c,\ ca\equiv1\bmod\ell</span>, so <span class="tex">\zeta=(\zeta^a)^c</span> and the two fields agree. The minimal polynomials of all roots of <span class="tex">\Phi_\ell(x)</span> have degree <span class="tex">f</span> and <span class="tex">x^\ell-1</span> has no repeated roots, so we get a product of <span class="tex">\frac{\ell-1}f</span> distinct irreducibles.</p></div></details>
+<p class="prompt" id="q-7.3.2-4"><a class="part-num" href="#q-7.3.2-4">(4)</a> Determine the factorization pattern of <span class="tex">\Phi_7</span> in every residue class modulo <span class="tex">7</span>.</p><details class="proof"><summary>Solution (4)</summary><div><p>For <span class="tex">p=7</span> use (1). Modulo <span class="tex">7</span> the residues <span class="tex">1</span>, <span class="tex">6</span>, <span class="tex">2</span> or <span class="tex">4</span>, <span class="tex">3</span> or <span class="tex">5</span> have orders <span class="tex">1,2,3,6</span> respectively (<span class="tex">2^3=4^3=1,\ 3^3=5^3=-1</span> modulo <span class="tex">7</span> and the squares of <span class="tex">3,5</span> are not <span class="tex">1</span>). Substitute in (3).</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.3"><a href="#q-7.3.3"><span class="number">7.3.3</span> A cyclic quartic</a></h3>
+<p>Prove <span class="tex">\mathbb Q(\sqrt{2+\sqrt2})/\mathbb Q</span> Galois and find its group.</p>
+<details class="proof"><summary>Solution</summary><div><p><span class="tex">(x^2-2)^2-2</span> is the minimal polynomial of <span class="tex">\alpha=\sqrt{2+\sqrt2}</span> (Eisenstein at <span class="tex">2</span>). The four roots are <span class="tex">\pm\alpha,\pm\beta</span> with <span class="tex">\beta=\sqrt{2-\sqrt2}</span>. Since <span class="tex">\alpha\beta=\sqrt2=\alpha^2-2</span> all roots lie in <span class="tex">\mathbb Q(\alpha)</span>. Take <span class="tex">\sigma(\alpha)=\beta</span>. Then <span class="tex">\sigma(\sqrt2)=-\sqrt2,\sigma(\beta)=-\alpha</span>, hence <span class="tex">\operatorname{Gal}(\mathbb Q(\alpha)/\mathbb Q)\cong\mathbb Z/4\mathbb Z</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.4"><a href="#q-7.3.4"><span class="number">7.3.4</span> A dihedral quartic</a></h3>
+<p>Let <span class="tex">f=x^4-2x^2-2</span>, <span class="tex">\alpha_1=\sqrt{1+\sqrt3}</span>, <span class="tex">\alpha_2=\sqrt{1-\sqrt3}</span> and <span class="tex">K_i=\mathbb Q(\alpha_i)</span>.</p>
+<p class="prompt" id="q-7.3.4-1"><a class="part-num" href="#q-7.3.4-1">(1)</a> Prove irreducibility over <span class="tex">\mathbb Q</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>Immediate by Eisenstein at <span class="tex">2</span>.</p></div></details>
+<p class="prompt" id="q-7.3.4-2"><a class="part-num" href="#q-7.3.4-2">(2)</a> Verify that the roots are <span class="tex">\pm\alpha_1,\pm\alpha_2</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>Put <span class="tex">t=x^2</span>. Then <span class="tex">t^2-2t-2=0</span>, <span class="tex">t=1\pm\sqrt3</span>, giving the four roots above.</p></div></details>
+<p class="prompt" id="q-7.3.4-3"><a class="part-num" href="#q-7.3.4-3">(3)</a> Show <span class="tex">K_1\ne K_2</span> and <span class="tex">K_1\cap K_2=F=\mathbb Q(\sqrt3)</span>.</p><details class="proof"><summary>Solution (3)</summary><div><p><span class="tex">1+\sqrt3&gt;0,1-\sqrt3&lt;0</span>, so <span class="tex">K_1\subseteq\mathbb R,K_2\nsubseteq\mathbb R,K_1\ne K_2</span>. Since <span class="tex">[K_1:\mathbb Q]=[K_2:\mathbb Q]=4</span>, <span class="tex">[K_1\cap K_2:\mathbb Q]\le2</span>. Also the intersection contains <span class="tex">\mathbb Q(\sqrt3)</span>, hence equality.</p></div></details>
+<p class="prompt" id="q-7.3.4-4"><a class="part-num" href="#q-7.3.4-4">(4)</a> Show <span class="tex">K_1,K_2,K_1K_2</span> are Galois over <span class="tex">F</span>. Give the Klein four group action and complete correspondence.</p><details class="proof"><summary>Solution (4)</summary><div><p><span class="tex">L=K_1K_2</span> is the splitting field and <span class="tex">K_1,K_2</span> are both quadratic over <span class="tex">F</span>, so all three are Galois. Since <span class="tex">\alpha_2\notin K_1</span>, <span class="tex">[L:F]=[K_1:F][L:K_1]=4</span>. We have <span class="tex">\sigma(\alpha_i^2)=\alpha_i^2</span>, so the four elements are precisely <span class="tex">(\alpha_1,\alpha_2)\mapsto(\pm\alpha_1,\pm\alpha_2)</span> with independent signs. Denote the element changing only sign <span class="tex">i</span> by <span class="tex">s_i</span>. Then <span class="tex">G\cong(\mathbb Z/2\mathbb Z)^2</span> and <span class="tex">\{1\},\langle s_1\rangle,\langle s_2\rangle,\langle s_1s_2\rangle,G</span> correspond respectively to <span class="tex">L,K_2,K_1,F(\sqrt{-2}),F</span> since <span class="tex">\alpha_1\alpha_2=\sqrt{-2}</span>.</p></div></details>
+<p class="prompt" id="q-7.3.4-5"><a class="part-num" href="#q-7.3.4-5">(5)</a> Prove the splitting field over <span class="tex">\mathbb Q</span> has degree eight and dihedral group.</p><details class="proof"><summary>Solution (5)</summary><div><p><span class="tex">[L:\mathbb Q]=[L:F][F:\mathbb Q]=8</span>. Take <span class="tex">\sigma_1:(\alpha_1,\alpha_2)\mapsto(\alpha_2,-\alpha_1),\sigma_2=s_2</span>. The first is obtained by extending <span class="tex">\sqrt3\mapsto-\sqrt3</span> and adjusting signs. Then <span class="tex">\sigma_1^4=\sigma_2^2=1,\sigma_2\sigma_1\sigma_2=\sigma_1^{-1}</span>, <span class="tex">\sigma_1</span> has order <span class="tex">4</span> and <span class="tex">\sigma_2\notin\langle\sigma_1\rangle</span>, so <span class="tex">\operatorname{Gal}(L/\mathbb Q)=\langle\sigma_1,\sigma_2\rangle\cong D_4</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.5"><a href="#q-7.3.5"><span class="number">7.3.5</span> The normalizer and automorphisms</a></h3>
+<p>Let <span class="tex">K/F</span> be finite Galois with group <span class="tex">G</span>, <span class="tex">H\le G</span> and <span class="tex">E=K^H</span>.</p>
+<p class="prompt" id="q-7.3.5-1"><a class="part-num" href="#q-7.3.5-1">(1)</a> Extend each <span class="tex">F</span>-automorphism of <span class="tex">E</span> to <span class="tex">K</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p><span class="tex">\forall\sigma\in\operatorname{Aut}_F(E),\sigma|_F=\mathrm{id}</span>, first extend to an embedding <span class="tex">K\to\bar F</span>. Since <span class="tex">K</span> is a splitting field the image is still <span class="tex">K</span>, giving an automorphism of <span class="tex">K</span>, say <span class="tex">\tilde\sigma</span>.</p></div></details>
+<p class="prompt" id="q-7.3.5-2"><a class="part-num" href="#q-7.3.5-2">(2)</a> For the setwise stabilizer <span class="tex">N</span> of <span class="tex">E</span>, give a surjection onto <span class="tex">\operatorname{Aut}_F(E)</span> and find its kernel.</p><details class="proof"><summary>Solution (2)</summary><div><p><span class="tex">\varphi:N\to\operatorname{Aut}_F(E),g\mapsto g|_E</span>. By (1), <span class="tex">\tilde\sigma(E)=E</span>, so <span class="tex">\varphi</span> is surjective and <span class="tex">\ker\varphi=\operatorname{Gal}(K/E)=H</span>.</p></div></details>
+<p class="prompt" id="q-7.3.5-3"><a class="part-num" href="#q-7.3.5-3">(3)</a> Identify <span class="tex">N</span> with <span class="tex">N_G(H)</span> and determine which automorphism group is <span class="tex">N_G(H)/H</span>.</p><details class="proof"><summary>Solution (3)</summary><div><p><span class="tex">g\in N\iff g(E)=E\iff K^{gHg^{-1}}=K^H\iff g\in N_G(H)</span>, so <span class="tex">N_G(H)/H\cong\operatorname{Aut}_F(E)</span>. At the end of the problem <span class="tex">K</span> should read <span class="tex">E</span>. Otherwise taking <span class="tex">H=G\ne1</span> gives a contradiction.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.6"><a href="#q-7.3.6"><span class="number">7.3.6</span> Artin–Schreier extensions</a></h3>
+<p>Let <span class="tex">\operatorname{char}F=p&gt;0</span>, <span class="tex">a\in F</span>.</p>
+<p class="prompt" id="q-7.3.6-1"><a class="part-num" href="#q-7.3.6-1">(1)</a> Show <span class="tex">x^p-x-a</span> splits or is irreducible. In the second case show adjoining a root gives a Galois extension and describe the automorphisms.</p><details class="proof"><summary>Solution (1)</summary><div><p>Let <span class="tex">\alpha</span> be a root of <span class="tex">x^p-x-a</span>. Then <span class="tex">\alpha,\alpha+1,\ldots,\alpha+p-1</span> are all roots. If <span class="tex">\alpha\in F</span> it splits completely. If <span class="tex">\alpha\notin F</span> then <span class="tex">F(\alpha)</span> is already the splitting field and the derivative is <span class="tex">-1</span>, so the extension is Galois. Now <span class="tex">\sigma\mapsto\sigma(\alpha)-\alpha</span> is an injective homomorphism into <span class="tex">(\mathbb F_p,+)</span> with nontrivial image, hence surjective. Thus <span class="tex">[F(\alpha):F]=p</span> and the minimal polynomial <span class="tex">m=f</span>. Take <span class="tex">\beta=\alpha</span>. The elements are <span class="tex">\sigma_j(\beta)=\beta+j,\ j\in\mathbb F_p</span>, so the group is isomorphic to <span class="tex">\mathbb Z/p\mathbb Z</span>.</p></div></details>
+<p class="prompt" id="q-7.3.6-2"><a class="part-num" href="#q-7.3.6-2">Challenge</a> Show every cyclic extension of degree <span class="tex">p</span> in characteristic <span class="tex">p</span> arises this way.</p><details class="proof"><summary>Solution Challenge</summary><div><p>Suppose <span class="tex">\operatorname{Gal}(L/F)=\langle\sigma\rangle</span> and <span class="tex">[L:F]=p</span>. By separability the trace map is nonzero. Take <span class="tex">\operatorname{Tr}_{L/F}(u)=1</span>. Put <span class="tex">\beta=-\sum_{i=0}^{p-1}i\sigma^i(u)</span>. Shifting indices gives <span class="tex">\sigma(\beta)-\beta=\sum_i\sigma^i(u)=1</span>. Thus <span class="tex">a=\beta^p-\beta</span> is fixed by <span class="tex">\sigma</span>, whereas <span class="tex">\beta\notin F</span>, so <span class="tex">L=F(\beta)</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.7"><a href="#q-7.3.7"><span class="number">7.3.7</span> A field of matrices</a></h3>
+<p>For a field <span class="tex">F</span> contained in <span class="tex">M_n(\mathbb Q)</span> show <span class="tex">[F:\mathbb Q]\le n</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Take <span class="tex">\alpha\in F</span>. By Cayley–Hamilton <span class="tex">\deg m_{\alpha,\mathbb Q}(x)\le n</span>, so <span class="tex">[\mathbb Q(\alpha):\mathbb Q]\le n</span>. Also <span class="tex">F</span> is a subspace of the matrix space over <span class="tex">\mathbb Q</span>, so <span class="tex">F/\mathbb Q</span> is finite separable and <span class="tex">\exists\beta\in F,F=\mathbb Q(\beta)</span>. Hence <span class="tex">[F:\mathbb Q]=[\mathbb Q(\beta):\mathbb Q]\le n</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.8"><a href="#q-7.3.8"><span class="number">7.3.8</span> Factorization over a Galois extension</a></h3>
+<p>Let <span class="tex">f\in F[x]</span> be irreducible of degree <span class="tex">n</span> with splitting field <span class="tex">L</span> and root <span class="tex">\alpha</span>. For <span class="tex">K/F</span> Galois show that over <span class="tex">K</span> there are <span class="tex">m</span> factors of common degree <span class="tex">d</span>, with <span class="tex">d=[K(\alpha):K]=[(L\cap K)(\alpha):L\cap K]</span> and <span class="tex">m=n/d=[F(\alpha)\cap K:F]</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Let <span class="tex">\alpha</span> be a root of <span class="tex">f</span> and <span class="tex">d=\deg m_{\alpha,K}(x)</span>. For <span class="tex">\alpha'</span> another root of <span class="tex">f</span> there exists an automorphism of <span class="tex">\bar F</span> over <span class="tex">F</span>, say <span class="tex">\sigma</span>, with <span class="tex">\sigma(\alpha)=\alpha'</span>. Normality gives <span class="tex">\sigma(K)=K</span>, hence <span class="tex">\sigma(m_{\alpha,K})(\alpha')=0</span>. Since <span class="tex">\sigma</span> is an automorphism, <span class="tex">\sigma(m_{\alpha,K})</span> is irreducible. Thus <span class="tex">f</span> over <span class="tex">K</span> is a product of <span class="tex">m=n/d</span> irreducibles of degree <span class="tex">d</span>. Also all roots of <span class="tex">m_{\alpha,K}</span> lie in <span class="tex">L</span>, so its coefficients lie in <span class="tex">L\cap K</span>, giving <span class="tex">d=[(L\cap K)(\alpha):L\cap K]</span>. Put <span class="tex">A=F(\alpha),B=A\cap K</span>. Since <span class="tex">K/B</span> is Galois and the intersection is <span class="tex">B</span>, <span class="tex">A,K</span> are linearly disjoint over <span class="tex">B</span>. Thus <span class="tex">d=[A:B]</span> and <span class="tex">m=[B:F]</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.9"><a href="#q-7.3.9"><span class="number">7.3.9</span> Towers of prime-power extensions</a></h3>
+<p>A <span class="tex">p</span>-extension is Galois of <span class="tex">p</span>-power degree.</p>
+<p class="prompt" id="q-7.3.9-1"><a class="part-num" href="#q-7.3.9-1">(1)</a> If <span class="tex">L/K</span> and <span class="tex">K/F</span> are <span class="tex">p</span>-extensions, prove the Galois closure of <span class="tex">L/F</span> is a <span class="tex">p</span>-extension.</p><details class="proof"><summary>Solution (1)</summary><div><p>Let <span class="tex">M</span> be the Galois closure of <span class="tex">L</span> over <span class="tex">F</span> and put <span class="tex">G=\operatorname{Gal}(M/F)</span>. Then <span class="tex">M=\prod_{\sigma\in G}\sigma(L)</span>. We have <span class="tex">\forall\sigma\in G,\sigma(K)=K</span>, so <span class="tex">L_i=\sigma(L)</span> is Galois over <span class="tex">K</span> with <span class="tex">[L_i:K]=[L:K]=p^n</span>. Restriction embeds <span class="tex">\operatorname{Gal}(M/K)</span> in <span class="tex">\prod_i\operatorname{Gal}(L_i/K)</span>, hence it is a <span class="tex">p</span>-group. Also <span class="tex">[K:F]=p^m</span>, so <span class="tex">M/F</span> is a <span class="tex">p</span>-extension.</p></div></details>
+<p class="prompt" id="q-7.3.9-2"><a class="part-num" href="#q-7.3.9-2">(2)</a> Give a counterexample if <span class="tex">K/F</span> has <span class="tex">p</span>-power degree without normality.</p><details class="proof"><summary>Solution (2)</summary><div><p><span class="tex">F=\mathbb Q,K=\mathbb Q(\sqrt[3]2)=L,p=3</span>. The closure has degree <span class="tex">6</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.10"><a href="#q-7.3.10"><span class="number">7.3.10</span> Maximal real subfield</a></h3>
+<p>For <span class="tex">K=\mathbb Q(\zeta_n)</span> identify complex conjugation with <span class="tex">\sigma_{-1}</span> and prove <span class="tex">K\cap\mathbb R=\mathbb Q(\zeta_n+\zeta_n^{-1})=K^+</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><span class="tex">\overline{\zeta_n}=\zeta_n^{-1}</span>, so complex conjugation is <span class="tex">\sigma_{-1}</span>. Since <span class="tex">\zeta_n+\zeta_n^{-1}\in\mathbb R</span>, <span class="tex">K^+\subseteq K\cap\mathbb R</span>. Conversely if <span class="tex">\alpha=\sum a_k\zeta_n^k\in K\cap\mathbb R</span> then <span class="tex">\alpha=\frac12\sum a_k(\zeta_n^k+\zeta_n^{-k})</span>. Put <span class="tex">s_k=\zeta_n^k+\zeta_n^{-k}</span>. We have <span class="tex">s_0=2,s_{k+1}=s_1s_k-s_{k-1}</span>, so <span class="tex">\forall k,s_k\in K^+</span>, as required.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.11"><a href="#q-7.3.11"><span class="number">7.3.11</span> Independent square roots</a></h3>
+<p>Determine the Galois group of <span class="tex">\mathbb Q(\sqrt{p_1},\ldots,\sqrt{p_r})/\mathbb Q</span> for distinct primes <span class="tex">p_i</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Write <span class="tex">K_i=\mathbb Q(\sqrt{p_1},\ldots,\sqrt{p_i}),K_0=\mathbb Q</span>. Assume inductively that the first <span class="tex">i-1</span> radicals admit independent sign changes. If <span class="tex">\sqrt{p_i}\in K_{i-1}</span>, each sign change must send it to itself or its negative. Expand it in the basis <span class="tex">\prod_{j\in S}\sqrt{p_j}</span>. The sign patterns are pairwise different, so only one term occurs, i.e. <span class="tex">\sqrt{p_i}=c\prod_{j\in S}\sqrt{p_j},c\in\mathbb Q</span>. Squaring and comparing the exponent of <span class="tex">p_i</span> gives a contradiction. Thus each step has degree <span class="tex">2</span>, all previous sign changes extend and the new radical admits an independent sign change. Hence <span class="tex">[K:\mathbb Q]=\prod_i[K_i:K_{i-1}]=2^r</span>. Put <span class="tex">\sigma_i:\sqrt{p_i}\mapsto-\sqrt{p_i},\sqrt{p_j}\mapsto\sqrt{p_j}\ (j\ne i)</span>. Then <span class="tex">\operatorname{Gal}(K/\mathbb Q)=\prod_i\langle\sigma_i\rangle\cong(\mathbb Z/2\mathbb Z)^r</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.12"><a href="#q-7.3.12"><span class="number">7.3.12</span> An inseparable splitting field</a></h3>
+<p>Over <span class="tex">F=\mathbb F_p(u)</span> let <span class="tex">K</span> be the splitting field of <span class="tex">f=x^{2p}+ux^p+u</span>.</p>
+<p class="prompt" id="q-7.3.12-1"><a class="part-num" href="#q-7.3.12-1">(1)</a> Explain irreducibility and find <span class="tex">\operatorname{Aut}_F K</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>By Eisenstein at <span class="tex">u</span>, <span class="tex">f</span> is irreducible. We have <span class="tex">f(x)=g(x^p),g(x)=x^2+ux+u</span>. Put <span class="tex">v=u^{1/p}</span>. Then <span class="tex">f(x)=(x^2+vx+v)^p</span>. Denote the distinct roots by <span class="tex">\alpha,\beta</span> (for <span class="tex">p=2</span> the derivative is <span class="tex">v\ne0</span>, otherwise the discriminant is nonzero). We have <span class="tex">v=\alpha\beta</span>, so <span class="tex">[K:\mathbb F_p(v)]=2</span> since <span class="tex">[F(\alpha):F]=2p</span> and <span class="tex">\beta=-v-\alpha</span>. Also <span class="tex">\forall\sigma\in\operatorname{Gal}(K/F),(\sigma(v)-v)^p=0</span>, hence <span class="tex">\sigma(v)=v</span>. The nonidentity element interchanges the two roots and <span class="tex">\operatorname{Gal}(K/F)\cong\mathbb Z/2\mathbb Z</span>.</p></div></details>
+<p class="prompt" id="q-7.3.12-2"><a class="part-num" href="#q-7.3.12-2">(2)</a> Find the fixed field.</p><details class="proof"><summary>Solution (2)</summary><div><p>The fixed field is <span class="tex">\mathbb F_p(v)=\mathbb F_p(u^{1/p})</span>.</p></div></details>
+<p class="prompt" id="q-7.3.12-3"><a class="part-num" href="#q-7.3.12-3">(3)</a> Find the separable closure of <span class="tex">F</span> in <span class="tex">K</span>.</p><details class="proof"><summary>Solution (3)</summary><div><p><span class="tex">\mathbb F_p(v)/F</span> is purely inseparable. Now <span class="tex">\alpha^p</span> is a root of <span class="tex">g</span>, <span class="tex">g</span> is irreducible and separable, and <span class="tex">K/F(\alpha^p)</span> is purely inseparable. Thus the field is <span class="tex">F(\alpha^p)</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.13"><a href="#q-7.3.13"><span class="number">7.3.13</span> A root field with symmetric group</a></h3>
+<p>Let <span class="tex">f\in\mathbb Q[x]</span> have degree <span class="tex">n&gt;4</span>, splitting field <span class="tex">E</span>, Galois group <span class="tex">S_n</span> and root <span class="tex">\alpha</span>.</p>
+<p class="prompt" id="q-7.3.13-1"><a class="part-num" href="#q-7.3.13-1">(1)</a> Show <span class="tex">\mathbb Q(\alpha)</span> has degree <span class="tex">n</span> and trivial automorphism group.</p><details class="proof"><summary>Solution (1)</summary><div><p><span class="tex">[E:\mathbb Q]=n!</span>. The group acts faithfully on the roots, so there must be <span class="tex">n</span> distinct roots and all permutations occur. Then <span class="tex">[E:\mathbb Q(\alpha)]=(n-1)!</span>, hence <span class="tex">[\mathbb Q(\alpha):\mathbb Q]=n</span>. Now <span class="tex">\sigma\in\operatorname{Aut}_{\mathbb Q}(\mathbb Q(\alpha))</span> extends to <span class="tex">E</span>, so <span class="tex">\sigma(\alpha)</span> is a root of <span class="tex">f</span>. If it were another root one could fix <span class="tex">\alpha</span> and move that root, contradicting its membership in <span class="tex">\mathbb Q(\alpha)</span>. Hence it can only be <span class="tex">\alpha</span>, i.e. <span class="tex">\sigma=\mathrm{id}</span>.</p></div></details>
+<p class="prompt" id="q-7.3.13-2"><a class="part-num" href="#q-7.3.13-2">(2)</a> Count the automorphisms taking <span class="tex">\alpha</span> to another given root <span class="tex">\beta</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>In <span class="tex">S_n</span>, after specifying <span class="tex">\alpha\mapsto\beta</span>, the remaining roots admit any bijection, giving <span class="tex">(n-1)!</span> choices.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=4" target="_blank" rel="noopener noreferrer">PDF p. 4</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.14"><a href="#q-7.3.14"><span class="number">7.3.14</span> Permuting roots</a></h3>
+<p>Let <span class="tex">K</span> be the splitting field of a polynomial <span class="tex">f</span> over <span class="tex">F</span>.</p>
+<p class="prompt" id="q-7.3.14-1"><a class="part-num" href="#q-7.3.14-1">(1)</a> For irreducible separable <span class="tex">f</span> of degree <span class="tex">n</span>, embed the group in <span class="tex">S_n</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p><span class="tex">\sigma\in\operatorname{Gal}(K/F)</span> is determined by its values on the roots of <span class="tex">f</span>, of which there are <span class="tex">n</span>. It sends each root to a root, so <span class="tex">\operatorname{Gal}(K/F)\hookrightarrow S_n</span>.</p></div></details>
+<p class="prompt" id="q-7.3.14-2"><a class="part-num" href="#q-7.3.14-2">(2)</a> For <span class="tex">f=x^4+bx^2+c</span> show the group embeds in <span class="tex">D_4</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>The four roots are <span class="tex">\pm\alpha,\pm\beta</span>. Arrange them on a square in order <span class="tex">\alpha,\beta,-\alpha,-\beta</span>. Put <span class="tex">\sigma_1:\alpha\mapsto\beta\mapsto-\alpha\mapsto-\beta\mapsto\alpha,\sigma_2:\alpha\mapsto-\alpha,\beta\mapsto\beta</span>. Then <span class="tex">\sigma_1^4=\sigma_2^2=1,\sigma_2\sigma_1\sigma_2=\sigma_1^{-1}</span>. These permutations generate all eight permutations preserving opposite vertices, and <span class="tex">\sigma(-\alpha)=-\sigma(\alpha)</span>, so <span class="tex">\operatorname{Gal}(K/F)\le\langle\sigma_1,\sigma_2\rangle\cong D_4</span>. If repeated roots are allowed there are at most two distinct roots and the conclusion still holds.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.15"><a href="#q-7.3.15"><span class="number">7.3.15</span> A cubic with prescribed splitting field</a></h3>
+<p>Must a Galois extension <span class="tex">K/F</span> with group <span class="tex">S_3</span> split some irreducible cubic minimally?</p>
+<details class="proof"><summary>Solution</summary><div><p>Yes. Put <span class="tex">H=\langle(12)\rangle,E=K^H</span>. Since <span class="tex">[E:F]=3</span> we have <span class="tex">E=F(\alpha)</span>. Put <span class="tex">f=m_{\alpha,F}</span>. Then <span class="tex">\deg f=3</span>. Let <span class="tex">L</span> be the splitting field of <span class="tex">f</span>. We have <span class="tex">E\subseteq L\subseteq K</span> and <span class="tex">[K:E]=2</span>, hence <span class="tex">L=E</span> or <span class="tex">K</span>. Now <span class="tex">L/F</span> is Galois, but <span class="tex">H</span> is not normal in <span class="tex">S_3</span> and <span class="tex">E/F</span> is not normal, so <span class="tex">L=K</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.16"><a href="#q-7.3.16"><span class="number">7.3.16</span> Splitting fields of binomials</a></h3>
+<p>For a prime <span class="tex">p</span> and <span class="tex">a\in\mathbb Q</span> that is not a <span class="tex">p</span>th power, let <span class="tex">K</span> split <span class="tex">x^p-a</span> minimally.</p>
+<p class="prompt" id="q-7.3.16-1"><a class="part-num" href="#q-7.3.16-1">(1)</a> Show <span class="tex">K=\mathbb Q(\alpha,\zeta)</span> for <span class="tex">\alpha^p=a</span> and a primitive <span class="tex">p</span>th root of unity <span class="tex">\zeta</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p><span class="tex">x^p-a=\prod_{i=0}^{p-1}(x-\zeta^i\alpha)</span> and the ratio of two roots is <span class="tex">\zeta</span>, so <span class="tex">K=\mathbb Q(\alpha,\zeta)</span>.</p></div></details>
+<p class="prompt" id="q-7.3.16-2"><a class="part-num" href="#q-7.3.16-2">(2)</a> Prove <span class="tex">[K:\mathbb Q]=p(p-1)</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>Put <span class="tex">d=[\mathbb Q(\alpha):\mathbb Q]</span>. Taking norms gives <span class="tex">N(\alpha)^p=a^d</span>. If <span class="tex">d&lt;p</span> then <span class="tex">(p,d)=1</span>, so by Bézout <span class="tex">a</span> is a rational <span class="tex">p</span>th power, a contradiction. Hence <span class="tex">d=p</span>. Also <span class="tex">[\mathbb Q(\zeta):\mathbb Q]=\varphi(p)=p-1</span> and the degrees are coprime, so <span class="tex">[K:\mathbb Q]=p(p-1)</span>.</p></div></details>
+<p class="prompt" id="q-7.3.16-3"><a class="part-num" href="#q-7.3.16-3">(3)</a> Identify the group with <span class="tex">\mathbb Z_p\rtimes(\mathbb Z/p)^\times</span> via affine matrices. Give the dilation and translation actions.</p><details class="proof"><summary>Solution (3)</summary><div><p>Put <span class="tex">\sigma_i:\alpha\mapsto\zeta^i\alpha,\zeta\mapsto\zeta</span> and <span class="tex">\tau_j:\alpha\mapsto\alpha,\zeta\mapsto\zeta^j</span> with <span class="tex">i\in\mathbb F_p,j\in\mathbb F_p^\times</span>. By the degree all choices occur. Since <span class="tex">\tau_j\sigma_i\tau_j^{-1}=\sigma_{ji}</span>, <span class="tex">\sigma_i\tau_j</span> corresponds to the matrix <span class="tex">\begin{pmatrix}j&amp;i\\0&amp;1\end{pmatrix}</span>, giving the required semidirect product. The two matrices act as <span class="tex">\tau_a,\sigma_b</span> respectively.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.17"><a href="#q-7.3.17"><span class="number">7.3.17</span> A rational function field over four elements</a></h3>
+<p>For <span class="tex">t</span> transcendental over <span class="tex">\mathbb F_4</span>, put <span class="tex">F=\mathbb F_4(t^4+t)</span> and <span class="tex">K=\mathbb F_4(t)</span>.</p>
+<p class="prompt" id="q-7.3.17-1"><a class="part-num" href="#q-7.3.17-1">(1)</a> Compute <span class="tex">[K:F]</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>Put <span class="tex">s=t^4+t</span>. Then <span class="tex">t</span> is a root of <span class="tex">x^4+x-s</span>, which in <span class="tex">\mathbb F_4[x,s]</span> is linear in <span class="tex">s</span> with unit leading coefficient, hence irreducible. By Gauss&#x27;s lemma it is irreducible in <span class="tex">F[x]</span>, so <span class="tex">[K:F]=4</span>.</p></div></details>
+<p class="prompt" id="q-7.3.17-2"><a class="part-num" href="#q-7.3.17-2">(2)</a> Show separability.</p><details class="proof"><summary>Solution (2)</summary><div><p><span class="tex">(x^4+x-s)'=1</span>, so there are no repeated roots, hence separability.</p></div></details>
+<p class="prompt" id="q-7.3.17-3"><a class="part-num" href="#q-7.3.17-3">(3)</a> Prove normality and conclude the extension is Galois.</p><details class="proof"><summary>Solution (3)</summary><div><p><span class="tex">x^4+x-t^4-t=(x-t)(1+(x-t)^3)</span>. The nonzero elements of <span class="tex">\mathbb F_4^\times</span> are cube roots of unity, so the four roots are <span class="tex">t+c,c\in\mathbb F_4</span> and <span class="tex">K/F</span> is Galois.</p></div></details>
+<p class="prompt" id="q-7.3.17-4"><a class="part-num" href="#q-7.3.17-4">(4)</a> Give the subgroup lattice and all corresponding fields in the form <span class="tex">\mathbb F_4(r)</span>.</p><details class="proof"><summary>Solution (4)</summary><div><p><span class="tex">\sigma_c(t)=t+c</span>, so the automorphism group is the additive group <span class="tex">(\mathbb Z/2\mathbb Z)^2</span>. The subgroups <span class="tex">\{1\},G</span> correspond respectively to <span class="tex">K,F</span>. The three incomparable subgroups of order two <span class="tex">\langle\sigma_c\rangle</span> correspond to <span class="tex">\mathbb F_4(t^2+ct)</span> for <span class="tex">c=1,\omega,\omega^2</span>, where <span class="tex">\omega^2+\omega+1=0</span>. Substitution gives invariance and <span class="tex">t</span> has degree <span class="tex">2</span> over this field.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.18"><a href="#q-7.3.18"><span class="number">7.3.18</span> A restriction on cyclic quartics</a></h3>
+<p>For squarefree <span class="tex">D\in\mathbb Z</span> and <span class="tex">a\in\mathbb Q^\times</span> prove <span class="tex">\mathbb Q(\sqrt{a\sqrt D})/\mathbb Q</span> cannot be cyclic of degree four.</p>
+<details class="proof"><summary>Solution</summary><div><p>Put <span class="tex">\alpha=\sqrt{a\sqrt D}</span>, a root of <span class="tex">x^4-a^2D</span>. Then <span class="tex">i\alpha</span> is also a root. If the extension is cyclic quartic this polynomial is irreducible and splits completely, so <span class="tex">\mathbb Q(\sqrt D),\mathbb Q(i)</span> are quadratic intermediate fields. There is only one, so <span class="tex">\mathbb Q(\sqrt D)=\mathbb Q(i)</span> and <span class="tex">D=-1</span>. Hence <span class="tex">\alpha^2=ai</span>. If <span class="tex">\sigma</span> is a generator then <span class="tex">\sigma(i)=-i</span>, so <span class="tex">\sigma(\alpha)=\pm i\alpha</span> and <span class="tex">\sigma^2(\alpha)=\alpha</span>, i.e. <span class="tex">\sigma^2=\mathrm{id}</span>, a contradiction.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.19"><a href="#q-7.3.19"><span class="number">7.3.19</span> A basis of primitive roots</a></h3>
+<p>Prove the primitive <span class="tex">n</span>th roots of unity form a rational basis of <span class="tex">\mathbb Q(\zeta_n)</span> exactly when <span class="tex">n</span> is squarefree.</p>
+<details class="proof"><summary>Solution</summary><div><p>If <span class="tex">p^2\mid n</span> take <span class="tex">\omega=\zeta_n^{n/p}</span> a primitive root of unity of order <span class="tex">p</span>. Then <span class="tex">1+\omega+\cdots+\omega^{p-1}=0</span>, so <span class="tex">\sum_{j=0}^{p-1}\zeta_n^{1+jn/p}=0</span>. Each exponent is coprime to <span class="tex">n</span>, so the primitive roots of order <span class="tex">n</span> are linearly dependent over <span class="tex">\mathbb Q</span>. Conversely if <span class="tex">n=\prod p_i</span> is squarefree, <span class="tex">1=-\sum_{j=1}^{p_i-1}\zeta_{p_i}^j</span>. We have <span class="tex">\mathbb Q(\zeta_n)=\mathbb Q(\zeta_{p_1},\ldots,\zeta_{p_r})</span>. The products <span class="tex">\prod_i\zeta_{p_i}^{a_i},1\le a_i&lt;p_i</span> span this field and are primitive roots of order <span class="tex">n</span>. There are <span class="tex">\prod_i(p_i-1)=\varphi(n)</span> of them, so they form a basis. The case <span class="tex">n=1</span> is clear.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.20"><a href="#q-7.3.20"><span class="number">7.3.20</span> The discriminant of a cubic</a></h3>
+<p>For <span class="tex">x^3+ax+b</span> irreducible over <span class="tex">\mathbb F_{p^n}</span> show <span class="tex">-4a^3-27b^2</span> is a square there.</p>
+<details class="proof"><summary>Solution</summary><div><p>Let the three roots be <span class="tex">\alpha,\beta,\gamma</span> and put <span class="tex">D=(\alpha-\beta)(\beta-\gamma)(\gamma-\alpha)</span>. The relations between roots and coefficients give <span class="tex">D^2=-\prod_r(3r^2+a)=-(27b^2+9a\cdot a^2+3a^2(-2a)+a^3)=-4a^3-27b^2</span>. Let <span class="tex">K</span> be the splitting field. Then <span class="tex">\operatorname{Gal}(K/\mathbb F_{p^n})\cong\mathbb Z/3\mathbb Z</span> acts only by cyclic permutations of the three roots, so <span class="tex">\sigma(D)=D</span>, i.e. <span class="tex">D\in\mathbb F_{p^n}</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.21"><a href="#q-7.3.21"><span class="number">7.3.21</span> A quartic Galois group</a></h3>
+<p>Find the Galois group of <span class="tex">x^4+2x^2+x+3</span> over <span class="tex">\mathbb Q</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Modulo <span class="tex">2</span>, <span class="tex">x^4+x+1</span> has no root and division by <span class="tex">x^2+x+1</span> leaves remainder <span class="tex">1</span>, so it is irreducible and <span class="tex">G</span> contains a four-cycle. Modulo <span class="tex">3</span> we get <span class="tex">x(x^3-x+1)</span>. The cubic factor has no root and is irreducible, so <span class="tex">G</span> contains a three-cycle. Both reductions are squarefree. Thus <span class="tex">12\mid |G|</span>. The unique subgroup of index two in <span class="tex">S_4</span>, namely <span class="tex">A_4</span>, contains no four-cycle, so <span class="tex">G\cong S_4</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.3.22"><a href="#q-7.3.22"><span class="number">7.3.22</span> A cubic Galois group</a></h3>
+<p>Find the Galois group of <span class="tex">x^3+x-1</span> over <span class="tex">\mathbb Q</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>Neither of <span class="tex">\pm1</span> is a root, so it is irreducible. Since <span class="tex">\Delta=-4-27=-31</span> is not a square, <span class="tex">G\cong S_3</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=5" target="_blank" rel="noopener noreferrer">PDF p. 5</a></div></div>
+
+</section>
+<section class="chapter hw-group" id="s-4"><h2><a href="#s-4"><span class="number">7.4</span> More difficult questions</a></h2>
+<div class="exercise">
+<h3 id="q-7.4.1"><a href="#q-7.4.1"><span class="number">7.4.1</span> An affine Galois group</a></h3>
+<p>Let <span class="tex">K=\mathbb F_p(T)</span>, <span class="tex">f=X^p-TX-T</span> and <span class="tex">g=X^{p-1}-T</span>.</p>
+<p class="prompt" id="q-7.4.1-1"><a class="part-num" href="#q-7.4.1-1">(1)</a> Prove both polynomials irreducible and separable.</p><details class="proof"><summary>Solution (1)</summary><div><p><span class="tex">f'=-T,g'=(p-1)X^{p-2}</span> and <span class="tex">(f,f')=(g,g')=1</span>, so they are separable. By Eisenstein at <span class="tex">T</span>, <span class="tex">f,g</span> are irreducible.</p></div></details>
+<p class="prompt" id="q-7.4.1-2"><a class="part-num" href="#q-7.4.1-2">(2)</a> For the splitting field <span class="tex">M</span> of <span class="tex">g</span>, show <span class="tex">\operatorname{Gal}(M/K)\simeq\mathbb F_p^\times</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>Put <span class="tex">u=T^{1/(p-1)}</span>. The roots of <span class="tex">g</span> are <span class="tex">u,2u,\ldots,(p-1)u</span>, so <span class="tex">M=K(u)</span> and <span class="tex">\sigma_a(u)=au,a\in\mathbb F_p^\times</span>. By the degree <span class="tex">\operatorname{Gal}(M/K)\cong\mathbb F_p^\times</span>.</p></div></details>
+<p class="prompt" id="q-7.4.1-3"><a class="part-num" href="#q-7.4.1-3">(3)</a> For the splitting field <span class="tex">L</span> of <span class="tex">f</span>, show that <span class="tex">g</span> splits in <span class="tex">L</span> and the group is <span class="tex">\mathbb F_p\rtimes\mathbb F_p^\times</span> with the scalar action.</p><details class="proof"><summary>Solution (3)</summary><div><p>Let <span class="tex">\alpha</span> be a root of <span class="tex">f</span>. Then <span class="tex">\alpha+au,a=0,1,\ldots,p-1</span> are all roots, hence <span class="tex">u\in L</span> and <span class="tex">g</span> splits over <span class="tex">L</span>. We have <span class="tex">L=K(\alpha,u)</span>. Since <span class="tex">p,p-1</span> are coprime, <span class="tex">[L:K]=p(p-1)</span>. We have <span class="tex">\sigma(\alpha)=\alpha+au,\sigma(u)=bu</span> and all choices occur. The composition law is <span class="tex">(a,b)(c,d)=(a+bc,bd)</span>, so <span class="tex">\operatorname{Gal}(L/K)\cong\mathbb F_p\rtimes\mathbb F_p^\times</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.4.2"><a href="#q-7.4.2"><span class="number">7.4.2</span> Composita of Galois extensions</a></h3>
+<p>Let <span class="tex">K_1,K_2</span> be finite Galois extensions of <span class="tex">F</span> in a common finite extension. Prove their intersection and compositum are Galois. Identify the group of the compositum with the pairs of automorphisms agreeing on the intersection, and deduce the direct product when <span class="tex">K_1\cap K_2=F</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>The opening group statement also needs <span class="tex">G=H_1H_2</span>, otherwise one only gets <span class="tex">H_1H_2\cong H_1\times H_2</span>. Put <span class="tex">D=K_1\cap K_2,M=K_1K_2</span>. For <span class="tex">\alpha\in D</span> its minimal polynomial splits in both <span class="tex">K_1,K_2</span>, so splits in the intersection and is separable. Also <span class="tex">M</span> is the splitting field of two families of separable polynomials, hence Galois. The map <span class="tex">\varphi:\operatorname{Gal}(M/F)\to H,\rho\mapsto(\rho|_{K_1},\rho|_{K_2})</span> is clearly injective. Given <span class="tex">(\sigma,\tau)\in H</span>, first extend <span class="tex">\sigma</span> to <span class="tex">\tilde\sigma\in\operatorname{Gal}(M/F)</span>. The image of <span class="tex">\operatorname{Gal}(M/K_1)</span> under restriction to <span class="tex">K_2</span> has fixed field <span class="tex">K_2\cap K_1=D</span>, so the image is <span class="tex">\operatorname{Gal}(K_2/D)</span>. Thus there exists <span class="tex">\lambda\in\operatorname{Gal}(M/K_1)</span> such that <span class="tex">\lambda|_{K_2}=\tau(\tilde\sigma|_{K_2})^{-1}</span>. Hence <span class="tex">\varphi(\lambda\tilde\sigma)=(\sigma,\tau)</span>, proving surjectivity. When <span class="tex">D=F</span> the restriction condition is automatic, giving the direct product.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.4.3"><a href="#q-7.4.3"><span class="number">7.4.3</span> Automorphisms of the real field</a></h3>
+<p>Determine all automorphisms of <span class="tex">\mathbb R</span> fixing <span class="tex">\mathbb Q</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>The problem means there is no nonidentity automorphism. We have <span class="tex">\sigma|_{\mathbb Q}=\mathrm{id}</span>. For <span class="tex">\forall x&gt;0</span> put <span class="tex">y=\sqrt x</span>. Then <span class="tex">\sigma(x)=\sigma(y)^2&gt;0</span>, so <span class="tex">\sigma(x)-\sigma(z)=\sigma(x-z)&gt;0</span> for <span class="tex">x&gt;z</span>, i.e. <span class="tex">\sigma</span> is strictly increasing. By density of <span class="tex">\mathbb Q</span>, if <span class="tex">x</span> and <span class="tex">\sigma(x)</span> differed, a rational between them would give a contradiction. Thus <span class="tex">\sigma=\mathrm{id}</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.4.4"><a href="#q-7.4.4"><span class="number">7.4.4</span> A quaternion extension</a></h3>
+<p>Let <span class="tex">\alpha=\sqrt{(2+\sqrt2)(3+\sqrt3)}</span>, <span class="tex">E=\mathbb Q(\alpha)</span> and <span class="tex">F=\mathbb Q(\sqrt2,\sqrt3)</span>.</p>
+<p class="prompt" id="q-7.4.4-1"><a class="part-num" href="#q-7.4.4-1">(1)</a> Prove <span class="tex">(2+\sqrt2)(3+\sqrt3)</span> is not a square in <span class="tex">F</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>With the initial definition, the left side of (1) should be <span class="tex">\alpha^2</span>. We have <span class="tex">N_{F/\mathbb Q(\sqrt3)}(\alpha^2)=2(3+\sqrt3)^2</span>. If <span class="tex">\alpha^2</span> is a square then <span class="tex">\sqrt2\in\mathbb Q(\sqrt3)</span>, a contradiction.</p></div></details>
+<p class="prompt" id="q-7.4.4-2"><a class="part-num" href="#q-7.4.4-2">(2)</a> Show <span class="tex">[E:\mathbb Q]=8</span> and find the eight roots <span class="tex">\pm\sqrt{(2\pm\sqrt2)(3\pm\sqrt3)}</span> of the minimal polynomial.</p><details class="proof"><summary>Solution (2)</summary><div><p>The four conjugates of <span class="tex">\alpha^2</span> under <span class="tex">F/\mathbb Q</span> are distinct (compare coefficients in the basis <span class="tex">1,\sqrt2,\sqrt3,\sqrt6</span>), so <span class="tex">\mathbb Q(\alpha^2)=F</span>. Thus <span class="tex">[E:\mathbb Q]=[E:F][F:\mathbb Q]=8</span> and <span class="tex">\prod_{\epsilon,\delta=\pm1}(x^2-(2+\epsilon\sqrt2)(3+\delta\sqrt3))\in\mathbb Q[x]</span> is the minimal polynomial, with the stated roots.</p></div></details>
+<p class="prompt" id="q-7.4.4-3"><a class="part-num" href="#q-7.4.4-3">(3)</a> Put <span class="tex">\beta=\sqrt{(2-\sqrt2)(3+\sqrt3)}</span>. Show <span class="tex">\alpha\beta\in F</span>, prove <span class="tex">E</span> Galois and describe the possible images of <span class="tex">\alpha</span>.</p><details class="proof"><summary>Solution (3)</summary><div><p>Write <span class="tex">\gamma=\sqrt{(2+\sqrt2)(3-\sqrt3)},\delta=\sqrt{(2-\sqrt2)(3-\sqrt3)}</span>. Then <span class="tex">\alpha\beta=\sqrt2(3+\sqrt3),\alpha\gamma=\sqrt6(2+\sqrt2),\alpha\delta=2\sqrt3</span> all lie in <span class="tex">F</span>. Thus <span class="tex">E</span> is the splitting field and <span class="tex">E/\mathbb Q</span> is Galois. Since <span class="tex">E=\mathbb Q(\alpha)</span> an automorphism is determined by the image of <span class="tex">\alpha</span>, and all eight roots occur.</p></div></details>
+<p class="prompt" id="q-7.4.4-4"><a class="part-num" href="#q-7.4.4-4">(4)</a> Prove <span class="tex">\sigma(\alpha)=\beta</span> defines an element of order four.</p><details class="proof"><summary>Solution (4)</summary><div><p><span class="tex">\sigma(\alpha^2)=\beta^2</span>, so <span class="tex">\sigma(\sqrt2)=-\sqrt2,\sigma(\sqrt3)=\sqrt3</span> and <span class="tex">\sigma(\alpha\beta)=-\alpha\beta</span>, i.e. <span class="tex">\sigma(\beta)=-\alpha</span>. Thus <span class="tex">|\sigma|=4</span>.</p></div></details>
+<p class="prompt" id="q-7.4.4-5"><a class="part-num" href="#q-7.4.4-5">(5)</a> Identify the group with <span class="tex">Q_8</span>.</p><details class="proof"><summary>Solution (5)</summary><div><p>Put <span class="tex">I(\alpha)=\beta,J(\alpha)=\gamma,K(\alpha)=\delta</span> and <span class="tex">e(\alpha)=-\alpha</span>. By the products in (3), <span class="tex">J</span> changes only the sign of <span class="tex">\sqrt3</span> and <span class="tex">K</span> changes both signs, so <span class="tex">I^2=J^2=K^2=e</span>. With the usual order of composition <span class="tex">I(\gamma)=-\delta,J(\beta)=\delta</span>, giving <span class="tex">JI=K,IJ=eK</span>. Denote <span class="tex">J,I,K</span> respectively by the quaternion units <span class="tex">i,j,k</span>. Then <span class="tex">ij=k,jk=i,ki=j,i^2=j^2=k^2=e</span>, where <span class="tex">e</span> corresponds to <span class="tex">-1</span>. Hence the group is <span class="tex">Q_8</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=6" target="_blank" rel="noopener noreferrer">PDF p. 6</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.4.5"><a href="#q-7.4.5"><span class="number">7.4.5</span> Automorphisms of a rational function field</a></h3>
+<p>Let <span class="tex">k</span> be a field and <span class="tex">t</span> transcendental.</p>
+<p class="prompt" id="q-7.4.5-1"><a class="part-num" href="#q-7.4.5-1">(1)</a> Show <span class="tex">\operatorname{Aut}_k k(t)</span> consists of <span class="tex">t\mapsto(at+b)/(ct+d)</span> with <span class="tex">ad-bc\ne0</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>Write <span class="tex">t\mapsto P(t)/Q(t)=u</span> with <span class="tex">(P,Q)=1</span>. We have <span class="tex">[k(t):k(u)]=\max\{\deg P,\deg Q\}</span> since <span class="tex">P(X)-uQ(X)</span> is linear in <span class="tex">u</span> and by coprimality and Gauss&#x27;s lemma irreducible in <span class="tex">k(u)[X]</span>. Thus for an automorphism the degree is <span class="tex">1</span> and <span class="tex">u\notin k</span>, i.e. <span class="tex">ad-bc\ne0</span>. Conversely use <span class="tex">t=(du-b)/(a-cu)</span>.</p></div></details>
+<p class="prompt" id="q-7.4.5-2"><a class="part-num" href="#q-7.4.5-2">(2)</a> Find the fixed field of <span class="tex">t\mapsto t+1</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p>In <span class="tex">\operatorname{char}k=0</span>, <span class="tex">\forall n,\frac{P(t+n)}{Q(t+n)}=\frac{P(t)}{Q(t)}</span>. If nonconstant then <span class="tex">P(X)-uQ(X)</span> has infinitely many roots, a contradiction. Thus the fixed field is <span class="tex">k</span>. In <span class="tex">\operatorname{char}k=p</span>, <span class="tex">(t+1)^p-(t+1)=t^p-t</span> and <span class="tex">[k(t):k(t^p-t)]=p</span>, so the fixed field is <span class="tex">k(t^p-t)</span>.</p></div></details>
+<p class="prompt" id="q-7.4.5-3"><a class="part-num" href="#q-7.4.5-3">(3)</a> Over <span class="tex">\mathbb F_2</span> prove the group is <span class="tex">S_3</span> with fixed field <span class="tex">\mathbb F_2(u)</span> for <span class="tex">u=(t^4-t)^3/(t^2-t)^5=(t^2+t+1)^3/(t^2-t)^2</span>.</p><details class="proof"><summary>Solution (3)</summary><div><p><span class="tex">\operatorname{PGL}_2(\mathbb F_2)</span> is nonabelian of order <span class="tex">6</span>, permuting <span class="tex">0,1,\infty</span> faithfully, hence isomorphic to <span class="tex">S_3</span>. The maps <span class="tex">t\mapsto t+1,t\mapsto1/t</span> correspond to two distinct transpositions and generate the group. Substitution gives <span class="tex">u(t+1)=u(t)=u(1/t)</span>. Also <span class="tex">[\mathbb F_2(t):\mathbb F_2(u)]=6</span>, so the fixed field is <span class="tex">\mathbb F_2(u)</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=7" target="_blank" rel="noopener noreferrer">PDF p. 7</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.4.6"><a href="#q-7.4.6"><span class="number">7.4.6</span> Index of the core</a></h3>
+<p>Given <span class="tex">[G:H]=n</span> prove <span class="tex">N=\bigcap_{g\in G}gHg^{-1}</span> has index at most <span class="tex">n!</span>. Relate this to the normal closure of a degree <span class="tex">n</span> extension.</p>
+<details class="proof"><summary>Solution</summary><div><p><span class="tex">G</span> acts by left multiplication on <span class="tex">G/H</span>, giving <span class="tex">\varphi:G\to S_n</span>. Since <span class="tex">xgH=gH\iff g^{-1}xg\in H</span>, <span class="tex">\ker\varphi=N</span> and <span class="tex">G/N\hookrightarrow S_n</span>, i.e. <span class="tex">[G:N]\le n!</span>. In the Galois setting above, <span class="tex">gH</span> corresponds to <span class="tex">g|_E</span>. The kernel fixes all <span class="tex">g(E)</span> pointwise, i.e. fixes their compositum.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=7" target="_blank" rel="noopener noreferrer">PDF p. 7</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.4.7"><a href="#q-7.4.7"><span class="number">7.4.7</span> A multiple over the base field</a></h3>
+<p>For <span class="tex">K/F</span> finite and <span class="tex">f\in K[x]</span>, find <span class="tex">0\ne g\in K[x]</span> with <span class="tex">fg\in F[x]</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p>If <span class="tex">f</span> is constant take its inverse when nonzero, and <span class="tex">1</span> when zero. Otherwise let the roots of <span class="tex">f</span> be <span class="tex">\alpha_1,\ldots,\alpha_r</span> counted with multiplicity. Since <span class="tex">F(\alpha_1,\ldots,\alpha_r)</span> is finite over <span class="tex">F</span>, all roots are algebraic over <span class="tex">F</span>. Put <span class="tex">h=\prod_i m_{\alpha_i,F}\in F[x]</span>. Then <span class="tex">f\mid h</span> in the splitting field. Uniqueness of division with remainder gives <span class="tex">g=h/f\in K[x]</span>, as required.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=7" target="_blank" rel="noopener noreferrer">PDF p. 7</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.4.8"><a href="#q-7.4.8"><span class="number">7.4.8</span> A reciprocal sextic</a></h3>
+<p>For positive integers <span class="tex">a</span> prove <span class="tex">f_a=x^6+3ax^4+3x^3+3ax^2+1</span> irreducible over <span class="tex">\mathbb Q</span> and its splitting field <span class="tex">F</span> has solvable Galois group.</p>
+<details class="proof"><summary>Solution</summary><div><p>Consider <span class="tex">f_a(x)/x^3=y^3+3(a-1)y+3=:g(y),y=x+1/x</span>. Now <span class="tex">g</span> is increasing, <span class="tex">g(-2)=1-6a&lt;0,g(0)=3&gt;0</span>, and none of the possible rational roots <span class="tex">\pm1,\pm3</span> is a root (<span class="tex">g(-1)=5-3a\ne0</span>), so it is irreducible. Let <span class="tex">-2&lt;\beta&lt;0</span> be the real root and <span class="tex">\alpha</span> a root of <span class="tex">x^2-\beta x+1=0</span>. Then <span class="tex">\alpha\notin\mathbb R</span>, <span class="tex">\mathbb Q(\beta)\subseteq\mathbb R</span>, <span class="tex">[\mathbb Q(\alpha):\mathbb Q(\beta)]=2</span> and <span class="tex">[\mathbb Q(\beta):\mathbb Q]=3</span>, so <span class="tex">[\mathbb Q(\alpha):\mathbb Q]=6</span>, i.e. <span class="tex">f_a</span> is irreducible. Let <span class="tex">M</span> be the splitting field of <span class="tex">g</span>. Then <span class="tex">\operatorname{Gal}(M/\mathbb Q)\le S_3</span> is solvable and <span class="tex">F</span> is obtained from <span class="tex">M</span> by adjoining the various <span class="tex">\sqrt{\beta_i^2-4}</span>. Thus <span class="tex">\operatorname{Gal}(F/M)\le(\mathbb Z/2\mathbb Z)^3</span>, so <span class="tex">\operatorname{Gal}(F/\mathbb Q)</span> is solvable.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=7" target="_blank" rel="noopener noreferrer">PDF p. 7</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.4.9"><a href="#q-7.4.9"><span class="number">7.4.9</span> Constructing symmetric Galois groups</a></h3>
+<p>For <span class="tex">n&gt;3</span> choose monic integral <span class="tex">f_2,f_3,f_5</span> of degree <span class="tex">n</span>. Modulo the corresponding prime, require <span class="tex">f_2</span> irreducible, <span class="tex">f_3</span> of factor degrees <span class="tex">n-1,1</span>, and <span class="tex">f_5</span> a product of an irreducible quadratic and one or two odd-degree irreducibles. Put <span class="tex">f=-15f_2+10f_3+6f_5</span> and let <span class="tex">G</span> be its Galois group over <span class="tex">\mathbb Q</span>.</p>
+<p class="prompt" id="q-7.4.9-1"><a class="part-num" href="#q-7.4.9-1">(1)</a> Show the action on roots is transitive.</p><details class="proof"><summary>Solution (1)</summary><div><p>The three polynomials at the start are taken to be <span class="tex">f_2,f_3,f_5</span> as below. Since <span class="tex">f\bmod2</span> is irreducible, <span class="tex">f</span> is irreducible and <span class="tex">G</span> is transitive.</p></div></details>
+<p class="prompt" id="q-7.4.9-2"><a class="part-num" href="#q-7.4.9-2">(2)</a> Obtain an <span class="tex">(n-1)</span>-cycle and a transposition times disjoint odd cycles.</p><details class="proof"><summary>Solution (2)</summary><div><p>In the construction choose <span class="tex">h_1\ne h_2</span> to ensure squarefree reduction modulo <span class="tex">5</span> (for odd <span class="tex">n</span> take degree <span class="tex">n-2</span>, for even <span class="tex">n</span> take <span class="tex">1,n-3</span>, for <span class="tex">n=4</span> take distinct linear factors). By the correspondence between factorizations modulo primes and cycle types, modulo <span class="tex">3</span> we get <span class="tex">c=(i_1\cdots i_{n-1})</span> and modulo <span class="tex">5</span> we get <span class="tex">\sigma\lambda</span>, where the transposition <span class="tex">\sigma</span> is disjoint from the product of odd cycles <span class="tex">\lambda</span>.</p></div></details>
+<p class="prompt" id="q-7.4.9-3"><a class="part-num" href="#q-7.4.9-3">(3)</a> Extract the transposition and obtain one involving the fixed letter of the long cycle.</p><details class="proof"><summary>Solution (3)</summary><div><p>Take <span class="tex">m=|\lambda|</span>. Then <span class="tex">m</span> is odd and <span class="tex">(\sigma\lambda)^m=\sigma\in G</span>. By transitivity one can send one letter of the transposition to <span class="tex">i_n</span>. Conjugation gives <span class="tex">(i_ki_n)\in G</span>.</p></div></details>
+<p class="prompt" id="q-7.4.9-4"><a class="part-num" href="#q-7.4.9-4">(4)</a> Deduce <span class="tex">G=S_n</span>.</p><details class="proof"><summary>Solution (4)</summary><div><p>Conjugating by powers of <span class="tex">c</span> gives all <span class="tex">(i_ji_n)</span>. These generate <span class="tex">S_n</span>, so <span class="tex">G=S_n</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=7" target="_blank" rel="noopener noreferrer">PDF p. 7</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.4.10"><a href="#q-7.4.10"><span class="number">7.4.10</span> The quadratic Gauss sum</a></h3>
+<p>For odd prime <span class="tex">p</span> let <span class="tex">K=\mathbb Q(\zeta_p)</span>, <span class="tex">G=\operatorname{Gal}(K/\mathbb Q)=\langle\sigma\rangle</span> and <span class="tex">[G:H]=2</span>. Denote the sums of the images of <span class="tex">\zeta_p</span> under <span class="tex">H</span> and <span class="tex">\sigma H</span> by <span class="tex">\eta_0,\eta_1</span>.</p>
+<p class="prompt" id="q-7.4.10-1"><a class="part-num" href="#q-7.4.10-1">(1)</a> Show <span class="tex">\sigma</span> exchanges the periods and identify their exponent sets.</p><details class="proof"><summary>Solution (1)</summary><div><p><span class="tex">G</span> is cyclic with a unique subgroup of index <span class="tex">2</span>, namely <span class="tex">H=\langle\sigma^2\rangle</span> corresponding to nonzero squares. The coset <span class="tex">\sigma H</span> corresponds to nonsquares and <span class="tex">\sigma^2H=H</span>, so <span class="tex">\sigma(\eta_0)=\eta_1,\sigma(\eta_1)=\eta_0</span>. The sums are <span class="tex">\eta_0,\eta_1</span> respectively (the second <span class="tex">\eta_0</span> on the sheet is incorrect).</p></div></details>
+<p class="prompt" id="q-7.4.10-2"><a class="part-num" href="#q-7.4.10-2">(2)</a> Prove <span class="tex">\eta_0+\eta_1=-1</span>.</p><details class="proof"><summary>Solution (2)</summary><div><p><span class="tex">\eta_0+\eta_1=\zeta_p+\cdots+\zeta_p^{p-1}=-1</span>.</p></div></details>
+<p class="prompt" id="q-7.4.10-3"><a class="part-num" href="#q-7.4.10-3">(3)</a> For <span class="tex">g=\sum_{i=0}^{p-1}\zeta_p^{i^2}</span> prove <span class="tex">g=\sum_{i=0}^{p-2}(-1)^i\sigma^i(\zeta_p)</span>.</p><details class="proof"><summary>Solution (3)</summary><div><p>The upper limit <span class="tex">i-1</span> should be <span class="tex">p-1</span>. Every nonzero square occurs twice, hence <span class="tex">g=1+2\eta_0=\eta_0-\eta_1=\sum_{i=0}^{p-2}(-1)^i\sigma^i(\zeta_p)</span>.</p></div></details>
+<p class="prompt" id="q-7.4.10-4"><a class="part-num" href="#q-7.4.10-4">(4)</a> Find the action of <span class="tex">G</span> on <span class="tex">g</span>, determine its degree and compute <span class="tex">\bar g</span>.</p><details class="proof"><summary>Solution (4)</summary><div><p>For <span class="tex">\tau\in H</span> the periods are fixed and otherwise exchanged, so <span class="tex">\tau(g)=\pm g</span>. Since <span class="tex">\zeta_p,\ldots,\zeta_p^{p-1}</span> are linearly independent, <span class="tex">g\ne0</span> and <span class="tex">[\mathbb Q(g):\mathbb Q]=[G:H]=2</span>. We have <span class="tex">\sigma_{-1}\in H\iff-1</span> a square <span class="tex">\iff p\equiv1\bmod4</span>, so <span class="tex">\bar g=(-1)^{(p-1)/2}g</span>.</p></div></details>
+<p class="prompt" id="q-7.4.10-5"><a class="part-num" href="#q-7.4.10-5">(5)</a> Show <span class="tex">\bar g g=p</span>.</p><details class="proof"><summary>Solution (5)</summary><div><p><span class="tex">\bar g g=\sum_{i,j\in\mathbb F_p}\zeta_p^{i^2-j^2}=\sum_{u,v\in\mathbb F_p}\zeta_p^{uv}=p</span> since <span class="tex">u=i+j,v=i-j</span> is an invertible substitution. For <span class="tex">u\ne0</span> the inner sum is <span class="tex">0</span> and for <span class="tex">u=0</span> it is <span class="tex">p</span>.</p></div></details>
+<p class="prompt" id="q-7.4.10-6"><a class="part-num" href="#q-7.4.10-6">(6)</a> Find <span class="tex">g^2</span> and the unique quadratic subfield.</p><details class="proof"><summary>Solution (6)</summary><div><p>Hence <span class="tex">g^2=(-1)^{(p-1)/2}p</span>. There is only one subgroup of index <span class="tex">2</span>, corresponding to the unique quadratic subfield <span class="tex">\mathbb Q(g)</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=8" target="_blank" rel="noopener noreferrer">PDF p. 8</a></div></div>
+
+<div class="exercise">
+<h3 id="q-7.4.11"><a href="#q-7.4.11"><span class="number">7.4.11</span> Radicals in cyclotomic fields</a></h3>
+<p>For primes <span class="tex">p,q</span> and an integer <span class="tex">a&gt;1</span> that is not a <span class="tex">q</span>th power, classify all real numbers <span class="tex">\sqrt[p]{2021+\sqrt[q]a}</span> expressible as rational linear combinations of roots of unity.</p>
+<details class="proof"><summary>Solution</summary><div><p>Put <span class="tex">\alpha=\sqrt[p]{2021+\sqrt[q]a}</span>. By hypothesis <span class="tex">\alpha\in\mathbb Q(\zeta_n)</span> for some <span class="tex">n</span>, so <span class="tex">K=\mathbb Q(\alpha),L=\mathbb Q(\sqrt[q]a)</span> are real abelian extensions. By the norm argument in <a class="cross-ref" href="../homework-7/index.html#q-7.3.16">7.3.16</a>, <span class="tex">x^q-a</span> is irreducible. If <span class="tex">q</span> is an odd prime, <span class="tex">L</span> has nonreal conjugates, a contradiction. Thus <span class="tex">q=2</span>.</p><p>If <span class="tex">p</span> is an odd prime, <span class="tex">\forall\sigma\in\operatorname{Gal}(K/L),\sigma(\alpha)^p=2021+\sqrt a</span>. The real root is unique, so <span class="tex">\sigma(\alpha)=\alpha,K=L</span>. Put <span class="tex">\beta=\sqrt[p]{2021-\sqrt a}</span>. Then <span class="tex">\alpha,\beta</span> are conjugate algebraic integers, <span class="tex">s=\alpha+\beta,t=\alpha\beta\in\mathbb Z</span> and <span class="tex">s&gt;0</span>. From <span class="tex">S_j=\alpha^j+\beta^j=sS_{j-1}-tS_{j-2}</span> we get <span class="tex">s\mid S_p=4042</span>. Put <span class="tex">d=\alpha-\beta&gt;0</span>. Then <span class="tex">4042=2^{-p}((s+d)^p+(s-d)^p)&gt;2(s/2)^p</span>, so <span class="tex">s&lt;26</span>. Since <span class="tex">4042=2\cdot43\cdot47</span> we have <span class="tex">s=1,2</span>.</p><p>If <span class="tex">s=1</span> then <span class="tex">4042\equiv1\bmod p</span>, so <span class="tex">p\mid4041=3^2\cdot449</span>. Since <span class="tex">\alpha&gt;1,\beta&lt;0</span> we have <span class="tex">t\le-1</span>. Thus <span class="tex">\alpha\ge(1+\sqrt5)/2&gt;3/2</span> and <span class="tex">4042=\alpha^p-(\alpha-1)^p\ge\alpha^{p-1}</span>, excluding <span class="tex">449</span>. Hence <span class="tex">p=3</span>, <span class="tex">4042=s^3-3st=1-3t</span>, <span class="tex">t=-1347</span> and <span class="tex">\alpha=(1+\sqrt{5389})/2</span>. Substitution gives <span class="tex">\alpha^3=2021+674\sqrt{5389}</span>, so <span class="tex">a=674^2\cdot5389</span>, a nonsquare.</p><p>If <span class="tex">s=2</span> write <span class="tex">\alpha=1+\sqrt m,\beta=1-\sqrt m</span> where <span class="tex">m=1-t</span> is a positive nonsquare integer. Then <span class="tex">2021=1+\binom p2m+\binom p4m^2+\cdots</span>, so <span class="tex">p\mid2020</span>. Also <span class="tex">2021\ge2^{p-1}</span>, leaving only <span class="tex">p=5</span>. We get <span class="tex">5m^2+10m+1=2021</span>, i.e. <span class="tex">(m+1)^2=405</span>, a contradiction.</p><p>If <span class="tex">p=q=2</span> put <span class="tex">\beta=\sqrt{2021-\sqrt a},b=2021^2-a</span>. By normality <span class="tex">\beta\in K\subseteq\mathbb R</span>, hence <span class="tex">b&gt;0</span> and <span class="tex">\sqrt b=\alpha\beta\in K</span>. If <span class="tex">\sqrt b\notin L</span> then <span class="tex">K=L(\sqrt b)=\mathbb Q(\sqrt a,\sqrt b)</span>. Take <span class="tex">\sigma</span> fixing <span class="tex">\sqrt a</span> and changing the sign of <span class="tex">\sqrt b</span>, and <span class="tex">\tau</span> fixing <span class="tex">\sqrt b</span> and changing the sign of <span class="tex">\sqrt a</span>. Then <span class="tex">\sigma(\alpha)=-\alpha</span> (otherwise <span class="tex">\sigma</span> is the identity) and <span class="tex">\sigma(\beta)=\beta,\tau(\alpha)=\pm\beta</span>, so <span class="tex">\sigma\tau\ne\tau\sigma</span>, a contradiction.</p><p>Thus <span class="tex">\sqrt b\in L</span>, i.e. <span class="tex">b=m^2</span> or <span class="tex">b/a\in\mathbb Q^{\times2}</span>. In the latter case write <span class="tex">a=dx^2,b=dy^2</span> with <span class="tex">d&gt;1</span> squarefree and <span class="tex">x,y</span> positive integers. Then <span class="tex">d(x^2+y^2)=2021^2</span> and <span class="tex">d\mid2021</span>. But <span class="tex">43,47</span> are primes congruent modulo <span class="tex">4</span> to <span class="tex">3</span> and can occur in a sum of two squares only to even exponents (if they divide the sum they divide both numbers), a contradiction. Thus <span class="tex">b=m^2,a=2021^2-m^2,1\le m\le2020</span>. Similarly <span class="tex">a</span> cannot be a square, otherwise <span class="tex">43,47</span> would both divide <span class="tex">m</span>.</p><p>Conversely <span class="tex">\sqrt{2021+\sqrt{2021^2-m^2}}=\sqrt{(2021+m)/2}+\sqrt{(2021-m)/2}</span>. By <a class="cross-ref" href="../homework-7/index.html#q-7.4.10">7.4.10</a> and <span class="tex">i=\zeta_4,\sqrt2=\zeta_8+\zeta_8^{-1}</span> the square root of any positive rational belongs to a cyclotomic field. Thus both types are rational linear combinations of roots of unity. In conclusion the answers are <span class="tex">\sqrt{2021+\sqrt{2021^2-m^2}}\ (m=1,2,\ldots,2020)</span> and <span class="tex">\frac{1+\sqrt{5389}}2=\sqrt[3]{2021+674\sqrt{5389}}</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Homework7.pdf#page=8" target="_blank" rel="noopener noreferrer">PDF p. 8</a></div></div>
+
+</section></article><div class="sequence"><a href="../homework-6/index.html" rel="prev">← Homework 6</a><a href="../../../index.html#teaching/honor-algebra-i-2026/homework">All assignments</a></div><footer><a href="#overview">Back to top</a><a href="../../../index.html#teaching/honor-algebra-i-2026">Course page</a></footer></main></div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>

@@ -236,8 +236,13 @@ window.addEventListener('scroll',()=>{
   requestAnimationFrame(()=>{scheduled=false;track()})
 },{passive:true})
 window.addEventListener('hashchange',jump)
+// Expanding a whole assignment should measure the page once per frame.
+let mathFrame
 document.querySelector('article').addEventListener('toggle',e=>{
-  if(e.target.open) sizeMath()
+  if(e.target.open && !mathFrame) mathFrame=requestAnimationFrame(()=>{
+    mathFrame=0
+    sizeMath()
+  })
 },true)
 document.fonts.ready.then(()=>{sizeMath();jump()})
 track()

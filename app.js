@@ -163,7 +163,7 @@ function swipe(){
   box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ignoreClick=false;box.click()}}
 }
 function home(){
-  const recent=allNotes().filter(n=>!n.sample).slice(0,3)
+  const recent=allNotes().filter(n=>!n.sample&&!n.course).slice(0,3)
   const cv=profile.cv?`<a class="action secondary" href="${safeUrl(profile.cv)}" target="_blank" rel="noopener noreferrer" aria-label="CV (PDF, opens in a new tab)" title="Curriculum vitae (PDF)">${icon('file',19)}CV</a>`:`<button class="action secondary" data-act="cv">${icon('file',19)}CV</button>`
   return `<section class="hero"><img src="${esc(profile.cover)}" class="cover" alt="">
     <div class="wrap intro">${album()}
@@ -349,9 +349,13 @@ function teachingIndex(){
     ${courses().map(l=>`<section class="seminar-row">
       <div class="seminar-term">${esc(l.term||l.series)}</div>
       <div><h2><a href="#${esc(coursePath(l))}">${esc(l.title)} ${icon('right',20)}</a></h2>
+        ${l.university?`<p class="seminar-meta"><strong>${esc(l.university)}</strong></p>`:''}
+        ${homeworkCredit(l)}
         ${l.description?`<p class="seminar-meta">${esc(l.description)}</p>`:''}
         <div class="recording-links">
           <a class="more" href="#${esc(coursePath(l))}">Course materials ${icon('right',16)}</a>
+          ${l.homework?.length?`<a class="more" href="#${esc(coursePath(l))}/homework">Homework solutions ${icon('right',16)}</a>`:''}
+          ${coursePdf(l)}
           ${courseVideo(l)}
         </div>
       </div>
@@ -360,16 +364,67 @@ function teachingIndex(){
 function courseVideo(l){
   return l.url?`<a class="more" href="${safeUrl(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.videoLabel||'Watch video')}${icon('external',16)}</a>`:''
 }
+function coursePdf(l,featured=false){
+  if(!l.pdf)return ''
+  const pages=featured&&l.pages?`<span>${esc(l.pages)} pages</span>`:''
+  return `<a class="${featured?'action primary course-pdf':'more'}" href="${safeUrl(l.pdf+'?v='+l.pages)}" target="_blank" rel="noopener noreferrer">${icon('file',18)}Full notes (PDF)${pages}</a>`
+}
+function courseReadings(l,selected){
+  const entries=(l.chapters||[]).filter(c=>c.page&&!!c.selected===selected)
+  if(!entries.length)return ''
+  return `<section>
+    <h2 class="course-contents-title">${selected?'Selected topics':'Tutorial notes'}</h2>
+    <ol class="course-contents">${entries.map(c=>`<li>
+      <a href="${esc(c.page)}">
+        <span>${esc(c.when)}</span><strong>${esc(c.title)}</strong>${icon('book',18)}
+      </a>
+    </li>`).join('')}</ol>
+  </section>`
+}
+function homeworkCredit(l){
+  if(!l.solutionsBy)return ''
+  return `<p class="homework-credit">Homework solutions provided by <strong>${esc(l.solutionsBy)}</strong>, a ${esc(l.university)} undergraduate who entered in ${esc(l.entryYear)}.</p>`
+}
+function solutionList(items){
+  return `<ol class="homework-list">${items.map(h=>`<li>
+      <a class="homework-title" href="${esc(h.page)}">
+        <strong>${esc(h.title)}</strong> ${esc(h.subject)} ${icon('right',18)}
+      </a>
+      <div class="recording-links">
+        <a class="more" href="${esc(h.page)}">${icon('book',16)}English solutions (${esc(h.count)})</a>
+        <a class="more" href="${esc(h.page.replace('index.html','solutions.pdf'))}" target="_blank" rel="noopener noreferrer">${icon('file',16)}Solutions (PDF)</a>
+        <a class="more" href="${safeUrl(h.pdf)}" target="_blank" rel="noopener noreferrer">Problem sheet (PDF) ${icon('external',16)}</a>
+      </div>
+    </li>`).join('')}</ol>`
+}
+function courseHomework(l){
+  if(!l.homework?.length)return ''
+  return `<section class="course-homework">
+    <h2 class="course-contents-title">Homework solutions</h2>
+    <div class="assignment-info">
+      <p>This semester’s assignments are drawn from <a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/2022fall.htm" target="_blank" rel="noopener noreferrer">Liang Xiao’s Fall 2022 Honor Algebra I course at Peking University ${icon('external',15)}</a>.</p>
+      ${homeworkCredit(l)}
+      <p class="sheet-note">The linked sheets for Homework 1 and 2 are the Fall 2023 versions.</p>
+    </div>
+    ${solutionList(l.homework)}
+  </section>${l.exams?.length?`<section class="course-homework course-exams">
+    <h2 class="course-contents-title">Practice and alternative finals</h2>
+    <p>Unofficial solutions to two papers from the course archive.</p>
+    ${solutionList(l.exams)}
+  </section>`:''}`
+}
 function coursePage(l){
   return `<article class="wrap inner seminar-page">
     <div class="seminar-nav"><a class="more" href="#teaching">${icon('left',16)}Back to Teaching</a>
-      ${l.pdf?`<a class="more" href="${safeUrl(l.pdf)}" target="_blank" rel="noopener noreferrer">${icon('file',17)}Tutorial notes (PDF)</a>`:''}
     </div>
     <header data-detail="${esc(courseId(l))}">
-      ${l.series||l.term?`<p class="seminar-term">${esc(l.series||l.term)}</p>`:''}
+      ${l.series||l.term?`<p class="seminar-term">${l.university?esc(l.university)+' · ':''}${esc(l.series||l.term)}</p>`:''}
       <h1>${esc(l.title)}</h1>
       ${l.description?`<p>${esc(l.description)}</p>`:''}
       <div class="course-links">
+        ${coursePdf(l,true)}
+        ${l.homework?.length?`<a class="more" href="#${esc(coursePath(l))}/homework">${icon('book',18)}Homework solutions</a>`:''}
+        ${l.exams?.length?`<a class="more" href="#${esc(coursePath(l))}/exams">${icon('book',18)}Exam solutions</a>`:''}
         ${courseVideo(l)}
         ${l.note?noteLink(l.note,'Lecture notes'):''}
       </div>
@@ -378,13 +433,9 @@ function coursePage(l){
       <h2>Topics</h2>
       <ol class="course-topics">${l.topics.map(topic=>`<li>${esc(topic)}</li>`).join('')}</ol>
     </section>`:''}
-    ${l.pdf&&l.chapters?.length?`<section>
-        <div class="course-contents-title"><h2>Contents</h2>${l.pages?`<span>${esc(l.pages)} pages</span>`:''}</div>
-        <ol class="course-contents">${l.chapters.map(c=>`<li>
-          <a href="${safeUrl(l.pdf+'#page='+c.page)}" target="_blank" rel="noopener noreferrer">
-            <span>${esc(c.date||'Appendix')}</span><strong>${esc(c.title)}</strong><span>p. ${esc(c.page)}</span>
-          </a>
-        </li>`).join('')}</ol></section>`:''}
+    ${courseReadings(l,false)}
+    ${courseHomework(l)}
+    ${courseReadings(l,true)}
   </article>`
 }
 function miscPage(){
@@ -403,8 +454,8 @@ function miscPage(){
 function render(){
   const [route,id,anchor]=location.hash.slice(1).split('/')
   const page=route==='talks'?'seminars':route==='lectures'?'teaching':route
-  const article=['note','edit'].includes(page)&&articles.find(n=>n.id===id)
-  if(article){
+  const article=['note','edit'].includes(page)&&findNote(id)
+  if(article?.page){
     location.replace(article.page+(anchor?'#'+encodeURIComponent(anchor):''))
     return
   }
@@ -435,6 +486,7 @@ function render(){
   $('#footer').innerHTML=`<span>© ${new Date().getFullYear()} ${esc(profile.name)}</span><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>`
   window.scrollTo({top:0,behavior:'instant'})
   if(page==='research' && id)document.getElementById('paper-'+id)?.scrollIntoView({block:'nearest'})
+  if(page==='teaching' && ['homework','exams'].includes(anchor))main.querySelector(anchor==='exams'?'.course-exams':'.course-homework')?.scrollIntoView()
   if(page==='seminars' && anchor)document.getElementById('session-'+anchor)?.scrollIntoView()
   if(page==='note' && anchor)document.getElementById(anchor)?.scrollIntoView()
   scrollReader()
@@ -453,7 +505,7 @@ document.addEventListener('click',e=>{
   if(!target)return
   if(target.hash && popup.open)popup.close()
   if(target.hash && target.hash===location.hash){
-    if(target.hash.startsWith('#research/')||target.hash.startsWith('#seminars/')){render();return}
+    if(target.hash.startsWith('#teaching/')||target.hash.startsWith('#research/')||target.hash.startsWith('#seminars/')){render();return}
     popup.close();window.scrollTo(0,0)
   }
   switch(target.dataset.act){

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Products, Yoneda’s lemma, higher morphisms, limits and Kan extensions.">
+<meta name="referrer" content="no-referrer">
+<title>Category theory · Honor Algebra I · Yibin Wang</title>
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../section-art.css">
+<link rel="stylesheet" href="tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../vendor/katex/katex.min.js"></script>
+<script defer src="macros.js"></script>
+<script defer src="../categorical-local-langlands/note.js?v=toc-1"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Fall 2026</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<details name="chapters"><summary><span>12</span>An introduction: how to describe an object or a morphism</summary><div class="branch">
+<a class="section-start" href="#s-12">Section 12</a>
+<a class="l3" href="#s-12-1"><span>12.1</span>Three motivations</a>
+<a class="l3" href="#s-12-2"><span>12.2</span>The diagonal, symmetry and products of maps</a>
+</div></details>
+<a class="toc-root" href="#s-13"><span>13</span>Categories: definitions and examples</a>
+<details name="chapters"><summary><span>14</span>Yoneda&#x27;s lemma</summary><div class="branch">
+<a class="section-start" href="#s-14">Section 14</a>
+<a class="l3" href="#s-14-1"><span>14.1</span>First formulation: recovering a map from all test objects</a>
+<a class="l3" href="#s-14-2"><span>14.2</span>Functors, opposite categories and presheaves</a>
+</div></details>
+<details name="chapters"><summary><span>15</span>The language of infinity-categories</summary><div class="branch">
+<a class="section-start" href="#s-15">Section 15</a>
+<a class="l3" href="#s-15-1"><span>15.1</span>Natural transformations and higher morphisms</a>
+<a class="l3" href="#s-15-2"><span>15.2</span>From groupoids to anima</a>
+</div></details>
+<details name="chapters"><summary><span>16</span>More on universal properties</summary><div class="branch">
+<a class="section-start" href="#s-16">Section 16</a>
+<a class="l3" href="#s-16-1"><span>16.1</span>Pullbacks</a>
+<a class="l3" href="#s-16-2"><span>16.2</span>Pushouts, cones and suspensions</a>
+<a class="l3" href="#s-16-3"><span>16.3</span>Limits and colimits</a>
+<a class="l3" href="#s-16-4"><span>16.4</span>Left and right Kan extension</a>
+</div></details></nav>
+  </aside>
+  <main id="overview" tabindex="-1">
+    <article>
+      <header class="opening">
+        <span class="kicker">Tutorial 4 · Oct 22, 2026</span>
+        <h1>Category theory</h1>
+        <div class="reading-links">
+          <a href="../../assets/honor-algebra-i-tutorials-fall-2026.pdf?v=111" target="_blank" rel="noopener">Full notes (PDF)</a>
+          <a href="../../index.html#notes">All notes</a>
+        </div>
+        
+      </header>
+<section class="chapter" id="s-12">
+<h2><span class="kicker">Section 12</span><a href="#s-12">An introduction: how to describe an object or a morphism</a></h2>
+<h3 id="s-12-1"><span class="number">12.1</span> <a href="#s-12-1">Three motivations</a></h3>
+<p>We begin with three questions about describing mathematical objects.</p>
+<ol>
+<li>
+<p>We usually define <span class="tex">U\times V</span> using pairs <span class="tex">(u,v)</span>, but could equally well use columns <span class="tex">\binom uv</span>. What characterizes the product independently of this chosen representation?</p>
+</li><li>
+<p>Given <span class="tex">f:A\to C</span> and <span class="tex">g:B\to D</span>, we can write <span class="tex">(f\times g)(a,b)=(f(a),g(b))</span>. How can we construct this map, the diagonal, and the symmetry and associativity maps without talking about elements? This becomes useful for objects such as schemes.</p>
+</li><li>
+<p>Finite abelian groups have finite products. What happens if we ask for the product of infinitely many finite abelian groups within the same category? The ambient category is part of the question.</p>
+</li></ol>
+<p>The common answer is to specify the maps to and from an object by a <em>universal property</em>.</p>
+<div class="statement df" id="result-12-1"><div class="label"><a href="#result-12-1">Definition 12.1</a></div>
+<p>A <em>product</em> of <span class="tex">M,N</span> in a category is an object <span class="tex">P</span>, together with <span class="tex">\mu:P\to M</span> and <span class="tex">\nu:P\to N</span>, such that for every <span class="tex">T</span> and every pair <span class="tex">u:T\to M</span>, <span class="tex">v:T\to N</span>, there is a unique <span class="tex">h:T\to P</span> with <span class="tex">\mu h=u</span> and <span class="tex">\nu h=v</span>:</p>
+<div class="display"><img src="diagrams/diagram-09.svg?v=svg3" width="233" height="73" alt="The unique map from T to the product of M and N"></div>
+<p>Thus the product consists of the object <em>and its projections</em>. Equivalently, <span class="tex">\operatorname{Hom}(T,P)\cong
+\operatorname{Hom}(T,M)\times\operatorname{Hom}(T,N)</span> naturally in <span class="tex">T</span>.</p>
+</div>
+<div class="statement prop" id="result-12-2"><div class="label"><a href="#result-12-2">Proposition 12.2</a></div>
+<p>Two products of <span class="tex">M,N</span> are uniquely isomorphic by an isomorphism commuting with both projections.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>The two universal properties give maps <span class="tex">f:P_1\to P_2</span> and <span class="tex">g:P_2\to P_1</span>. Both <span class="tex">gf</span> and <span class="tex">\mathrm{id}_{P_1}</span> have the same two projections, so uniqueness gives <span class="tex">gf=\mathrm{id}_{P_1}</span>. Similarly <span class="tex">fg=\mathrm{id}_{P_2}</span>.</p>
+</div></details>
+<h3 id="s-12-2"><span class="number">12.2</span> <a href="#s-12-2">The diagonal, symmetry and products of maps</a></h3>
+<p><em>Question 1: how do we define the diagonal?</em> Apply the product property to the two identity maps of <span class="tex">X</span>:</p>
+<div class="display"><img src="diagrams/diagram-10.svg?v=svg3" width="228" height="74" alt="The diagonal induced by the two identity maps of X"></div>
+<p><em>Question 2: why can we interchange the factors?</em> The projections in the opposite order give a map <span class="tex">s_{A,B}:A\times B\to B\times A</span>. The reverse map is constructed in the same way:</p>
+<div class="display"><img src="diagrams/diagram-11.svg?v=svg3" width="435" height="73" alt="The symmetry of a product commutes with each projection"></div>
+<p>Both projections of <span class="tex">s_{B,A}s_{A,B}</span> agree with those of the identity, so uniqueness makes it the identity. The associativity isomorphism follows similarly: both <span class="tex">(A\times B)\times C</span> and <span class="tex">A\times(B\times C)</span> classify triples of maps to <span class="tex">A,B,C</span>.</p>
+<p><em>Question 3: how do we define <span class="tex">f\times g</span>?</em> It is the unique map whose projections are <span class="tex">f\operatorname{pr}_A</span> and <span class="tex">g\operatorname{pr}_B</span>:</p>
+<div class="display"><img src="diagrams/diagram-12.svg?v=svg3" width="223" height="72" alt="The product map induced by f and g"></div>
+<p>We can now ask whether this construction preserves monomorphisms.</p>
+<div class="statement df" id="result-12-3"><div class="label"><a href="#result-12-3">Definition 12.3</a></div>
+<p>A map <span class="tex">h:X\to Y</span> is a <em>monomorphism</em> if <span class="tex">hu=hv</span> implies <span class="tex">u=v</span> for every pair <span class="tex">u,v:T\to X</span> and every object <span class="tex">T</span>.</p>
+</div>
+<div class="statement ex" id="result-12-4"><div class="label"><a href="#result-12-4">Exercise 12.4</a></div>
+<p>If <span class="tex">f</span> and <span class="tex">g</span> are monomorphisms, prove that <span class="tex">f\times g</span> is a monomorphism.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Suppose <span class="tex">u,v:T\to A\times B</span> satisfy <span class="tex">(f\times g)u=(f\times g)v</span>. After composing with <span class="tex">C\times D\to C</span> we obtain <span class="tex">f\operatorname{pr}_A u=f\operatorname{pr}_A v</span>, hence <span class="tex">\operatorname{pr}_A u=\operatorname{pr}_A v</span>. Likewise the second projection gives <span class="tex">\operatorname{pr}_B u=\operatorname{pr}_B v</span>. The uniqueness part of the product property now gives <span class="tex">u=v</span>.</p>
+</div></details>
+<div class="statement rmk" id="result-12-5"><div class="label"><a href="#result-12-5">Remark 12.5</a></div>
+<p>An infinite Cartesian product of finite abelian groups need not be finite, but this alone is not a proof that a categorical product fails to exist in <span class="tex">\mathsf{FinAb}</span>. For the family <span class="tex">A_i=\mathbf Z/2\mathbf Z</span> (<span class="tex">i\geq1</span>), such a product <span class="tex">P</span> would satisfy <span class="tex">\operatorname{Hom}(\mathbf Z/2\mathbf Z,P)\cong
+\prod_i\operatorname{Hom}(\mathbf Z/2\mathbf Z,A_i)</span>. The left side is finite and the right side infinite, a contradiction.</p>
+</div>
+</section>
+<section class="chapter" id="s-13">
+<h2><span class="kicker">Section 13</span><a href="#s-13">Categories: definitions and examples</a></h2>
+<div class="statement df" id="result-13-1"><div class="label"><a href="#result-13-1">Definition 13.1</a></div>
+<p>A (locally small) category <span class="tex">\mathcal C</span> consists of objects, sets <span class="tex">\operatorname{Hom}_{\mathcal C}(A,B)</span>, composition maps <span class="tex">\operatorname{Hom}(B,C)\times\operatorname{Hom}(A,B)\to
+\operatorname{Hom}(A,C)</span>, <span class="tex">(g,f)\mapsto g\circ f</span>, and identity maps <span class="tex">\mathrm{id}_A</span>. Composition is associative and <span class="tex">f\mathrm{id}_A=f</span>, <span class="tex">\mathrm{id}_Ag=g</span> whenever defined. A morphism <span class="tex">f:A\to B</span> is an <em>isomorphism</em> if it has a two-sided inverse.</p>
+</div>
+<p>The identity of an object and the inverse of an isomorphism are unique: for example, if <span class="tex">e,e'</span> are identities, <span class="tex">e=e e'=e'</span>. Here are the standard examples, together with their morphisms:</p>
+<div class="display"><span class="tex">\begin{array}{c|l|l}
+\text{category}&amp;\text{objects}&amp;\text{morphisms}\\\hline
+\mathsf{Set}&amp;\text{sets}&amp;\text{functions}\\
+\mathsf{Vect}_k&amp;k\text{-vector spaces}&amp;k\text{-linear maps}\\
+\mathsf{Ab}&amp;\text{abelian groups}&amp;\text{group homomorphisms}\\
+\mathsf{Mod}_A&amp;A\text{-modules}&amp;A\text{-linear maps}\\
+\mathsf{Top}&amp;\text{topological spaces}&amp;\text{continuous maps}\\
+\mathsf{CRing}&amp;\text{commutative unital rings}&amp;\text{unital ring homomorphisms}.
+\end{array}</span></div>
+<p>We use commutative rings throughout the subsequent algebraic-geometric discussion. The identifications <span class="tex">\mathsf{Mod}_{\mathbf Z}\simeq\mathsf{Ab}</span> and <span class="tex">\mathsf{Mod}_k\simeq\mathsf{Vect}_k</span> preserve both objects and morphisms: integer scalar multiplication is repeated addition, and a module over a field is a vector space.</p>
+<div class="statement eg" id="result-13-2"><div class="label"><a href="#result-13-2">Example 13.2</a></div>
+<p>A partially ordered set <span class="tex">(S,\geq)</span> determines a category with objects <span class="tex">S</span> and one morphism <span class="tex">x\to y</span> if <span class="tex">x\geq y</span>, and none otherwise. Reflexivity gives identities, transitivity gives composition, and antisymmetry says that isomorphic objects are equal. Typical diagram shapes are</p>
+<div class="display"><img src="diagrams/diagram-13.svg?v=svg3" width="398" height="60" alt="Diagram shapes for a cospan, a commutative square and a sequence"></div>
+<p>The square is commutative, and composites are included even when not drawn.</p>
+</div>
+</section>
+<section class="chapter" id="s-14">
+<h2><span class="kicker">Section 14</span><a href="#s-14">Yoneda's lemma</a></h2>
+<h3 id="s-14-1"><span class="number">14.1</span> <a href="#s-14-1">First formulation: recovering a map from all test objects</a></h3>
+<p>Suppose for every object <span class="tex">C</span> there is a map <span class="tex">i_C:\operatorname{Hom}(C,A)\to\operatorname{Hom}(C,A')</span>. Assume that it commutes with precomposition: for every <span class="tex">f:B\to C</span>,</p>
+<div class="display"><img src="diagrams/diagram-14.svg?v=svg3" width="283" height="85" alt="Naturality of i under precomposition with f"></div>
+<p>Then there is a unique <span class="tex">g:A\to A'</span> such that <span class="tex">i_C(h)=g\circ h</span> for every <span class="tex">h:C\to A</span>. Indeed put <span class="tex">g=i_A(\mathrm{id}_A)</span> and apply the square to <span class="tex">h:C\to A</span> and <span class="tex">\mathrm{id}_A</span>. Conversely postcomposition with any <span class="tex">g</span> has the stated compatibility. If all the <span class="tex">i_C</span> are bijections, their inverses are also compatible; the corresponding map <span class="tex">A'\to A</span> is inverse to <span class="tex">g</span>. This is the first, concrete version of Yoneda.</p>
+<h3 id="s-14-2"><span class="number">14.2</span> <a href="#s-14-2">Functors, opposite categories and presheaves</a></h3>
+<div class="statement df" id="result-14-1"><div class="label"><a href="#result-14-1">Definition 14.1</a></div>
+<p>A covariant functor <span class="tex">F:\mathcal C\to\mathcal D</span> assigns <span class="tex">F(A)</span> to <span class="tex">A</span> and <span class="tex">F(f):F(A)\to F(B)</span> to <span class="tex">f:A\to B</span>, preserving identities and composition. The <em>opposite category</em> has the same objects and <span class="tex">\operatorname{Hom}_{\mathcal C^{\mathrm{op}}}(A,B)=
+\operatorname{Hom}_{\mathcal C}(B,A)</span>, with composition reversed. A contravariant functor on <span class="tex">\mathcal C</span> is a covariant functor on <span class="tex">\mathcal C^{\mathrm{op}}</span>.</p>
+</div>
+<div class="statement df" id="result-14-2"><div class="label"><a href="#result-14-2">Definition 14.2</a></div>
+<p>A set-valued <em>presheaf</em> on <span class="tex">\mathcal C</span> is a functor <span class="tex">F:\mathcal C^{\mathrm{op}}\to\mathsf{Set}</span>. Write <span class="tex">\operatorname{PSh}(\mathcal C)=
+\operatorname{Fun}(\mathcal C^{\mathrm{op}},\mathsf{Set})</span>. For <span class="tex">X\in\mathcal C</span>, the representable presheaf is <span class="tex">h_X(T)=\operatorname{Hom}_{\mathcal C}(T,X)</span>, with maps given by precomposition.</p>
+</div>
+<p>The compatibility just used is what we call a <em>natural transformation</em>; the general definition is given in the next section. For presheaves it is precisely a family commuting with all restriction maps.</p>
+<div class="statement thm" id="result-14-3"><div class="label"><a href="#result-14-3">Theorem 14.3 (Yoneda lemma)</a></div>
+<p>There is a natural bijection <span class="tex">\operatorname{Nat}(h_X,F)\cong F(X)</span>, sending <span class="tex">\eta</span> to <span class="tex">\eta_X(\mathrm{id}_X)</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>For <span class="tex">a\in F(X)</span> define <span class="tex">\eta^a_T(f)=F(f)(a)</span> for <span class="tex">f:T\to X</span>. Functoriality gives naturality. Conversely, naturality of <span class="tex">\eta</span> for <span class="tex">f:T\to X</span> gives <span class="tex">\eta_T(f)=F(f)(\eta_X(\mathrm{id}_X))</span>. These constructions are inverse.</p>
+</div></details>
+<div class="statement cor" id="result-14-4"><div class="label"><a href="#result-14-4">Corollary 14.4</a></div>
+<p>The Yoneda functor <span class="tex">\mathcal C\to\operatorname{PSh}(\mathcal C)</span>, <span class="tex">X\mapsto h_X</span>, is fully faithful: <span class="tex">\operatorname{Hom}_{\mathcal C}(X,Y)\cong\operatorname{Nat}(h_X,h_Y)</span>. In particular, <span class="tex">h_X\cong h_Y</span> implies <span class="tex">X\cong Y</span>.</p>
+</div>
+<div class="statement rmk" id="result-14-5"><div class="label"><a href="#result-14-5">Remark 14.5</a></div>
+<p>Full faithfulness means bijections on all Hom sets. It does not in general mean injectivity on the raw set of objects. The invariant conclusion is that objects are distinguished up to isomorphism. For large categories, presheaves are understood relative to a chosen universe or a sufficiently small domain.</p>
+</div>
+</section>
+<section class="chapter" id="s-15">
+<h2><span class="kicker">Section 15</span><a href="#s-15">The language of infinity-categories</a></h2>
+<h3 id="s-15-1"><span class="number">15.1</span> <a href="#s-15-1">Natural transformations and higher morphisms</a></h3>
+<div class="statement df" id="result-15-1"><div class="label"><a href="#result-15-1">Definition 15.1</a></div>
+<p>A natural transformation <span class="tex">\eta:F\Rightarrow G</span> consists of maps <span class="tex">\eta_A:F(A)\to G(A)</span> for which every square</p>
+<div class="display"><img src="diagrams/diagram-15.svg?v=svg3" width="164" height="90" alt="Naturality square for η from F to G"></div>
+<p>commutes. Functors and natural transformations form <span class="tex">\operatorname{Fun}(\mathcal C,\mathcal D)</span> (with suitable size conventions). An equivalence of categories is a functor with a quasi-inverse, whose two composites are naturally isomorphic to the corresponding identity functors.</p>
+</div>
+<p>The functor category retains natural transformations, so categories and functors alone do not record all the structure: categories, functors and natural transformations form a <span class="tex">2</span>-category. The picture is</p>
+<div class="display"><img src="diagrams/diagram-16.svg?v=svg3" width="145" height="83" alt="A natural transformation as a 2-morphism between parallel functors"></div>
+<p>It also suggests looking for a setting in which the collection of maps is itself an object of the same kind, with its own higher identifications. This motivates higher categories, but ordinary categories do not by themselves supply nontrivial <span class="tex">3</span>-morphisms.</p>
+<h3 id="s-15-2"><span class="number">15.2</span> <a href="#s-15-2">From groupoids to anima</a></h3>
+<div class="statement df" id="result-15-2"><div class="label"><a href="#result-15-2">Definition 15.2</a></div>
+<p>A <em>groupoid</em> is a category in which every morphism is invertible. For a group <span class="tex">G</span>, <span class="tex">BG</span> denotes the groupoid with one object <span class="tex">*</span> and <span class="tex">\operatorname{Aut}(*)=G</span>, with composition given by multiplication.</p>
+</div>
+<p>A groupoid behaves like a set in which an identification between two objects has its own data: <span class="tex">\operatorname{Isom}(x,y)</span> is a set rather than just a truth value. In a <span class="tex">2</span>-groupoid these identifications themselves form groupoids. Iterating this idea leads to an <span class="tex">\infty</span>-groupoid, also called an <em>anima</em>. This is motivation; a precise model must also encode compositions, units and all their coherence conditions.</p>
+<p>One model of the <span class="tex">\infty</span>-category <span class="tex">\mathsf{Ani}</span> is the <span class="tex">\infty</span>-categorical localization of spaces at weak homotopy equivalences:</p>
+<div class="display"><span class="tex">\mathsf{Top}[W^{-1}]_{\infty}\simeq\mathsf{Ani}.</span></div>
+<p>A continuous map <span class="tex">f:X\to Y</span> is a weak homotopy equivalence if it induces a bijection on path components and isomorphisms <span class="tex">\pi_n(X,x)\to\pi_n(Y,f(x))</span> for all <span class="tex">x</span> and <span class="tex">n\geq1</span>. An ordinary localization gives only the homotopy category and loses mapping spaces. Kan complexes provide a precise model for anima.</p>
+<p>For points <span class="tex">x,y</span> in a space <span class="tex">X</span>, the internal mapping anima is represented by the path space</p>
+<div class="display"><span class="tex">P_{x,y}X=\{\gamma:[0,1]\to X:\gamma(0)=x,\ \gamma(1)=y\}.</span></div>
+<p>Its points are paths, its paths are homotopies relative to endpoints, and higher homotopies continue this pattern. Path reversal supplies an inverse up to homotopy, not a strict inverse of parametrized paths. When <span class="tex">x=y</span>, this is the based loop space <span class="tex">\Omega_xX</span>. The mapping anima between two anima <span class="tex">X,Y</span> is instead the derived space of maps <span class="tex">X\to Y</span>.</p>
+<div class="statement rmk" id="result-15-3"><div class="label"><a href="#result-15-3">Remark 15.3</a></div>
+<p>Every morphism <em>inside</em> an anima is invertible, but a map between anima need not be an equivalence. For instance <span class="tex">S^1\to *</span> is not an equivalence in <span class="tex">\mathsf{Ani}</span>. In an <span class="tex">(\infty,1)</span>-category, higher morphisms are invertible; its <span class="tex">1</span>-morphisms need not be. We write <span class="tex">\operatorname{Map}_{\mathcal C}(X,Y)</span> for its mapping anima. The following statements use these mapping spaces; for ordinary categories they reduce to statements about Hom sets.</p>
+</div>
+</section>
+<section class="chapter" id="s-16">
+<h2><span class="kicker">Section 16</span><a href="#s-16">More on universal properties</a></h2>
+<p>From now on, the word category may mean an <span class="tex">(\infty,1)</span>-category, and <span class="tex">\operatorname{Map}_{\mathcal C}(X,Y)</span> is an anima.</p>
+<h3 id="s-16-1"><span class="number">16.1</span> <a href="#s-16-1">Pullbacks</a></h3>
+<p>A pullback of <span class="tex">C\xrightarrow f E\xleftarrow g D</span> consists of <span class="tex">P=C\times_E D</span>, its two projections, and the specified compatibility <span class="tex">f\operatorname{pr}_C\simeq g\operatorname{pr}_D</span>, with</p>
+<div class="display"><span class="tex">\operatorname{Map}(T,P)\simeq
+\operatorname{Map}(T,C)\times^{h}_{\operatorname{Map}(T,E)}
+\operatorname{Map}(T,D).</span></div>
+<p>The superscript <span class="tex">h</span> emphasizes that the fiber product is taken in anima. In an ordinary category the compatibility is equality and the right side is an ordinary fiber product of sets. The diagram and its compatibility are part of the data:</p>
+<div class="display"><img src="diagrams/diagram-17.svg?v=svg3" width="109" height="77" alt="Pullback P of the maps from C and D to E"></div>
+<div class="statement ex" id="result-16-1"><div class="label"><a href="#result-16-1">Exercise 16.1</a></div>
+<p>For a discrete group <span class="tex">G</span>, compute <span class="tex">*\times_{BG}*</span> in anima.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>A point of the homotopy fiber product is a pair of points in the two copies of <span class="tex">*</span> together with an identification of their images in <span class="tex">BG</span>. The only choice is an automorphism of the unique object of <span class="tex">BG</span>, namely an element of <span class="tex">G</span>. There are no nontrivial further identifications between these choices, so the answer is the discrete anima <span class="tex">G</span>.</p>
+</div></details>
+<h3 id="s-16-2"><span class="number">16.2</span> <a href="#s-16-2">Pushouts, cones and suspensions</a></h3>
+<p>Dually, the pushout of <span class="tex">X\xleftarrow f Z\xrightarrow g Y</span> is <span class="tex">Q=X\amalg_ZY</span>, with its two maps and a compatibility, such that</p>
+<div class="display"><span class="tex">\operatorname{Map}(Q,T)\simeq
+\operatorname{Map}(X,T)\times^{h}_{\operatorname{Map}(Z,T)}
+\operatorname{Map}(Y,T).</span></div>
+<p>Its defining square is</p>
+<div class="display"><img src="diagrams/diagram-18.svg?v=svg3" width="111" height="74" alt="Pushout Q of the maps from Z to X and Y"></div>
+<p>For CW models, a homotopy pushout in spaces is represented by the double mapping cylinder <span class="tex">X\amalg (Z\times[0,1])\amalg Y/((z,0)\sim f(z),(z,1)\sim g(z))</span>. General spaces can first be replaced by suitable cofibrant models.</p>
+<div class="display"><img src="diagrams/diagram-19.svg?v=svg3" width="218" height="81" alt="A double mapping cylinder joins X and Y along Z times the interval"></div>
+<div class="statement eg" id="result-16-2"><div class="label"><a href="#result-16-2">Example 16.2</a></div>
+<p>The mapping cone of <span class="tex">f:X\to Y</span> is <span class="tex">C(f)=Y\amalg_X^h *\simeq Y\amalg_f CX</span>, where <span class="tex">CX=C(\mathrm{id}_X)</span> is a contractible cone. The unreduced suspension is <span class="tex">SX=*\amalg_X^h *\simeq CX\amalg_X CX</span>. In particular <span class="tex">S^n\simeq *\amalg_{S^{n-1}}^h *</span> for <span class="tex">n\geq1</span>. These are homotopy pushouts, not the naive point-set pushouts of the two maps to a point.</p>
+</div>
+<p>The cone and suspension are illustrated below:</p>
+<div class="display"><img src="diagrams/diagram-20.svg?v=svg3" width="440" height="140" alt="A cone, a suspension and the pushout square for the sphere"></div>
+<p>For a general <span class="tex">f:X\to Y</span>, attach the base of the cone to <span class="tex">Y</span> using <span class="tex">f</span>; this gives <span class="tex">C(f)</span>. In particular <span class="tex">C(\mathrm{id}_X)</span> is the cone on <span class="tex">X</span>.</p>
+<h3 id="s-16-3"><span class="number">16.3</span> <a href="#s-16-3">Limits and colimits</a></h3>
+<p>Let <span class="tex">I</span> be a small indexing category and <span class="tex">F:I\to\mathcal C</span> a diagram. A cone with vertex <span class="tex">X</span> is a natural transformation <span class="tex">\varepsilon:\operatorname{const}_X\Rightarrow F</span>. It is a limit cone if the induced map</p>
+<div class="display"><span class="tex">\begin{aligned}
+\operatorname{Map}_{\mathcal C}(Y,X)&amp;\longrightarrow
+\operatorname{Map}_{\operatorname{Fun}(I,\mathcal C)}
+(\operatorname{const}_Y,\operatorname{const}_X)\\
+&amp;\xrightarrow{\ \varepsilon\circ-\ }
+\operatorname{Map}_{\operatorname{Fun}(I,\mathcal C)}
+(\operatorname{const}_Y,F)
+\end{aligned}</span></div>
+<p>is an equivalence for every <span class="tex">Y</span>. A colimit is defined by reversing arrows; <span class="tex">\lim_I F</span> exists exactly when <span class="tex">\operatorname{colim}_{I^{\mathrm{op}}}
+F^{\mathrm{op}}</span> exists in <span class="tex">\mathcal C^{\mathrm{op}}</span>.</p>
+<div class="statement eg" id="result-16-3"><div class="label"><a href="#result-16-3">Example 16.3</a></div>
+<p>For <span class="tex">I=(\mathbf N_{&gt;0},\geq)</span> a diagram is a tower <span class="tex">\cdots\to F(3)\to F(2)\to F(1)</span>; a cone is a compatible family of maps from one object into the tower:</p>
+<div class="display"><img src="diagrams/diagram-21.svg?v=svg3" width="399" height="75" alt="A cone from X to an inverse sequence"></div>
+<p>For a limit, every compatible family <span class="tex">Y\to F(n)</span> factors through <span class="tex">Y\to X</span>, uniquely in ordinary categories and through a contractible space of choices in the higher setting. In <span class="tex">\mathsf{Ab}</span>,</p>
+<div class="display"><span class="tex">\varprojlim_n\mathbf Z/p^n\mathbf Z
+=\{(a_n):a_{n+1}\bmod p^n=a_n\}=\mathbf Z_p.</span></div>
+<p>The group is not finite. The diagram <span class="tex">C\to E\leftarrow D</span> is another indexing shape, whose limit is precisely the pullback.</p>
+</div>
+<h3 id="s-16-4"><span class="number">16.4</span> <a href="#s-16-4">Left and right Kan extension</a></h3>
+<p>For <span class="tex">\varphi:I\to J</span>, precomposition gives <span class="tex">\varphi^*:\operatorname{Fun}(J,\mathcal C)\to
+\operatorname{Fun}(I,\mathcal C)</span>.</p>
+<div class="statement df" id="result-16-4"><div class="label"><a href="#result-16-4">Definition 16.4</a></div>
+<p>A left Kan extension of <span class="tex">F:I\to\mathcal C</span> is a functor <span class="tex">\varphi_!F:J\to\mathcal C</span> with <span class="tex">\eta:F\to\varphi^*\varphi_!F</span> inducing equivalences</p>
+<div class="display"><span class="tex">\operatorname{Map}(\varphi_!F,G)\simeq
+\operatorname{Map}(F,\varphi^*G),\qquad
+\alpha\longmapsto\varphi^*\alpha\circ\eta.</span></div>
+<p>A right Kan extension <span class="tex">\varphi_*F</span> has a counit <span class="tex">\varphi^*\varphi_*F\to F</span> and satisfies <span class="tex">\operatorname{Map}(G,\varphi_*F)\simeq
+\operatorname{Map}(\varphi^*G,F)</span>. When all these extensions exist, <span class="tex">\varphi_!\dashv\varphi^*\dashv\varphi_*</span>.</p>
+</div>
+<p>The unit is a natural transformation comparing the two routes in the triangle <span class="tex">I\xrightarrow{\varphi}J\xrightarrow{\varphi_!F}\mathcal C</span> and <span class="tex">I\xrightarrow{F}\mathcal C</span>. More explicitly, the universal map is the composite</p>
+<div class="display"><span class="tex">\begin{aligned}
+\operatorname{Map}(\varphi_!F,G)&amp;\longrightarrow
+\operatorname{Map}(\varphi^*\varphi_!F,\varphi^*G)\\
+&amp;\xrightarrow{\ -\circ\eta\ }\operatorname{Map}(F,\varphi^*G).
+\end{aligned}</span></div>
+<p>Thus a left Kan extension is the universal extension receiving a comparison from <span class="tex">F</span>; the right Kan extension is the dual universal extension mapping to <span class="tex">F</span>. This makes precise the idea of extending a functor as freely as possible. Provided the indicated limits and colimits exist, the pointwise formulas are</p>
+<div class="display"><span class="tex">(\varphi_!F)(j)=\operatorname*{colim}_{(i,\varphi(i)\to j)}F(i),
+\qquad
+(\varphi_*F)(j)=\operatorname*{lim}_{(i,j\to\varphi(i))}F(i).</span></div>
+<p>The indexing categories include both the indicated arrows and their compatible morphisms. They are comma categories, not just sets of objects.</p>
+<div class="statement eg" id="result-16-5"><div class="label"><a href="#result-16-5">Example 16.5</a></div>
+<p>Let <span class="tex">i:\mathcal C\hookrightarrow\mathcal D</span> be a full inclusion and <span class="tex">F:\mathcal C^{\mathrm{op}}\to\mathsf{Ani}</span> a presheaf. Kan extensions along <span class="tex">i^{\mathrm{op}}</span> extend <span class="tex">F</span> to <span class="tex">\mathcal D^{\mathrm{op}}</span>. The extension triangle is</p>
+<div class="display"><img src="diagrams/diagram-22.svg?v=svg3" width="155" height="71" alt="Right Kan extension of a presheaf along the opposite inclusion"></div>
+<p>with the counit comparison after restriction. In the opposite category, right Kan extension uses arrows <span class="tex">U\to i(V)</span> and left Kan extension uses <span class="tex">i(V)\to U</span>. Writing <span class="tex">i_*,i_!</span> for these extensions, their formulas in the <em>original</em> category <span class="tex">\mathcal D</span> are</p>
+<div class="display"><span class="tex">(i_*F)(U)=\lim_{(\mathcal C_{/U})^{\mathrm{op}}}F(V),
+\qquad
+(i_!F)(U)=\operatorname*{colim}_{(U\downarrow i)^{\mathrm{op}}}F(V).</span></div>
+<p>The first uses maps <span class="tex">i(V)\to U</span> and the second maps <span class="tex">U\to i(V)</span>. For <span class="tex">U=i(W)</span> both recover <span class="tex">F(W)</span>, by full faithfulness and the appropriate initial or terminal object. These constructions will reappear for structure sheaves and quasi-coherent sheaves.</p>
+</div>
+</section>
+    </article>
+    <div class="sequence"><a href="symmetric-group.html" rel="previous"><small>Previous</small>Representation theory of the symmetric group</a><a href="commutative-algebra.html" rel="next"><small>Next</small>Commutative algebra</a></div>
+    <footer><a href="#overview">Back to top</a><a href="../../index.html#teaching/honor-algebra-i-2026">All tutorials</a></footer>
+  </main>
+</div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>

@@ -249,8 +249,27 @@ dialog::backdrop{background:#112a4669;backdrop-filter:blur(5px)}
 .course-topics{margin:12px 0 0;padding-left:1.5em}
 .course-topics li{padding:6px 0 6px .35em}
 .course-topics li::marker{color:var(--blue);font-weight:750}
-.course-contents-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-.course-contents-title span{color:var(--muted);font-size:.94rem}
+.course-pdf{border-radius:10px;padding-inline:16px;flex-wrap:wrap}
+.course-pdf span{font-size:.89em;font-weight:600;padding-left:12px;margin-left:3px;border-left:1px solid #ffffff70}
+.course-contents-title{margin-bottom:12px}
+.homework-credit{font-size:.97rem;color:var(--body);line-height:1.6;margin-top:5px}
+.homework-credit strong{color:var(--blue);font-weight:800}
+.assignment-info{background:var(--panel);border-left:3px solid var(--blue);padding:12px 16px;line-height:1.6}
+.seminar-page .assignment-info p:not(.seminar-term){margin:0}
+.seminar-page .assignment-info p+p:not(.seminar-term){margin-top:.35em}
+.assignment-info a{color:var(--blue);font-weight:700}
+.assignment-info svg{display:inline-block;vertical-align:middle}
+.sheet-note{font-size:.89rem;color:var(--muted)}
+.course-homework{scroll-margin-top:1rem}
+.homework-list{list-style:none;padding:0;margin:14px 0 0}
+.homework-list li+li{border-top:1px solid var(--line);margin-top:17px;padding-top:17px}
+.homework-title{display:flex;align-items:center;gap:.75em;width:fit-content;font-weight:650;color:var(--ink)}
+.homework-title strong{color:var(--blue);white-space:nowrap}
+.homework-title svg{color:var(--blue)}
+.homework-title:hover{text-decoration:underline;text-underline-offset:3px}
+.course-homework .recording-links{margin-top:6px}
+@media(max-width:540px){.homework-title{font-size:.96rem;gap:.5em;line-height:1.5}.course-homework .recording-links{gap:5px 14px}}
+.course-contents svg{color:var(--blue);align-self:center;margin-right:3px}
 .course-contents{padding:0;margin:0;list-style:none}
 .course-contents a{display:grid;grid-template-columns:5.6em 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
 .course-contents span{color:var(--muted);font-size:.93em;font-variant-numeric:tabular-nums;white-space:nowrap}

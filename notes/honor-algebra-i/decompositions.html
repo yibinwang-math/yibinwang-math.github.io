@@ -1,0 +1,2124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Weyl groups, Bruhat and Cartan decompositions, the Bruhat–Tits building and two contest problems.">
+<meta name="referrer" content="no-referrer">
+<title>Decompositions of algebraic groups · Honor Algebra I · Yibin Wang</title>
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../section-art.css">
+<link rel="stylesheet" href="tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../vendor/katex/katex.min.js"></script>
+<script defer src="macros.js"></script>
+<script defer src="../categorical-local-langlands/note.js?v=toc-1"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Fall 2026</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<details name="chapters"><summary><span>7</span>Weyl group</summary><div class="branch">
+<a class="section-start" href="#s-7">Section 7</a>
+<a class="l3" href="#s-7-1"><span>7.1</span>Introduction: an example for GLₙ</a>
+<a class="l3" href="#topic-7-1">Key idea: weight-space decomposition</a>
+<a class="l3" href="#s-7-2"><span>7.2</span>Weights</a>
+<a class="l3" href="#topic-7-2">Examples of weight decompositions</a>
+<a class="l3" href="#s-7-3"><span>7.3</span>Weyl groups for classical groups</a>
+<a class="l4" href="#topic-7-3">The case G=SLₙ(ℂ)</a>
+<a class="l4" href="#topic-7-4">The case G=Sp₂ₙ(ℂ)</a>
+<a class="l4" href="#topic-7-5">The case G=SO₂ₙ₊₁(ℂ)</a>
+<a class="l4" href="#topic-7-6">The case G=SO₂ₙ(ℂ)</a>
+</div></details>
+<details name="chapters"><summary><span>8</span>Bruhat decomposition, Cartan decomposition and Iwasawa decomposition</summary><div class="branch">
+<a class="section-start" href="#s-8">Section 8</a>
+<a class="l3" href="#s-8-1"><span>8.1</span>Bruhat decomposition</a>
+<a class="l4" href="#topic-8-7">The case of GLₙ</a>
+<a class="l4" href="#topic-8-8">Relative position of two flags</a>
+<a class="l4" href="#topic-8-9">The rank matrix is invariant under B on both sides</a>
+<a class="l4" href="#topic-8-10">Rank matrix of a permutation matrix</a>
+<a class="l4" href="#topic-8-11">Existence of the Bruhat decomposition for GLₙ</a>
+<a class="l4" href="#topic-8-12">Uniqueness</a>
+<a class="l3" href="#topic-8-13">Geometric interpretation</a>
+<a class="l3" href="#topic-8-14">Example: G=GL₂(ℂ)</a>
+<a class="l4" href="#topic-8-15">What is the subgroup B geometrically?</a>
+<a class="l4" href="#topic-8-16">The two Bruhat cells</a>
+<a class="l3" href="#s-8-2"><span>8.2</span>Cartan decomposition</a>
+<a class="l4" href="#topic-8-17">Cartan decomposition</a>
+<a class="l3" href="#topic-8-18">The case G=GLₙ</a>
+<a class="l4" href="#topic-8-19">The key algebraic input: Smith normal form</a>
+<a class="l4" href="#topic-8-20">Uniqueness of the dominant cocharacter</a>
+<a class="l3" href="#topic-8-21">Lattice interpretation</a>
+<a class="l3" href="#topic-8-22">Example: GL₂(K)</a>
+<a class="l3" href="#topic-8-23">Comparison with Bruhat decomposition</a>
+<a class="l3" href="#s-8-3"><span>8.3</span>The Bruhat–Tits building of SL₂</a>
+<a class="l4" href="#topic-8-24">1. Lattices</a>
+<a class="l4" href="#topic-8-25">2. Vertices of the Bruhat–Tits building</a>
+<a class="l4" href="#topic-8-26">3. Edges</a>
+<a class="l4" href="#topic-8-27">4. Explicit description of the neighbors</a>
+<a class="l4" href="#topic-8-28">5. The action of SL₂(K)</a>
+<a class="l4" href="#topic-8-29">6. The standard maximal compact subgroup</a>
+<a class="l4" href="#topic-8-30">7. The SL₂(𝒪)-orbits</a>
+<a class="l4" href="#topic-8-31">8. The standard apartment</a>
+<a class="l3" href="#topic-8-32">9. Cartan decomposition as geometry of the tree</a>
+<a class="l3" href="#topic-8-33">10. From distance to an end</a>
+<a class="l4" href="#topic-8-34">11. Horocycles</a>
+<a class="l3" href="#topic-8-35">12. Semi-infinite orbits</a>
+<a class="l3" href="#topic-8-36">13. Cartan versus semi-infinite decomposition</a>
+<a class="l3" href="#s-8-4"><span>8.4</span>A question in Yau&#x27;s contest: an intersection of Cartan and semi-infinite orbits</a>
+<a class="l3" href="#topic-8-37">1. Geometric interpretation</a>
+<a class="l3" href="#topic-8-38">2. Elementary proof</a>
+<a class="l3" href="#s-8-5"><span>8.5</span>Another question in Yau&#x27;s contest: double cosets of congruence subgroups in SL₂(ℤ)</a>
+<a class="l4" href="#topic-8-39">Step 1: Every element of R lies in Γ₀(p)αΓ₀(p)</a>
+<a class="l4" href="#topic-8-40">Step 2: The representatives in R are distinct</a>
+<a class="l4" href="#topic-8-41">Step 3: Compute the stabilizer</a>
+<a class="l4" href="#topic-8-42">Step 4: Reduce modulo n</a>
+</div></details></nav>
+  </aside>
+  <main id="overview" tabindex="-1">
+    <article>
+      <header class="opening">
+        <span class="kicker">Tutorial 2 · Sep 24, 2026</span>
+        <h1>Decompositions of algebraic groups</h1>
+        <div class="reading-links">
+          <a href="../../assets/honor-algebra-i-tutorials-fall-2026.pdf?v=111" target="_blank" rel="noopener">Full notes (PDF)</a>
+          <a href="../../index.html#notes">All notes</a>
+        </div>
+        
+      </header>
+<section class="chapter" id="s-7">
+<h2><span class="kicker">Section 7</span><a href="#s-7">Weyl group</a></h2>
+<h3 id="s-7-1"><span class="number">7.1</span> <a href="#s-7-1">Introduction: an example for <span class="tex">\rmGL_n</span></a></h3>
+<p>Let <span class="tex">G=\mathrm{GL}_n(\mathbb C).</span> A <i>maximal torus</i>(maximal commutative subgroup) is</p>
+<div class="display"><span class="tex">T=
+\left\{
+\begin{pmatrix}
+t_1 &amp; &amp; \\
+&amp; \ddots &amp; \\
+&amp; &amp; t_n
+\end{pmatrix}
+;\ t_i\in\mathbb C^\times
+\right\}.</span></div>
+<p><strong>Question.</strong> What is <span class="tex">N_G(T)</span>?</p>
+<p>That is, which <span class="tex">g\in G</span> satisfies <span class="tex">gTg^{-1}=T?</span> The answer is <span class="tex">N_G(T)=T\rtimes S_n.</span> Here <span class="tex">S_n</span> acts on <span class="tex">T</span> via</p>
+<div class="display"><span class="tex">\begin{pmatrix}
+t_1&amp;&amp;\\
+&amp;\ddots&amp;\\
+&amp;&amp;t_n
+\end{pmatrix}
+\longmapsto
+\begin{pmatrix}
+t_{\sigma(1)}&amp;&amp;\\
+&amp;\ddots&amp;\\
+&amp;&amp;t_{\sigma(n)}
+\end{pmatrix},
+\qquad \sigma\in S_n.</span></div>
+<p>Moreover, <span class="tex">S_n\cong N_G(T)/T</span> is called the <i>Weyl group</i> <span class="tex">W(G,T):=N_G(T)/T\cong S_n.</span> The group <span class="tex">S_n</span> is realized by permutation matrices.</p>
+<details class="proof" open><summary>Proof</summary><div>
+<p>We prove <span class="tex">N_G(T)=T\rtimes S_n.</span> Take the standard basis <span class="tex">e_1,\ldots,e_n</span> of <span class="tex">V=\mathbb C^n.</span> Here, we view the elements of <span class="tex">G</span> as linear operators on <span class="tex">V</span>.</p>
+<p>Write <span class="tex">V=L_1\oplus\cdots\oplus L_n, \qquad L_i=\mathbb C e_i.</span> Each <span class="tex">L_i</span> is a <i>weight space</i> for <span class="tex">T</span>. Indeed, if <span class="tex">t=\operatorname{diag}(t_1,\ldots,t_n)\in T,</span> then <span class="tex">t e_i=t_i e_i.</span> Now suppose <span class="tex">gTg^{-1}=T.</span> For every <span class="tex">t\in T</span>, <span class="tex">gtg^{-1}\in T.</span> Hence, for <span class="tex">v\in L_i</span>, <span class="tex">(gtg^{-1})g(v) = g(t v) = g(t_i v) = t_i g(v).</span> Thus <span class="tex">g(L_i)</span> is again a weight space for <span class="tex">T</span>. Therefore <span class="tex">g(L_i)=L_{\sigma(i)}</span> for some <span class="tex">\sigma\in S_n.</span> Consequently,</p>
+<div class="display"><span class="tex">g(e_i)=c_i e_{\sigma(i)}
+\qquad\text{with }c_i\neq0.</span></div>
+<p>Thus <span class="tex">g</span> is a monomial matrix, so <span class="tex">g=tP_\sigma</span> for some <span class="tex">t\in T,\qquad P_\sigma\in S_n.</span> Hence <span class="tex">N_G(T)\subseteq T\rtimes S_n.</span> The reverse inclusion is immediate: every <span class="tex">t\in T</span> normalizes <span class="tex">T</span>, and every permutation matrix permutes the diagonal entries, hence also normalizes <span class="tex">T</span>.</p>
+<p>Therefore</p>
+<div class="display"><span class="tex">\boxed{N_G(T)=T\rtimes S_n}.</span></div>
+</div></details>
+<h3 id="topic-7-1"><a href="#topic-7-1">Key idea: weight-space decomposition</a></h3>
+<p>Fix an (algebraic) Lie group <span class="tex">G</span> and a representation <span class="tex">\rho:G\to\mathrm{GL}(V).</span> Start from a linear operator <span class="tex">A:V\to V.</span> If <span class="tex">A</span> is diagonalizable, then <span class="tex">V=\bigoplus_{\lambda}V_\lambda,</span> where <span class="tex">V_\lambda = \{v\in V:Av=\lambda v\}</span> is the <span class="tex">\lambda</span>-eigenspace.</p>
+<p>More generally, for a torus <span class="tex">T</span>, one has a weight-space decomposition <span class="tex">V=\bigoplus_{\chi}V_\chi,</span> where</p>
+<div class="display"><span class="tex">V_\chi
+=
+\{v\in V:t\cdot v=\chi(t)v
+\text{ for all }t\in T\}.</span></div>
+<p>In the case <span class="tex">G=\mathrm{GL}_n(\mathbb C), \qquad V=\mathbb C^n,</span> the standard decomposition is <span class="tex">V=L_1\oplus\cdots\oplus L_n, \qquad L_i=\mathbb C e_i,</span> and the corresponding weights are the coordinate characters <span class="tex">\chi_i(t_1,\ldots,t_n)=t_i.</span> Thus an element normalizing <span class="tex">T</span> must permute the weight spaces:</p>
+<div class="display"><span class="tex">g(L_i)=L_{\sigma(i)}.</span></div>
+<p>This is precisely why the normalizer consists of monomial matrices.</p>
+<h3 id="s-7-2"><span class="number">7.2</span> <a href="#s-7-2">Weights</a></h3>
+<p>We now explain more systematically why the normalizer of a maximal torus is related to permutations of weight spaces. We will assume <span class="tex">G</span> is a classical group, acting on a vector space <span class="tex">V</span> (via the embedding <span class="tex">G\hookrightarrow GL(V)</span>).</p>
+<p>Let <span class="tex">T\subset G</span> be a maximal torus. In the classical examples considered below, <span class="tex">T\cong (\mathbb C^\times)^r</span> for some <span class="tex">r</span>. For instance, we may assume <span class="tex">T</span> consists of the diagonal matrices in <span class="tex">G</span>.</p>
+<p>Since the elements of <span class="tex">T</span> commute with each other, they can be simultaneously diagonalized. Thus, if <span class="tex">\rho:G\longrightarrow \mathrm{GL}(V)</span> is a homomorphism, we may decompose <span class="tex">V</span> into simultaneous eigenspaces for all elements of <span class="tex">T</span>.</p>
+<div class="statement df" id="result-7-1"><div class="label"><a href="#result-7-1">Definition 7.1 (Character)</a></div>
+<p>A <em>character</em> of <span class="tex">T</span> is a group homomorphism</p>
+<div class="display"><span class="tex">\chi:T\longrightarrow \mathbb C^\times.</span></div>
+<p>For</p>
+<div class="display"><span class="tex">T=(\mathbb C^\times)^r,</span></div>
+<p>we only consider (algebraic) characters which are of the form (actually those holomorphic ones)</p>
+<div class="display"><span class="tex">\chi(t_1,\ldots,t_r)
+=
+t_1^{a_1}\cdots t_r^{a_r},
+\qquad
+a_1,\ldots,a_r\in\mathbb Z.</span></div>
+<p>Thus</p>
+<div class="display"><span class="tex">X^*(T):=\operatorname{Hom}_{\mrm{alg}}(T,\mathbb C^\times)
+\cong \mathbb Z^r.</span></div>
+</div>
+<p>For example, when <span class="tex">T=(\mathbb C^\times)^n,</span> we write</p>
+<div class="display"><span class="tex">\varepsilon_i:T\longrightarrow\mathbb C^\times,
+\qquad
+\varepsilon_i(t_1,\ldots,t_n)=t_i.</span></div>
+<p>Then</p>
+<div class="display"><span class="tex">X^*(T)
+=
+\mathbb Z\varepsilon_1\oplus\cdots\oplus
+\mathbb Z\varepsilon_n.</span></div>
+<div class="statement df" id="result-7-2"><div class="label"><a href="#result-7-2">Definition 7.2 (Weight and weight space)</a></div>
+<p>Let <span class="tex">V</span> be a representation of <span class="tex">G</span>, and restrict it to <span class="tex">T</span>.</p>
+<p>A nonzero vector <span class="tex">v\in V</span> is called a <em>weight vector</em> of weight <span class="tex">\chi\in X^*(T)</span> if</p>
+<div class="display"><span class="tex">t\cdot v=\chi(t)v
+\qquad
+\text{for every }t\in T.</span></div>
+<p>The corresponding <em>weight space</em> is</p>
+<div class="display"><span class="tex">V_\chi
+=
+\left\{
+v\in V:
+t\cdot v=\chi(t)v
+\text{ for every }t\in T
+\right\}.</span></div>
+</div>
+<p>Since the elements of <span class="tex">T</span> are simultaneously diagonalizable, we have the weight-space decomposition</p>
+<div class="display"><span class="tex">\boxed{
+V=\bigoplus_{\chi\in X^*(T)}V_\chi.
+}</span></div>
+<p>Only finitely many <span class="tex">V_\chi</span>'s are nonzero.</p>
+<div class="statement rmk" id="result-7-3"><div class="label"><a href="#result-7-3">Remark 7.3</a></div>
+<p>This is just the familiar simultaneous eigenspace decomposition from linear algebra.</p>
+<p>For one diagonalizable matrix <span class="tex">A</span>, we have</p>
+<div class="display"><span class="tex">V=\bigoplus_\lambda V_\lambda,
+\qquad
+V_\lambda=\{v:Av=\lambda v\}.</span></div>
+<p>For a torus <span class="tex">T</span>, instead of one eigenvalue <span class="tex">\lambda</span>, we have a character <span class="tex">\chi:T\to\mathbb C^\times</span> which records the eigenvalue of every element <span class="tex">t\in T</span> simultaneously.</p>
+</div>
+<h3 id="topic-7-2"><a href="#topic-7-2">Examples of weight decompositions</a></h3>
+<div class="statement eg" id="result-7-4"><div class="label"><a href="#result-7-4">Example 7.4 (<span class="tex">G=\mathrm{GL}_n(\mathbb C)</span>)</a></div>
+<p>Let</p>
+<div class="display"><span class="tex">T=
+\left\{
+\operatorname{diag}(t_1,\ldots,t_n):
+t_i\in\mathbb C^\times
+\right\}.</span></div>
+<p>Take the standard representation</p>
+<div class="display"><span class="tex">V=\mathbb C^n
+=
+\mathbb C e_1\oplus\cdots\oplus\mathbb C e_n.</span></div>
+<p>Then <span class="tex">t e_i=t_i e_i.</span> Hence <span class="tex">\mathbb C e_i</span> is the weight space of the weight <span class="tex">\varepsilon_i, \qquad \varepsilon_i(t)=t_i.</span> Therefore <span class="tex">V = \bigoplus_{i=1}^n\mathbb C e_i</span> and the weights are</p>
+<div class="display"><span class="tex">\boxed{
+\varepsilon_1,\ldots,\varepsilon_n.
+}</span></div>
+<p>Moreover,</p>
+<div class="display"><span class="tex">X^*(T)
+=
+\mathbb Z\varepsilon_1\oplus\cdots\oplus
+\mathbb Z\varepsilon_n.</span></div>
+</div>
+<div class="statement eg" id="result-7-5"><div class="label"><a href="#result-7-5">Example 7.5 (<span class="tex">G=\mathrm{SL}_n(\mathbb C)</span>)</a></div>
+<p>Take</p>
+<div class="display"><span class="tex">T=
+\left\{
+\operatorname{diag}(t_1,\ldots,t_n):
+t_i\in\mathbb C^\times,\ 
+t_1\cdots t_n=1
+\right\}.</span></div>
+<p>The standard representation is again <span class="tex">V=\mathbb C^n = \bigoplus_{i=1}^n\mathbb C e_i,</span> and <span class="tex">t e_i=t_i e_i.</span> Thus the weights are again <span class="tex">\varepsilon_1,\ldots,\varepsilon_n.</span> However, the characters are no longer independent, because on <span class="tex">T</span> <span class="tex">t_1\cdots t_n=1.</span> Therefore <span class="tex">\varepsilon_1+\cdots+\varepsilon_n=0</span> as a character of <span class="tex">T</span>.</p>
+<p>Hence</p>
+<div class="display"><span class="tex">\boxed{
+X^*(T)
+\cong
+\frac{
+\mathbb Z\varepsilon_1\oplus\cdots\oplus\mathbb Z\varepsilon_n
+}{
+\mathbb Z(\varepsilon_1+\cdots+\varepsilon_n)
+}.
+}</span></div>
+<p>In particular, <span class="tex">\operatorname{rank}X^*(T)=n-1.</span></p>
+</div>
+<div class="statement eg" id="result-7-6"><div class="label"><a href="#result-7-6">Example 7.6 (<span class="tex">G=\mathrm{Sp}_{2n}(\mathbb C)</span>)</a></div>
+<p>Let</p>
+<div class="display"><span class="tex">V=\mathbb C^{2n}
+=
+\bigoplus_{i=1}^n
+(\mathbb C e_i\oplus\mathbb C f_i)</span></div>
+<p>and equip <span class="tex">V</span> with the standard symplectic form</p>
+<div class="display"><span class="tex">\omega(e_i,f_j)=\delta_{ij},
+\qquad
+\omega(e_i,e_j)=\omega(f_i,f_j)=0.</span></div>
+<p>Let</p>
+<div class="display"><span class="tex">T=
+\left\{
+\operatorname{diag}
+(t_1,\ldots,t_n,
+t_1^{-1},\ldots,t_n^{-1})
+:
+t_i\in\mathbb C^\times
+\right\}.</span></div>
+<p>Then <span class="tex">t e_i=t_i e_i, \qquad t f_i=t_i^{-1}f_i.</span> Thus <span class="tex">\mathbb C e_i</span> has weight <span class="tex">\varepsilon_i,</span> while <span class="tex">\mathbb C f_i</span> has weight <span class="tex">-\varepsilon_i.</span> Therefore</p>
+<div class="display"><span class="tex">V
+=
+\bigoplus_{i=1}^n
+\left(
+\mathbb C e_i\oplus\mathbb C f_i
+\right)</span></div>
+<p>and the weights are</p>
+<div class="display"><span class="tex">\boxed{
+\pm\varepsilon_1,\ldots,\pm\varepsilon_n.
+}</span></div>
+<p>Since the <span class="tex">t_i</span>'s are independent,</p>
+<div class="display"><span class="tex">X^*(T)
+=
+\mathbb Z\varepsilon_1\oplus\cdots\oplus
+\mathbb Z\varepsilon_n.</span></div>
+<p>This explains the appearance of signed permutations in the Weyl group: a normalizer can permute the pairs <span class="tex">\{\varepsilon_i,-\varepsilon_i\}</span> and can also replace <span class="tex">\varepsilon_i\longleftrightarrow-\varepsilon_i.</span></p>
+</div>
+<div class="statement eg" id="result-7-7"><div class="label"><a href="#result-7-7">Example 7.7 (<span class="tex">G=\mathrm{SO}_{2n+1}(\mathbb C)</span>)</a></div>
+<p>Take a basis <span class="tex">e_1,\ldots,e_n,e_0,f_1,\ldots,f_n</span> of <span class="tex">V=\mathbb C^{2n+1},</span> with a standard nondegenerate symmetric bilinear form satisfying</p>
+<div class="display"><span class="tex">\langle e_i,f_j\rangle=\delta_{ij},
+\qquad
+\langle e_0,e_0\rangle=1,</span></div>
+<p>and all other pairings between basis vectors equal to <span class="tex">0</span>.</p>
+<p>Take the maximal torus</p>
+<div class="display"><span class="tex">T=
+\left\{
+\operatorname{diag}
+(t_1,\ldots,t_n,1,
+t_1^{-1},\ldots,t_n^{-1})
+:
+t_i\in\mathbb C^\times
+\right\}.</span></div>
+<p>Then <span class="tex">t e_i=t_i e_i, \qquad t f_i=t_i^{-1}f_i, \qquad t e_0=e_0.</span> Hence the weights are</p>
+<div class="display"><span class="tex">\boxed{
+\varepsilon_1,-\varepsilon_1,\ldots,
+\varepsilon_n,-\varepsilon_n,0.
+}</span></div>
+<p>In particular,</p>
+<div class="display"><span class="tex">V
+=
+\left(
+\bigoplus_{i=1}^n
+\mathbb C e_i
+\right)
+\oplus
+\mathbb C e_0
+\oplus
+\left(
+\bigoplus_{i=1}^n
+\mathbb C f_i
+\right).</span></div>
+<p>The weight <span class="tex">0</span> occurs because <span class="tex">e_0</span> is fixed by the whole torus.</p>
+<p>Therefore the Weyl group can permute the <span class="tex">n</span> pairs <span class="tex">\{\varepsilon_i,-\varepsilon_i\}</span> and can independently change the signs. Thus</p>
+<div class="display"><span class="tex">\boxed{
+W(\mathrm{SO}_{2n+1},T)
+\cong
+(\mathbb Z/2\mathbb Z)^n\rtimes S_n.
+}</span></div>
+</div>
+<div class="statement eg" id="result-7-8"><div class="label"><a href="#result-7-8">Example 7.8 (<span class="tex">G=\mathrm{SO}_{2n}(\mathbb C)</span>)</a></div>
+<p>Now take</p>
+<div class="display"><span class="tex">V=\mathbb C^{2n}
+=
+\bigoplus_{i=1}^n
+(\mathbb C e_i\oplus\mathbb C f_i)</span></div>
+<p>with the standard symmetric bilinear form <span class="tex">\langle e_i,f_j\rangle=\delta_{ij}.</span> Take</p>
+<div class="display"><span class="tex">T=
+\left\{
+\operatorname{diag}
+(t_1,\ldots,t_n,
+t_1^{-1},\ldots,t_n^{-1})
+:
+t_i\in\mathbb C^\times
+\right\}.</span></div>
+<p>Again, <span class="tex">t e_i=t_i e_i, \qquad t f_i=t_i^{-1}f_i.</span> Hence the weights are</p>
+<div class="display"><span class="tex">\boxed{
+\pm\varepsilon_1,\ldots,\pm\varepsilon_n.
+}</span></div>
+<p>Thus, at the level of signed permutations, one might expect <span class="tex">(\mathbb Z/2\mathbb Z)^n\rtimes S_n.</span> However, there is an additional condition coming from <span class="tex">g\in\mathrm{SO}_{2n}(\mathbb C),</span> namely <span class="tex">\det(g)=1.</span> Changing <span class="tex">e_i\longleftrightarrow f_i</span> for one <span class="tex">i</span> contributes determinant <span class="tex">-1</span>. Hence an element of the normalizer can change an even number of signs.</p>
+<p>Therefore</p>
+<div class="display"><span class="tex">\boxed{
+W(\mathrm{SO}_{2n},T)
+\cong
+\left\{
+(\varepsilon_1,\ldots,\varepsilon_n)
+\in(\mathbb Z/2\mathbb Z)^n:
+\prod_{i=1}^n\varepsilon_i=1
+\right\}
+\rtimes S_n.
+}</span></div>
+<p>Equivalently,</p>
+<div class="display"><span class="tex">\boxed{
+W(\mathrm{SO}_{2n},T)
+\cong
+(\mathbb Z/2\mathbb Z)^{n-1}\rtimes S_n.
+}</span></div>
+</div>
+<h3 id="s-7-3"><span class="number">7.3</span> <a href="#s-7-3">Weyl groups for classical groups</a></h3>
+<p>Recall that <span class="tex">N_G(T) = \{g\in G:gTg^{-1}=T\}, \qquad W(G,T)=N_G(T)/T.</span> The basic idea is the following: if <span class="tex">V=\bigoplus_{\lambda}V_\lambda</span> is the weight-space decomposition of a representation of <span class="tex">G</span>, then every <span class="tex">g\in N_G(T)</span> permutes the weight spaces.</p>
+<p>Indeed, if <span class="tex">v\in V_\lambda,</span> then for <span class="tex">t\in T</span>, <span class="tex">t(gv) = g(g^{-1}tg)v = \lambda(g^{-1}tg)\,gv.</span> Hence <span class="tex">gv\in V_{g\lambda},</span> where <span class="tex">(g\lambda)(t) = \lambda(g^{-1}tg).</span> Thus <span class="tex">g\in N_G(T)</span> induces a permutation of the weights.</p>
+<p>We now apply this to the classical groups.</p>
+<h4 id="topic-7-3"><a href="#topic-7-3">The case <span class="tex">G=\mathrm{SL}_n(\mathbb C)</span></a></h4>
+<p>Take</p>
+<div class="display"><span class="tex">T=
+\left\{
+\operatorname{diag}(t_1,\ldots,t_n):
+t_i\in\mathbb C^\times,\quad
+t_1\cdots t_n=1
+\right\}.</span></div>
+<p>The weight spaces of the standard representation <span class="tex">V=\mathbb C^n</span> are <span class="tex">V_{\varepsilon_i}=\mathbb C e_i.</span> If <span class="tex">g\in N_G(T),</span> then <span class="tex">g</span> must permute these one-dimensional weight spaces. Hence <span class="tex">g(e_i)=c_i e_{\sigma(i)}</span> for some <span class="tex">\sigma\in S_n, \qquad c_i\in\mathbb C^\times.</span> Thus <span class="tex">g</span> is a monomial matrix. Modulo <span class="tex">T</span>, only the permutation <span class="tex">\sigma</span> remains.</p>
+<p>Conversely, every permutation matrix belonging to <span class="tex">\mathrm{SL}_n(\mathbb C)</span>, after multiplying by a suitable diagonal matrix in <span class="tex">T</span>, gives such an element of the normalizer.</p>
+<p>Therefore</p>
+<div class="display"><span class="tex">\boxed{
+N_{\mathrm{SL}_n}(T)/T\cong S_n.
+}</span></div>
+<p>Hence</p>
+<div class="display"><span class="tex">\boxed{
+W(\mathrm{SL}_n,T)\cong S_n.
+}</span></div>
+<h4 id="topic-7-4"><a href="#topic-7-4">The case <span class="tex">G=\mathrm{Sp}_{2n}(\mathbb C)</span></a></h4>
+<p>Let</p>
+<div class="display"><span class="tex">V=\mathbb C^{2n}
+=
+\bigoplus_{i=1}^n
+(\mathbb C e_i\oplus\mathbb C f_i)</span></div>
+<p>with symplectic form</p>
+<div class="display"><span class="tex">\omega(e_i,f_j)=\delta_{ij},
+\qquad
+\omega(e_i,e_j)=\omega(f_i,f_j)=0.</span></div>
+<p>Take</p>
+<div class="display"><span class="tex">T=
+\left\{
+\operatorname{diag}
+(t_1,\ldots,t_n,
+t_1^{-1},\ldots,t_n^{-1})
+:
+t_i\in\mathbb C^\times
+\right\}.</span></div>
+<p>The weights of <span class="tex">V</span> are <span class="tex">\pm\varepsilon_1,\ldots,\pm\varepsilon_n,</span> with</p>
+<div class="display"><span class="tex">V_{\varepsilon_i}=\mathbb C e_i,
+\qquad
+V_{-\varepsilon_i}=\mathbb C f_i.</span></div>
+<p>Let <span class="tex">g\in N_G(T).</span> Since <span class="tex">g</span> permutes weight spaces, for every <span class="tex">i</span>, <span class="tex">g(\mathbb C e_i)</span> must be one of</p>
+<div class="display"><span class="tex">\mathbb C e_j,\quad
+\mathbb C f_j.</span></div>
+<p>Thus there exist <span class="tex">\sigma\in S_n</span> and signs <span class="tex">\delta_i\in\{\pm1\}</span> such that</p>
+<div class="display"><span class="tex">g(\mathbb C e_i)
+=
+\begin{cases}
+\mathbb C e_{\sigma(i)},&amp;\delta_i=1,\\
+\mathbb C f_{\sigma(i)},&amp;\delta_i=-1.
+\end{cases}</span></div>
+<p>Equivalently, on the level of weights, <span class="tex">g(\varepsilon_i) = \delta_i\varepsilon_{\sigma(i)}.</span> We now use the fact that <span class="tex">g</span> preserves the symplectic form.</p>
+<p>The only weight spaces which pair nontrivially under <span class="tex">\omega</span> are</p>
+<div class="display"><span class="tex">\mathbb C e_i
+\quad\text{and}\quad
+\mathbb C f_i.</span></div>
+<p>Indeed, <span class="tex">\omega(e_i,f_j)=\delta_{ij}.</span> Therefore, if <span class="tex">g(\mathbb C e_i)=\mathbb C e_{\sigma(i)},</span> then necessarily <span class="tex">g(\mathbb C f_i)=\mathbb C f_{\sigma(i)}.</span> On the other hand, if <span class="tex">g(\mathbb C e_i)=\mathbb C f_{\sigma(i)},</span> then necessarily <span class="tex">g(\mathbb C f_i)=\mathbb C e_{\sigma(i)}.</span> Thus <span class="tex">g</span> acts on the pairs <span class="tex">\{\mathbb C e_i,\mathbb C f_i\}</span> by an arbitrary permutation and may independently interchange the two members of each pair.</p>
+<p>Hence we obtain a homomorphism <span class="tex">N_G(T)\longrightarrow (\mathbb Z/2\mathbb Z)^n\rtimes S_n.</span> Its kernel consists precisely of those elements which preserve every weight space.</p>
+<p>If <span class="tex">g</span> preserves every weight space, then <span class="tex">g(e_i)=c_i e_i, \qquad g(f_i)=d_i f_i.</span> Since <span class="tex">g</span> preserves the symplectic form, <span class="tex">1 = \omega(e_i,f_i) = \omega(g e_i,g f_i) = c_i d_i.</span> Thus <span class="tex">d_i=c_i^{-1},</span> and therefore</p>
+<div class="display"><span class="tex">g=
+\operatorname{diag}
+(c_1,\ldots,c_n,
+c_1^{-1},\ldots,c_n^{-1})
+\in T.</span></div>
+<p>Hence the kernel is exactly <span class="tex">T</span>.</p>
+<p>Conversely, all signed permutations are realized by elements of <span class="tex">\mathrm{Sp}_{2n}(\mathbb C)</span>. The permutation</p>
+<div class="display"><span class="tex">e_i\longmapsto e_{\sigma(i)},
+\qquad
+f_i\longmapsto f_{\sigma(i)}</span></div>
+<p>is symplectic, and the interchange <span class="tex">e_i\longleftrightarrow f_i</span> can be realized by a suitable symplectic transformation on the two-dimensional space <span class="tex">\mathbb C e_i\oplus\mathbb C f_i.</span> Therefore</p>
+<div class="display"><span class="tex">\boxed{
+W(\mathrm{Sp}_{2n},T)
+\cong
+(\mathbb Z/2\mathbb Z)^n\rtimes S_n.
+}</span></div>
+<p>This is the group of all signed permutations of <span class="tex">\{\varepsilon_1,\ldots,\varepsilon_n\}.</span></p>
+<h4 id="topic-7-5"><a href="#topic-7-5">The case <span class="tex">G=\mathrm{SO}_{2n+1}(\mathbb C)</span></a></h4>
+<p>Take</p>
+<div class="display"><span class="tex">V=
+\bigoplus_{i=1}^n
+(\mathbb C e_i\oplus\mathbb C f_i)
+\oplus\mathbb C e_0</span></div>
+<p>and</p>
+<div class="display"><span class="tex">T=
+\left\{
+\operatorname{diag}
+(t_1,\ldots,t_n,1,
+t_1^{-1},\ldots,t_n^{-1})
+\right\}.</span></div>
+<p>The weights are</p>
+<div class="display"><span class="tex">\varepsilon_1,\ldots,\varepsilon_n,
+0,
+-\varepsilon_1,\ldots,-\varepsilon_n,</span></div>
+<p>with</p>
+<div class="display"><span class="tex">V_{\varepsilon_i}=\mathbb C e_i,
+\qquad
+V_{-\varepsilon_i}=\mathbb C f_i,
+\qquad
+V_0=\mathbb C e_0.</span></div>
+<p>Let <span class="tex">g\in N_G(T).</span> Since <span class="tex">0</span> is the unique zero weight, <span class="tex">g(\mathbb C e_0)=\mathbb C e_0.</span> The remaining weight spaces occur in pairs <span class="tex">\{\mathbb C e_i,\mathbb C f_i\}.</span> Since <span class="tex">g</span> preserves the symmetric bilinear form, the same argument as for <span class="tex">\mathrm{Sp}_{2n}</span> shows that <span class="tex">g</span> may</p>
+<ol>
+<li>
+<p>permute the pairs</p>
+<div class="display"><span class="tex">\{\mathbb C e_i,\mathbb C f_i\};</span></div>
+</li><li>
+<p>independently interchange</p>
+<div class="display"><span class="tex">\mathbb C e_i
+    \quad\text{and}\quad
+    \mathbb C f_i.</span></div>
+</li></ol>
+<p>Thus we again obtain <span class="tex">(\mathbb Z/2\mathbb Z)^n\rtimes S_n.</span> The kernel of the induced action on the weights is <span class="tex">T</span>, and every signed permutation is realized by an element of <span class="tex">\mathrm{SO}_{2n+1}(\mathbb C)</span>.</p>
+<p>Hence</p>
+<div class="display"><span class="tex">\boxed{
+W(\mathrm{SO}_{2n+1},T)
+\cong
+(\mathbb Z/2\mathbb Z)^n\rtimes S_n.
+}</span></div>
+<h4 id="topic-7-6"><a href="#topic-7-6">The case <span class="tex">G=\mathrm{SO}_{2n}(\mathbb C)</span></a></h4>
+<p>Now take <span class="tex">V= \bigoplus_{i=1}^n (\mathbb C e_i\oplus\mathbb C f_i)</span> and</p>
+<div class="display"><span class="tex">T=
+\left\{
+\operatorname{diag}
+(t_1,\ldots,t_n,
+t_1^{-1},\ldots,t_n^{-1})
+\right\}.</span></div>
+<p>Again the weights are <span class="tex">\pm\varepsilon_1,\ldots,\pm\varepsilon_n.</span> Thus every <span class="tex">g\in N_G(T)</span> induces a signed permutation</p>
+<div class="display"><span class="tex">\varepsilon_i
+\longmapsto
+\delta_i\varepsilon_{\sigma(i)},
+\qquad
+\delta_i\in\{\pm1\}.</span></div>
+<p>The only difference from the symplectic case is the determinant condition.</p>
+<p>A permutation of the <span class="tex">n</span> pairs <span class="tex">(e_i,f_i)</span> has determinant <span class="tex">1</span>, because the permutation occurs simultaneously on the <span class="tex">e_i</span>'s and on the <span class="tex">f_i</span>'s.</p>
+<p>However, interchanging <span class="tex">e_i\longleftrightarrow f_i</span> has determinant <span class="tex">-1.</span> Therefore, since</p>
+<div class="display"><span class="tex">g\in\mathrm{SO}_{2n},
+\qquad
+\det(g)=1,</span></div>
+<p>the number of sign changes must be even.</p>
+<p>Equivalently, <span class="tex">\delta_1\cdots\delta_n=1.</span> Hence the possible signed permutations form the subgroup</p>
+<div class="display"><span class="tex">\left\{
+(\delta_1,\ldots,\delta_n)\in
+(\mathbb Z/2\mathbb Z)^n:
+\delta_1\cdots\delta_n=1
+\right\}
+\rtimes S_n.</span></div>
+<p>As before, the kernel of the action on the weight spaces is precisely <span class="tex">T</span>. Therefore</p>
+<div class="display"><span class="tex">\boxed{
+W(\mathrm{SO}_{2n},T)
+\cong
+\left\{
+(\delta_1,\ldots,\delta_n)\in
+(\mathbb Z/2\mathbb Z)^n:
+\prod_i\delta_i=1
+\right\}
+\rtimes S_n.
+}</span></div>
+<p>Since the condition</p>
+<div class="display"><span class="tex">\prod_i\delta_i=1</span></div>
+<p>imposes one relation, this group is isomorphic to</p>
+<div class="display"><span class="tex">\boxed{
+(\mathbb Z/2\mathbb Z)^{n-1}\rtimes S_n.
+}</span></div>
+<div class="statement rmk" id="result-7-9"><div class="label"><a href="#result-7-9">Remark 7.9</a></div>
+<p>Thus the Weyl groups of the classical groups are obtained directly by looking at what a normalizing element can do to the weight spaces:</p>
+<div class="display"><span class="tex">\begin{array}{c|c}
+G &amp; W(G,T)\\
+\hline
+\mathrm{SL}_n
+&amp;
+S_n
+\\[2mm]
+\mathrm{Sp}_{2n}
+&amp;
+(\mathbb Z/2\mathbb Z)^n\rtimes S_n
+\\[2mm]
+\mathrm{SO}_{2n+1}
+&amp;
+(\mathbb Z/2\mathbb Z)^n\rtimes S_n
+\\[2mm]
+\mathrm{SO}_{2n}
+&amp;
+(\mathbb Z/2\mathbb Z)^{n-1}\rtimes S_n.
+\end{array}</span></div>
+<p>In other words, the first three cases allow arbitrary signed permutations, whereas for <span class="tex">\mathrm{SO}_{2n}</span> only signed permutations with an even number of sign changes are allowed.</p>
+</div>
+</section>
+<section class="chapter" id="s-8">
+<h2><span class="kicker">Section 8</span><a href="#s-8">Bruhat decomposition, Cartan decomposition and Iwasawa decomposition</a></h2>
+<h3 id="s-8-1"><span class="number">8.1</span> <a href="#s-8-1">Bruhat decomposition</a></h3>
+<p>Let <span class="tex">G</span> be a connected reductive group over <span class="tex">\mathbb C</span>(e.g. classical groups over <span class="tex">\BBC</span>). Fix a maximal torus <span class="tex">T\subset G</span> and a Borel subgroup <span class="tex">B\supset T</span>. Here, one may view <span class="tex">T</span> as the group of diagonal matrices, and view <span class="tex">B</span> as the group of upper triangular matrices.</p>
+<p>The Bruhat decomposition states that</p>
+<div class="display"><span class="tex">\boxed{
+G=\bigsqcup_{w\in W}BwB,
+}</span></div>
+<p>where <span class="tex">W=N_G(T)/T</span> is the Weyl group.</p>
+<p>Thus the double cosets <span class="tex">B\backslash G/B</span> are naturally parametrized by the Weyl group:</p>
+<div class="display"><span class="tex">\boxed{
+B\backslash G/B\cong W.
+}</span></div>
+<p>For example, when <span class="tex">G=\rmGL_n(\mathbb C),</span> we may take</p>
+<div class="display"><span class="tex">T=
+\left\{
+\diag(t_1,\ldots,t_n):t_i\in\mathbb C^\times
+\right\}</span></div>
+<p>and</p>
+<div class="display"><span class="tex">B=
+\left\{
+\text{invertible upper triangular matrices}
+\right\}.</span></div>
+<p>In this case <span class="tex">W\cong S_n,</span> and therefore</p>
+<div class="display"><span class="tex">\boxed{
+\rmGL_n(\mathbb C)
+=
+\bigsqcup_{\sigma\in S_n}
+B(\mathbb C)P_\sigma B(\mathbb C),
+}</span></div>
+<p>where <span class="tex">P_\sigma</span> denotes the permutation matrix associated with <span class="tex">\sigma</span>.</p>
+<div class="statement rmk" id="result-8-1"><div class="label"><a href="#result-8-1">Remark 8.1</a></div>
+<p>The important point is that Bruhat decomposition is a decomposition into <em>double cosets</em>, not ordinary left or right cosets. The statement says that every <span class="tex">g\in G</span> can be written as</p>
+<div class="display"><span class="tex">g=b_1wb_2,
+\qquad
+b_1,b_2\in B,\quad w\in W.</span></div>
+<p>Moreover, the element <span class="tex">w\in W</span> is uniquely determined by <span class="tex">g</span>.</p>
+</div>
+<h4 id="topic-8-7"><a href="#topic-8-7">The case of <span class="tex">\rmGL_n</span></a></h4>
+<p>We now give a direct proof using Gaussian elimination.</p>
+<p>Let <span class="tex">V=\mathbb C^n</span> with the standard basis <span class="tex">e_1,\ldots,e_n.</span> We define a complete flag of <span class="tex">V</span> as</p>
+<div class="display"><span class="tex">\begin{aligned}
+  F':
+\qquad
+0=W_0\subset W_1\subset\cdots\subset W_n=V,
+\end{aligned}</span></div>
+<p>with <span class="tex">\dim_\BBC W_i=i</span>. Let <span class="tex">X</span> be the set of complete flags in <span class="tex">V</span>.</p>
+<p>We define the action of <span class="tex">G</span> on <span class="tex">X</span> as follows: for <span class="tex">g\in G</span> and <span class="tex">F'</span> as above, we send <span class="tex">W_i</span> to <span class="tex">g(W_i)</span>. It's easy to check that this action is transitive.</p>
+<p>Consider the standard complete flag <span class="tex">F: \qquad 0=V_0\subset V_1\subset\cdots\subset V_n=V,</span> where <span class="tex">V_i=\langle e_1,\ldots,e_i\rangle.</span> The upper triangular subgroup <span class="tex">B</span> is precisely the stabilizer of this flag:</p>
+<div class="display"><span class="tex">\boxed{
+B=\operatorname{Stab}_{\rmGL_n}(F).
+}</span></div>
+<p>Indeed, if <span class="tex">b</span> is upper triangular, then <span class="tex">b(V_i)\subset V_i</span> for every <span class="tex">i</span>, and since <span class="tex">b</span> is invertible, <span class="tex">b(V_i)=V_i.</span> Conversely, if <span class="tex">g</span> preserves every <span class="tex">V_i</span>, then <span class="tex">ge_i\in V_i = \langle e_1,\ldots,e_i\rangle,</span> so the matrix of <span class="tex">g</span> in the standard basis is upper triangular.</p>
+<p>Thus</p>
+<div class="display"><span class="tex">\boxed{
+\rmGL_n/B
+\cong
+\{\text{complete flags in }\mathbb C^n\}.
+}</span></div>
+<h4 id="topic-8-8"><a href="#topic-8-8">Relative position of two flags</a></h4>
+<p>Let <span class="tex">g\in\rmGL_n(\mathbb C).</span> The flag <span class="tex">gF</span> is</p>
+<div class="display"><span class="tex">gF:
+\qquad
+0\subset gV_1\subset\cdots\subset gV_n=\mathbb C^n.</span></div>
+<p>To determine the relative position of <span class="tex">F</span> and <span class="tex">gF</span>, consider the integers <span class="tex">r_{ij}(g) = \dim(V_i\cap gV_j), \qquad 1\leq i,j\leq n.</span> These integers form the <em>rank matrix</em> of <span class="tex">g</span>.</p>
+<p>If <span class="tex">g=(g_{ab})_{1\leq a,b\leq n},</span> then <span class="tex">V_i\cap gV_j</span> can be computed from the upper-left submatrices of <span class="tex">g</span>.</p>
+<p>More precisely,</p>
+<div class="display"><span class="tex">\boxed{
+r_{ij}(g)
+=
+\operatorname{rank}
+\left(
+g_{ab}
+\right)_{
+1\leq a\leq i,\,
+1\leq b\leq j
+}.
+}</span></div>
+<p>Indeed, <span class="tex">gV_j</span> is spanned by the first <span class="tex">j</span> columns of <span class="tex">g</span>, and intersecting with <span class="tex">V_i</span> amounts to keeping only the first <span class="tex">i</span> coordinates.</p>
+<h4 id="topic-8-9"><a href="#topic-8-9">The rank matrix is invariant under <span class="tex">B</span> on both sides</a></h4>
+<p>Let <span class="tex">b_1,b_2\in B.</span> We claim that</p>
+<div class="display"><span class="tex">\boxed{
+r_{ij}(b_1gb_2)=r_{ij}(g).
+}</span></div>
+<p>For the right action, since <span class="tex">b_2</span> preserves every <span class="tex">V_j</span>, <span class="tex">b_2V_j=V_j.</span> Hence <span class="tex">gb_2V_j=gV_j,</span> and therefore <span class="tex">r_{ij}(gb_2) = \dim(V_i\cap gV_j) = r_{ij}(g).</span> For the left action, since <span class="tex">b_1</span> preserves every <span class="tex">V_i</span>, <span class="tex">b_1V_i=V_i.</span> Therefore</p>
+<div class="display"><span class="tex">\begin{aligned}
+r_{ij}(b_1g)
+&amp;=
+\dim(V_i\cap b_1gV_j)\\
+&amp;=
+\dim(b_1V_i\cap b_1gV_j)\\
+&amp;=
+\dim(V_i\cap gV_j)\\
+&amp;=
+r_{ij}(g).
+\end{aligned}</span></div>
+<p>Thus</p>
+<div class="display"><span class="tex">\boxed{
+r_{ij}(b_1gb_2)=r_{ij}(g).
+}</span></div>
+<p>Therefore the rank matrix is an invariant of the double coset <span class="tex">BgB.</span></p>
+<h4 id="topic-8-10"><a href="#topic-8-10">Rank matrix of a permutation matrix</a></h4>
+<p>Let <span class="tex">\sigma\in S_n</span> and let <span class="tex">P_\sigma</span> be its permutation matrix, with convention <span class="tex">P_\sigma e_j=e_{\sigma(j)}.</span> Then</p>
+<div class="display"><span class="tex">P_\sigma V_j
+=
+\langle
+e_{\sigma(1)},\ldots,e_{\sigma(j)}
+\rangle.</span></div>
+<p>Hence <span class="tex">V_i\cap P_\sigma V_j</span> is spanned precisely by those <span class="tex">e_{\sigma(a)}</span> for which <span class="tex">a\leq j, \qquad \sigma(a)\leq i.</span> Therefore</p>
+<div class="display"><span class="tex">\boxed{
+r_{ij}(P_\sigma)
+=
+\#\{a\leq j:\sigma(a)\leq i\}.
+}</span></div>
+<p>Equivalently, <span class="tex">r_{ij}(P_\sigma) = \#\{a\leq i:\sigma^{-1}(a)\leq j\}.</span> In terms of the matrix itself,</p>
+<div class="display"><span class="tex">r_{ij}(P_\sigma)
+=
+\operatorname{rank}
+\left(
+(P_\sigma)_{ab}
+\right)_{
+1\leq a\leq i,\,
+1\leq b\leq j}.</span></div>
+<div class="statement rmk" id="result-8-2"><div class="label"><a href="#result-8-2">Remark 8.2</a></div>
+<p>The rank matrix determines the permutation.</p>
+<p>Indeed, define <span class="tex">\Delta_{ij}(r) = r_{ij}-r_{i-1,j}-r_{i,j-1}+r_{i-1,j-1},</span> where <span class="tex">r_{0j}=r_{i0}=0.</span> For <span class="tex">r_{ij}=r_{ij}(P_\sigma)</span>, we have</p>
+<div class="display"><span class="tex">\boxed{
+\Delta_{ij}(r)=
+\begin{cases}
+1,&amp;\sigma(j)=i,\\
+0,&amp;\text{otherwise}.
+\end{cases}
+}</span></div>
+<p>Thus the positions of the <span class="tex">1</span>'s in the permutation matrix are completely determined by the rank matrix.</p>
+</div>
+<h4 id="topic-8-11"><a href="#topic-8-11">Existence of the Bruhat decomposition for <span class="tex">\rmGL_n</span></a></h4>
+<p>We now prove that every <span class="tex">g\in\rmGL_n(\mathbb C)</span> belongs to some <span class="tex">BP_\sigma B.</span> Consider the matrix <span class="tex">g=(g_{ij}).</span> Left multiplication by an element of <span class="tex">B</span> performs Gaussian elimination using operations of the form</p>
+<ol>
+<li>
+<p>adding a multiple of one row to another row, subject to preserving the upper triangular form;</p>
+</li><li>
+<p>multiplying a row by a nonzero scalar.</p>
+</li></ol>
+<p>Similarly, right multiplication by an element of <span class="tex">B</span> performs the corresponding column operations.</p>
+<p>Applying Gaussian elimination from both sides, one can transform <span class="tex">g</span> into a permutation matrix:</p>
+<div class="display"><span class="tex">\boxed{
+b_1gb_2=P_\sigma
+}</span></div>
+<p>for some <span class="tex">b_1,b_2\in B, \qquad \sigma\in S_n.</span> Equivalently, <span class="tex">g=b_1^{-1}P_\sigma b_2^{-1}\in BP_\sigma B.</span> Hence <span class="tex">\rmGL_n(\mathbb C) = \bigcup_{\sigma\in S_n}BP_\sigma B.</span></p>
+<h4 id="topic-8-12"><a href="#topic-8-12">Uniqueness</a></h4>
+<p>Suppose <span class="tex">g\in BP_\sigma B\cap BP_\tau B.</span> Since the rank matrix is invariant under left and right multiplication by <span class="tex">B</span>, <span class="tex">r_{ij}(g) = r_{ij}(P_\sigma) = r_{ij}(P_\tau)</span> for every <span class="tex">i,j</span>.</p>
+<p>But the rank matrix determines the permutation. Hence <span class="tex">\sigma=\tau.</span> Therefore the union is disjoint:</p>
+<div class="display"><span class="tex">\boxed{
+\rmGL_n(\mathbb C)
+=
+\bigsqcup_{\sigma\in S_n}
+BP_\sigma B.
+}</span></div>
+<p>This proves the Bruhat decomposition for <span class="tex">\rmGL_n</span>.</p>
+<h3 id="topic-8-13"><a href="#topic-8-13">Geometric interpretation</a></h3>
+<p>The quotient <span class="tex">G/B</span> parametrizes complete flags.</p>
+<p>For <span class="tex">G=\rmGL_n,</span> we have</p>
+<div class="display"><span class="tex">\rmGL_n/B
+\cong
+\{\text{complete flags in }\mathbb C^n\}.</span></div>
+<p>The group <span class="tex">G</span> acts on <span class="tex">G/B</span> by <span class="tex">g\cdot(hB)=ghB.</span> Fix the standard flag <span class="tex">F</span> corresponding to <span class="tex">B</span>. Then <span class="tex">gF</span> is another complete flag.</p>
+<p>The double coset <span class="tex">BgB</span> depends only on the relative position of <span class="tex">F</span> and <span class="tex">gF</span>.</p>
+<p>Thus the Bruhat decomposition says:</p>
+<div class="display"><span class="tex">\boxed{
+\text{relative positions of two complete flags}
+\quad\longleftrightarrow\quad
+W.
+}</span></div>
+<p>More explicitly, <span class="tex">G/B = \bigsqcup_{w\in W} BwB/B.</span> Since <span class="tex">BwB/B\cong BwB/B,</span> the subsets <span class="tex">C_w:=BwB/B</span> are called the <em>Bruhat cells</em> or <em>Schubert cells</em>.</p>
+<p>Moreover,</p>
+<div class="display"><span class="tex">\boxed{
+G/B=\bigsqcup_{w\in W}C_w.
+}</span></div>
+<div class="statement rmk" id="result-8-3"><div class="label"><a href="#result-8-3">Remark 8.3</a></div>
+<p>There are two closely related decompositions:</p>
+<div class="display"><span class="tex">G=\bigsqcup_{w\in W}BwB</span></div>
+<p>and <span class="tex">G/B=\bigsqcup_{w\in W}BwB/B.</span> The first is a decomposition of the group into double cosets, while the second is a decomposition of the flag variety into <span class="tex">B</span>-orbits.</p>
+</div>
+<h3 id="topic-8-14"><a href="#topic-8-14">Example: <span class="tex">G=\rmGL_2(\mathbb C)</span></a></h3>
+<p>Let</p>
+<div class="display"><span class="tex">G=\rmGL_2(\mathbb C),
+\qquad
+B=
+\left\{
+\begin{pmatrix}
+a&amp;b\\
+0&amp;d
+\end{pmatrix}
+:
+ad\neq0
+\right\}.</span></div>
+<p>The Weyl group is <span class="tex">W=S_2=\{1,s\},</span> where</p>
+<div class="display"><span class="tex">s=
+\begin{pmatrix}
+0&amp;1\\
+1&amp;0
+\end{pmatrix}.</span></div>
+<p>Therefore</p>
+<div class="display"><span class="tex">\boxed{
+\rmGL_2(\mathbb C)
+=
+B\sqcup BsB.
+}</span></div>
+<p>The flag variety is <span class="tex">\rmGL_2/B\cong\mathbb P^1.</span> Indeed, a complete flag in <span class="tex">\mathbb C^2</span> is simply a line <span class="tex">L\subset\mathbb C^2.</span> The group <span class="tex">\rmGL_2</span> acts on <span class="tex">\mathbb P^1</span> by</p>
+<div class="display"><span class="tex">\begin{pmatrix}
+a&amp;b\\
+c&amp;d
+\end{pmatrix}
+\cdot [x:y]
+=
+[ax+by:cx+dy].</span></div>
+<p>In the affine coordinate <span class="tex">z=[z:1],</span> this becomes</p>
+<div class="display"><span class="tex">z\longmapsto
+\frac{az+b}{cz+d}.</span></div>
+<p>Thus the action of <span class="tex">\rmGL_2</span> on <span class="tex">\rmGL_2/B\cong\mathbb P^1</span> is the usual Möbius transformation.</p>
+<h4 id="topic-8-15"><a href="#topic-8-15">What is the subgroup <span class="tex">B</span> geometrically?</a></h4>
+<p>The standard flag is <span class="tex">F_0: \qquad 0\subset\mathbb C e_1\subset\mathbb C^2.</span> Therefore <span class="tex">B=\operatorname{Stab}_{\rmGL_2}(F_0).</span> Under <span class="tex">\rmGL_2/B\cong\mathbb P^1,</span> the subgroup <span class="tex">B</span> is exactly the stabilizer of the point <span class="tex">[1:0]\in\mathbb P^1.</span> Indeed, if</p>
+<div class="display"><span class="tex">g=
+\begin{pmatrix}
+a&amp;b\\
+c&amp;d
+\end{pmatrix},</span></div>
+<p>then <span class="tex">g[1:0]=[a:c].</span> Hence <span class="tex">g[1:0]=[1:0]</span> if and only if <span class="tex">c=0,</span> which is exactly the condition that <span class="tex">g</span> is upper triangular.</p>
+<p>Thus</p>
+<div class="display"><span class="tex">\boxed{
+B=\operatorname{Stab}_{\rmGL_2}([1:0]).
+}</span></div>
+<h4 id="topic-8-16"><a href="#topic-8-16">The two Bruhat cells</a></h4>
+<p>The nontrivial Weyl element</p>
+<div class="display"><span class="tex">s=
+\begin{pmatrix}
+0&amp;1\\
+1&amp;0
+\end{pmatrix}</span></div>
+<p>acts on <span class="tex">\mathbb P^1</span> by <span class="tex">[x:y]\longmapsto[y:x].</span> In particular, <span class="tex">s[1:0]=[0:1].</span> The two <span class="tex">B</span>-orbits are <span class="tex">\mathbb P^1 = \{[1:0]\} \sqcup \mathbb A^1.</span> More precisely, <span class="tex">B\cdot[1:0]=\{[1:0]\},</span> while</p>
+<div class="display"><span class="tex">B\cdot[0:1]
+=
+\mathbb P^1\setminus\{[1:0]\}
+\cong\mathbb A^1.</span></div>
+<p>Therefore</p>
+<div class="display"><span class="tex">\boxed{
+\mathbb P^1
+=
+\{[1:0]\}
+\sqcup
+B\cdot[0:1].
+}</span></div>
+<p>Equivalently,</p>
+<div class="display"><span class="tex">\boxed{
+\rmGL_2/B
+=
+B/B
+\sqcup
+BsB/B.
+}</span></div>
+<p>Thus the two Bruhat cells are <span class="tex">C_1=\{[1:0]\}, \qquad C_s=\mathbb A^1.</span> This is the simplest example of a Bruhat decomposition.</p>
+<h3 id="s-8-2"><span class="number">8.2</span> <a href="#s-8-2">Cartan decomposition</a></h3>
+<p>We now turn to the Cartan decomposition over a non-archimedean local field.</p>
+<p>Let <span class="tex">K</span> be a non-archimedean local field, with valuation <span class="tex">v:K^\times\longrightarrow \mathbb Z.</span> Let <span class="tex">\mathcal O=\{x\in K:v(x)\geq 0\}</span> be its ring of integers, let <span class="tex">\varpi\in\mathcal O</span> be a uniformizer, and let <span class="tex">k=\mathcal O/\varpi\mathcal O</span> be the residue field.</p>
+<p>For example, we may take</p>
+<div class="display"><span class="tex">K=\mathbb C((t)),\qquad
+\mathcal O=\mathbb C[[t]],\qquad
+\varpi=t.</span></div>
+<p>Let <span class="tex">G</span> be a connected reductive group over <span class="tex">K</span>. Fix a maximal split torus <span class="tex">T\subset G.</span> We write <span class="tex">X_*(T)=\Hom_{\mrm{alg}}(K^\times,T)</span> for the group of cocharacters of <span class="tex">T</span>.</p>
+<p>Thus a cocharacter <span class="tex">\lambda\in X_*(T)</span> is an algebraic homomorphism <span class="tex">\lambda:K^\times\longrightarrow T</span> sending <span class="tex">t</span> to <span class="tex">\diag(t^{\lambda_1},\ldots,t^{\lambda_r})</span>.</p>
+<p>Evaluating at the uniformizer gives an element <span class="tex">\lambda(\varpi)\in T(K).</span></p>
+<div class="statement df" id="result-8-4"><div class="label"><a href="#result-8-4">Definition 8.4</a></div>
+<p>Choose a system of positive roots</p>
+<div class="display"><span class="tex">\Phi^+\subset\Phi(G,T).</span></div>
+<p>A cocharacter</p>
+<div class="display"><span class="tex">\lambda\in X_*(T)</span></div>
+<p>is called <em>dominant</em> if</p>
+<div class="display"><span class="tex">\boxed{
+\langle \lambda,\alpha\rangle\geq 0
+\qquad
+\text{for every }\alpha\in\Phi^+.
+}</span></div>
+<p>We denote the set of dominant cocharacters by</p>
+<div class="display"><span class="tex">X_*(T)^+.</span></div>
+</div>
+<div class="statement rmk" id="result-8-5"><div class="label"><a href="#result-8-5">Remark 8.5</a></div>
+<p>The choice of positive roots is equivalent to the choice of a minimal parabolic subgroup (or, in the split case, a Borel subgroup). Thus “dominant” is not an intrinsic notion until such a choice is made.</p>
+<p>The Weyl group <span class="tex">W=N_G(T)/Z_G(T)</span> acts on <span class="tex">X_*(T)</span>, and every <span class="tex">W</span>-orbit contains a unique dominant cocharacter.</p>
+</div>
+<h4 id="topic-8-17"><a href="#topic-8-17">Cartan decomposition</a></h4>
+<p>Let <span class="tex">K_G=G(\mathcal O).</span> The Cartan decomposition states that</p>
+<div class="display"><span class="tex">\boxed{
+G(K)
+=
+\bigsqcup_{\lambda\in X_*(T)^+}
+G(\mathcal O)\lambda(\varpi)G(\mathcal O).
+}</span></div>
+<p>In other words,</p>
+<div class="display"><span class="tex">\boxed{
+G(\mathcal O)\backslash G(K)/G(\mathcal O)
+\cong
+X_*(T)^+.
+}</span></div>
+<p>Thus, in contrast with the Bruhat decomposition, where the double cosets are parametrized by the Weyl group, the double cosets in the Cartan decomposition are parametrized by dominant cocharacters.</p>
+<div class="statement rmk" id="result-8-6"><div class="label"><a href="#result-8-6">Remark 8.6</a></div>
+<p>The two decompositions have the same formal shape</p>
+<div class="display"><span class="tex">G=\bigsqcup_{\text{parameters}}K_1wK_2,</span></div>
+<p>but the groups and the parameters are different.</p>
+<p>For the Bruhat decomposition, <span class="tex">G(\mathbb C) = \bigsqcup_{w\in W}B(\mathbb C)wB(\mathbb C).</span> For the Cartan decomposition,</p>
+<div class="display"><span class="tex">G(K)
+=
+\bigsqcup_{\lambda\in X_*(T)^+}
+G(\mathcal O)\lambda(\varpi)G(\mathcal O).</span></div>
+</div>
+<h3 id="topic-8-18"><a href="#topic-8-18">The case <span class="tex">G=\rmGL_n</span></a></h3>
+<p>We now prove the Cartan decomposition explicitly for <span class="tex">G=\rmGL_n.</span> Take</p>
+<div class="display"><span class="tex">T=
+\left\{
+\diag(t_1,\ldots,t_n):t_i\in K^\times
+\right\}.</span></div>
+<p>A cocharacter of <span class="tex">T</span> is of the form</p>
+<div class="display"><span class="tex">\lambda=(\lambda_1,\ldots,\lambda_n),
+\qquad
+\lambda_i\in\mathbb Z,</span></div>
+<p>where <span class="tex">\lambda(z) = \diag(z^{\lambda_1},\ldots,z^{\lambda_n}).</span> Hence</p>
+<div class="display"><span class="tex">\lambda(\varpi)
+=
+\diag(\varpi^{\lambda_1},\ldots,\varpi^{\lambda_n}).</span></div>
+<p>For the standard choice of positive roots <span class="tex">\Phi^+ = \{e_i-e_j:i&lt;j\},</span> we have <span class="tex">\langle\lambda,e_i-e_j\rangle = \lambda_i-\lambda_j.</span> Therefore <span class="tex">\lambda</span> is dominant exactly when</p>
+<div class="display"><span class="tex">\boxed{
+\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_n.
+}</span></div>
+<p>Consequently the Cartan decomposition becomes</p>
+<div class="display"><span class="tex">\boxed{
+\rmGL_n(K)
+=
+\bigsqcup_{\lambda_1\geq\cdots\geq\lambda_n}
+\rmGL_n(\mathcal O)
+\diag(\varpi^{\lambda_1},\ldots,\varpi^{\lambda_n})
+\rmGL_n(\mathcal O).
+}</span></div>
+<h4 id="topic-8-19"><a href="#topic-8-19">The key algebraic input: Smith normal form</a></h4>
+<p>The proof is a direct consequence of the Smith normal form over the principal ideal domain <span class="tex">\mathcal O</span>.</p>
+<div class="statement rmk" id="result-8-7"><div class="label"><a href="#result-8-7">Remark 8.7</a></div>
+<p>Since <span class="tex">\mathcal O</span> is a discrete valuation ring, every ideal is of the form <span class="tex">(\varpi^m), \qquad m\geq0.</span> In particular <span class="tex">\mathcal O</span> is a PID, so Smith normal form applies.</p>
+</div>
+<p>Let <span class="tex">g\in\rmGL_n(K).</span> Since <span class="tex">g</span> has only finitely many entries, there exists an integer <span class="tex">N\gg0</span> such that <span class="tex">\varpi^N g\in M_n(\mathcal O).</span> Put <span class="tex">A=\varpi^N g.</span> Since <span class="tex">g</span> is invertible over <span class="tex">K</span>, <span class="tex">A</span> has full rank over <span class="tex">K</span>.</p>
+<p>By Smith normal form, there exist <span class="tex">u,v\in\rmGL_n(\mathcal O)</span> and integers <span class="tex">0\leq a_1\leq a_2\leq\cdots\leq a_n</span> such that</p>
+<div class="display"><span class="tex">\boxed{
+uAv=
+\diag(\varpi^{a_1},\ldots,\varpi^{a_n}).
+}</span></div>
+<p>Since <span class="tex">A=\varpi^N g,</span> we obtain</p>
+<div class="display"><span class="tex">u(\varpi^Ng)v
+=
+\diag(\varpi^{a_1},\ldots,\varpi^{a_n}).</span></div>
+<p>Hence</p>
+<div class="display"><span class="tex">ugv
+=
+\diag(\varpi^{a_1-N},\ldots,\varpi^{a_n-N}).</span></div>
+<p>Thus</p>
+<div class="display"><span class="tex">g
+=
+u^{-1}
+\diag(\varpi^{a_1-N},\ldots,\varpi^{a_n-N})
+v^{-1}.</span></div>
+<p>The problem is that <span class="tex">a_1-N\leq a_2-N\leq\cdots\leq a_n-N</span> is increasing, whereas our chosen dominant convention requires decreasing exponents.</p>
+<p>We therefore use a permutation matrix.</p>
+<p>Let <span class="tex">w_0\in S_n</span> be the permutation <span class="tex">w_0(i)=n+1-i.</span> We also denote by <span class="tex">w_0</span> the corresponding permutation matrix. Then</p>
+<div class="display"><span class="tex">w_0
+\operatorname{diag}
+(\varpi^{a_1},\ldots,\varpi^{a_n})
+w_0^{-1}
+=
+\operatorname{diag}
+(\varpi^{a_n},\ldots,\varpi^{a_1}).</span></div>
+<p>equals</p>
+<div class="display"><span class="tex">\diag(
+\varpi^{a_n-N},
+\varpi^{a_{n-1}-N},
+\ldots,
+\varpi^{a_1-N}
+).</span></div>
+<p>Define <span class="tex">\lambda_i=a_{n+1-i}-N.</span> Then <span class="tex">\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_n.</span> Hence <span class="tex">\lambda\in X_*(T)^+.</span> Since <span class="tex">w_0</span> is a permutation matrix, <span class="tex">w_0\in\rmGL_n(\mathcal O).</span> Therefore, after absorbing <span class="tex">w_0</span> into the two <span class="tex">\rmGL_n(\mathcal O)</span> factors, we obtain</p>
+<div class="display"><span class="tex">\boxed{
+g=
+k_1
+\diag(\varpi^{\lambda_1},\ldots,\varpi^{\lambda_n})
+k_2
+}</span></div>
+<p>for some <span class="tex">k_1,k_2\in\rmGL_n(\mathcal O)</span> and <span class="tex">\lambda_1\geq\cdots\geq\lambda_n.</span> Thus</p>
+<div class="display"><span class="tex">\boxed{
+\rmGL_n(K)
+=
+\bigcup_{\lambda\in X_*(T)^+}
+\rmGL_n(\mathcal O)
+\lambda(\varpi)
+\rmGL_n(\mathcal O).
+}</span></div>
+<p>It remains to prove that the union is disjoint.</p>
+<h4 id="topic-8-20"><a href="#topic-8-20">Uniqueness of the dominant cocharacter</a></h4>
+<p>Suppose that</p>
+<div class="display"><span class="tex">g\in
+\rmGL_n(\mathcal O)
+\diag(\varpi^{\lambda_1},\ldots,\varpi^{\lambda_n})
+\rmGL_n(\mathcal O)</span></div>
+<p>and also</p>
+<div class="display"><span class="tex">g\in
+\rmGL_n(\mathcal O)
+\diag(\varpi^{\mu_1},\ldots,\varpi^{\mu_n})
+\rmGL_n(\mathcal O),</span></div>
+<p>where</p>
+<div class="display"><span class="tex">\lambda_1\geq\cdots\geq\lambda_n,
+\qquad
+\mu_1\geq\cdots\geq\mu_n.</span></div>
+<p>We need to show <span class="tex">\lambda_i=\mu_i</span> for all <span class="tex">i</span>.</p>
+<p>The integers <span class="tex">a_1\leq\cdots\leq a_n</span> appearing in Smith normal form are uniquely determined by the matrix up to multiplication on the left and right by <span class="tex">\rmGL_n(\mathcal O)</span>.</p>
+<p>For <span class="tex">g= \diag(\varpi^{\lambda_1},\ldots,\varpi^{\lambda_n}),</span> the Smith exponents, after arranging them increasingly, are <span class="tex">\lambda_n\leq\lambda_{n-1} \leq\cdots\leq\lambda_1.</span> Thus the unordered collection <span class="tex">\{\lambda_1,\ldots,\lambda_n\}</span> is determined by the double coset <span class="tex">\rmGL_n(\mathcal O)g\rmGL_n(\mathcal O).</span> Since both <span class="tex">\lambda</span> and <span class="tex">\mu</span> are dominant, they are already arranged in decreasing order. Therefore</p>
+<div class="display"><span class="tex">\boxed{
+\lambda_i=\mu_i
+\qquad
+(1\leq i\leq n).
+}</span></div>
+<p>Hence the decomposition is disjoint:</p>
+<div class="display"><span class="tex">\boxed{
+\rmGL_n(K)
+=
+\bigsqcup_{\lambda_1\geq\cdots\geq\lambda_n}
+\rmGL_n(\mathcal O)
+\diag(\varpi^{\lambda_1},\ldots,\varpi^{\lambda_n})
+\rmGL_n(\mathcal O).
+}</span></div>
+<h3 id="topic-8-21"><a href="#topic-8-21">Lattice interpretation</a></h3>
+<p>There is another way to understand why the integers <span class="tex">\lambda_1,\ldots,\lambda_n</span> appear naturally.</p>
+<p>Let <span class="tex">L_0=\mathcal O^n</span> be the standard lattice in <span class="tex">K^n</span>.</p>
+<p>The subgroup <span class="tex">\rmGL_n(\mathcal O)</span> is exactly the stabilizer of <span class="tex">L_0</span>:</p>
+<div class="display"><span class="tex">\boxed{
+\rmGL_n(\mathcal O)
+=
+\operatorname{Stab}_{\rmGL_n(K)}(L_0).
+}</span></div>
+<p>Indeed,</p>
+<div class="display"><span class="tex">g\in\rmGL_n(\mathcal O)
+\quad\Longleftrightarrow\quad
+gL_0=L_0.</span></div>
+<p>Now let <span class="tex">g\in\rmGL_n(K).</span> The double coset <span class="tex">\rmGL_n(\mathcal O)g\rmGL_n(\mathcal O)</span> depends only on the relative position of the two lattices</p>
+<div class="display"><span class="tex">L_0
+\qquad\text{and}\qquad
+gL_0.</span></div>
+<p>For <span class="tex">g= \diag(\varpi^{\lambda_1},\ldots,\varpi^{\lambda_n}),</span> we have</p>
+<div class="display"><span class="tex">gL_0
+=
+\varpi^{\lambda_1}\mathcal O e_1
+\oplus\cdots\oplus
+\varpi^{\lambda_n}\mathcal O e_n.</span></div>
+<p>Thus the dominant integers <span class="tex">\lambda_1\geq\cdots\geq\lambda_n</span> measure the relative position of the two lattices.</p>
+<div class="statement rmk" id="result-8-8"><div class="label"><a href="#result-8-8">Remark 8.8</a></div>
+<p>This is the basic geometric idea behind the affine Grassmannian.</p>
+<p>The affine Grassmannian is <span class="tex">\operatorname{Gr}_G=G(K)/G(\mathcal O).</span> For <span class="tex">G=\rmGL_n</span>, it can be identified with the set of lattices <span class="tex">L\subset K^n</span> such that</p>
+<div class="display"><span class="tex">\varpi^N\mathcal O^n
+\subset L\subset
+\varpi^{-N}\mathcal O^n</span></div>
+<p>for some <span class="tex">N\gg0</span>.</p>
+<p>The Cartan decomposition says that the <span class="tex">G(\mathcal O)</span>-orbits on this space are parametrized by dominant cocharacters:</p>
+<div class="display"><span class="tex">\boxed{
+G(\mathcal O)\backslash\operatorname{Gr}_G
+\cong X_*(T)^+.
+}</span></div>
+</div>
+<h3 id="topic-8-22"><a href="#topic-8-22">Example: <span class="tex">\rmGL_2(K)</span></a></h3>
+<p>Let <span class="tex">g\in\rmGL_2(K).</span> The Cartan decomposition says that there exist unique integers <span class="tex">\lambda_1\geq\lambda_2</span> such that</p>
+<div class="display"><span class="tex">\boxed{
+g\in
+\rmGL_2(\mathcal O)
+\begin{pmatrix}
+\varpi^{\lambda_1}&amp;0\\
+0&amp;\varpi^{\lambda_2}
+\end{pmatrix}
+\rmGL_2(\mathcal O).
+}</span></div>
+<p>For example,</p>
+<div class="display"><span class="tex">g=
+\begin{pmatrix}
+\varpi^3&amp;0\\
+0&amp;\varpi
+\end{pmatrix}</span></div>
+<p>already has dominant exponents <span class="tex">(\lambda_1,\lambda_2)=(3,1).</span> Thus</p>
+<div class="display"><span class="tex">g\in
+\rmGL_2(\mathcal O)
+\begin{pmatrix}
+\varpi^3&amp;0\\
+0&amp;\varpi
+\end{pmatrix}
+\rmGL_2(\mathcal O).</span></div>
+<p>On the other hand,</p>
+<div class="display"><span class="tex">\begin{pmatrix}
+\varpi&amp;0\\
+0&amp;\varpi^3
+\end{pmatrix}</span></div>
+<p>lies in the same double coset, because the permutation matrix</p>
+<div class="display"><span class="tex">w=
+\begin{pmatrix}
+0&amp;1\\
+1&amp;0
+\end{pmatrix}
+\in\rmGL_2(\mathcal O)</span></div>
+<p>satisfies</p>
+<div class="display"><span class="tex">w
+\begin{pmatrix}
+\varpi&amp;0\\
+0&amp;\varpi^3
+\end{pmatrix}
+w^{-1}
+=
+\begin{pmatrix}
+\varpi^3&amp;0\\
+0&amp;\varpi
+\end{pmatrix}.</span></div>
+<p>Thus the Weyl group permutes the exponents, and choosing the dominant representative means arranging them in decreasing order.</p>
+<h3 id="topic-8-23"><a href="#topic-8-23">Comparison with Bruhat decomposition</a></h3>
+<p>It is useful to put the two decompositions side by side.</p>
+<div class="display"><span class="tex">\boxed{
+\begin{array}{c|c|c}
+&amp;\text{Bruhat decomposition}&amp;\text{Cartan decomposition}\\
+\hline
+\text{field}&amp;\mathbb C&amp;K\\
+\text{compact/integral subgroup}&amp;B&amp; G(\mathcal O)\\
+\text{double cosets}&amp;B\backslash G/B&amp;
+G(\mathcal O)\backslash G(K)/G(\mathcal O)\\
+\text{parameters}&amp;W&amp;
+X_*(T)^+\\
+\text{representatives}&amp;w&amp;
+\lambda(\varpi)
+\end{array}
+}</span></div>
+<p>Thus</p>
+<div class="display"><span class="tex">\boxed{
+G(\mathbb C)
+=
+\bigsqcup_{w\in W}BwB
+}</span></div>
+<p>is controlled by the finite Weyl group, whereas</p>
+<div class="display"><span class="tex">\boxed{
+G(K)
+=
+\bigsqcup_{\lambda\in X_*(T)^+}
+G(\mathcal O)\lambda(\varpi)G(\mathcal O)
+}</span></div>
+<p>is controlled by the dominant cocharacters.</p>
+<div class="statement rmk" id="result-8-9"><div class="label"><a href="#result-8-9">Remark 8.9</a></div>
+<p>For <span class="tex">\rmGL_n</span>, the Bruhat decomposition is essentially Gaussian elimination over a field, while the Cartan decomposition is the corresponding “Gaussian elimination” over a discrete valuation ring, whose canonical form is the Smith normal form.</p>
+</div>
+<h3 id="s-8-3"><span class="number">8.3</span> <a href="#s-8-3">The Bruhat–Tits building of <span class="tex">\mathrm{SL}_2</span></a></h3>
+<p>We now explain the Cartan decomposition geometrically in the simplest case <span class="tex">G=\mathrm{SL}_2(K).</span> The main point is that the Cartan decomposition can be seen directly from the geometry of the Bruhat–Tits building.</p>
+<p>Throughout this section, let <span class="tex">K</span> be a discretely valued field, let <span class="tex">v:K^\times\longrightarrow \mathbb Z</span> be a discrete valuation, let <span class="tex">\mathcal O=\{x\in K:v(x)\geq 0\}</span> be its ring of integers, and let <span class="tex">\varpi\in\mathcal O</span> be a uniformizer:</p>
+<div class="display"><span class="tex">v(\varpi)=1.</span></div>
+<p>We will often keep in mind the example</p>
+<div class="display"><span class="tex">K=\mathbb C((t)),
+\qquad
+\mathcal O=\mathbb C[[t]],
+\qquad
+\varpi=t.</span></div>
+<h4 id="topic-8-24"><a href="#topic-8-24">1. Lattices</a></h4>
+<p>Let <span class="tex">V=K^2.</span></p>
+<div class="statement df" id="result-8-10"><div class="label"><a href="#result-8-10">Definition 8.10</a></div>
+<p>An <span class="tex">\mathcal O</span>-lattice in <span class="tex">V</span> is a free <span class="tex">\mathcal O</span>-submodule</p>
+<div class="display"><span class="tex">L\subset V</span></div>
+<p>of rank <span class="tex">2</span> such that</p>
+<div class="display"><span class="tex">K L=V.</span></div>
+<p>Equivalently, <span class="tex">L</span> has the form</p>
+<div class="display"><span class="tex">L=\mathcal O v_1\oplus\mathcal O v_2</span></div>
+<p>for some <span class="tex">K</span>-basis</p>
+<div class="display"><span class="tex">v_1,v_2</span></div>
+<p>of <span class="tex">V</span>.</p>
+</div>
+<div class="statement eg" id="result-8-11"><div class="label"><a href="#result-8-11">Example 8.11</a></div>
+<p>The standard lattice is <span class="tex">L_0=\mathcal O e_1\oplus\mathcal O e_2 =\mathcal O^2.</span> For example, <span class="tex">L_m = \mathcal O e_1\oplus\mathcal O\varpi^m e_2</span> is also a lattice for every <span class="tex">m\in\mathbb Z</span>.</p>
+</div>
+<div class="statement rmk" id="result-8-12"><div class="label"><a href="#result-8-12">Remark 8.12</a></div>
+<p>A lattice is the non-archimedean analogue of a full lattice in <span class="tex">\mathbb R^2</span>.</p>
+<p>The important point is that we do not care about the absolute scale of a lattice. Thus we introduce the following equivalence relation.</p>
+</div>
+<div class="statement df" id="result-8-13"><div class="label"><a href="#result-8-13">Definition 8.13</a></div>
+<p>Two lattices <span class="tex">L,L'</span> are called <em>homothetic</em> if</p>
+<div class="display"><span class="tex">L'=aL</span></div>
+<p>for some</p>
+<div class="display"><span class="tex">a\in K^\times.</span></div>
+<p>We write</p>
+<div class="display"><span class="tex">[L]</span></div>
+<p>for the homothety class of <span class="tex">L</span>.</p>
+</div>
+<h4 id="topic-8-25"><a href="#topic-8-25">2. Vertices of the Bruhat–Tits building</a></h4>
+<div class="statement df" id="result-8-14"><div class="label"><a href="#result-8-14">Definition 8.14</a></div>
+<p>The Bruhat–Tits building of <span class="tex">\mathrm{SL}_2(K)</span> is a tree whose vertices are the homothety classes</p>
+<div class="display"><span class="tex">\boxed{
+\mathcal V(\mathcal T)
+=
+\{\text{$\mathcal O$-lattices in $K^2$}\}/K^\times.
+}</span></div>
+</div>
+<p>Thus a vertex is written as <span class="tex">v_L=[L].</span> In particular, the standard vertex is</p>
+<div class="display"><span class="tex">\boxed{
+v_0=[L_0],
+\qquad
+L_0=\mathcal O e_1\oplus\mathcal O e_2.
+}</span></div>
+<div class="statement rmk" id="result-8-15"><div class="label"><a href="#result-8-15">Remark 8.15</a></div>
+<p>The reason for taking homothety classes is that the group <span class="tex">\mathrm{GL}_2(K)</span> naturally acts on lattices, but scalar matrices act trivially after passing to homothety classes.</p>
+<p>Therefore the action on the building factors through <span class="tex">\mathrm{PGL}_2(K).</span> The subgroup <span class="tex">\mathrm{SL}_2(K)</span> acts as a subgroup of <span class="tex">\mathrm{PGL}_2(K)</span>.</p>
+</div>
+<h4 id="topic-8-26"><a href="#topic-8-26">3. Edges</a></h4>
+<p>We now define when two vertices are connected.</p>
+<div class="statement df" id="result-8-16"><div class="label"><a href="#result-8-16">Definition 8.16</a></div>
+<p>Two vertices</p>
+<div class="display"><span class="tex">[L], [L']</span></div>
+<p>are called <em>adjacent</em> if there exist representatives <span class="tex">L,L'</span> such that</p>
+<div class="display"><span class="tex">\boxed{
+\varpi L\subsetneq L'\subsetneq L.
+}</span></div>
+</div>
+<p>Since <span class="tex">L</span> has rank <span class="tex">2</span>, <span class="tex">L/\varpi L \cong (\mathcal O/\varpi)^2.</span> Thus, if <span class="tex">L'</span> is between <span class="tex">\varpi L</span> and <span class="tex">L</span>, then <span class="tex">L'/\varpi L</span> is a one-dimensional subspace of <span class="tex">L/\varpi L.</span> Equivalently,</p>
+<div class="display"><span class="tex">\boxed{
+\text{neighbors of }[L]
+\longleftrightarrow
+\mathbb P(L/\varpi L).
+}</span></div>
+<p>For example, if the residue field is <span class="tex">k=\mathcal O/\varpi\mathcal O, \qquad |k|=q,</span> then <span class="tex">L/\varpi L\cong k^2</span> and hence <span class="tex">\#\mathbb P(L/\varpi L) = \#\mathbb P^1(k) = q+1.</span> Therefore every vertex has exactly <span class="tex">q+1</span> neighbors.</p>
+<p>In the case <span class="tex">K=\mathbb C((t)),</span> the residue field is <span class="tex">\mathbb C</span>, so every vertex has <span class="tex">|\mathbb P^1(\mathbb C)|</span> neighbors.</p>
+<div class="statement rmk" id="result-8-17"><div class="label"><a href="#result-8-17">Remark 8.17</a></div>
+<p>The relation is symmetric.</p>
+<p>Indeed, if <span class="tex">\varpi L\subsetneq L'\subsetneq L,</span> then multiplying by <span class="tex">\varpi^{-1}</span> gives <span class="tex">L\subsetneq \varpi^{-1}L'\subsetneq\varpi^{-1}L',</span> and, after replacing representatives by homothetic lattices, the same relation is obtained with <span class="tex">L</span> and <span class="tex">L'</span> interchanged.</p>
+</div>
+<p>We put an edge between two adjacent vertices.</p>
+<p>The resulting graph is the Bruhat–Tits building <span class="tex">\mathcal T=\mathcal T_{\mathrm{SL}_2}.</span> It is a tree.</p>
+<div class="statement rmk" id="result-8-18"><div class="label"><a href="#result-8-18">Remark 8.18</a></div>
+<p>Thus the Bruhat–Tits building of <span class="tex">\mathrm{SL}_2</span> is especially simple:</p>
+<div class="display"><span class="tex">\boxed{
+\text{building of }\mathrm{SL}_2
+=
+\text{a tree}.
+}</span></div>
+<p>For a residue field of cardinality <span class="tex">q</span>, it is a <span class="tex">(q+1)</span>-regular tree.</p>
+</div>
+<h4 id="topic-8-27"><a href="#topic-8-27">4. Explicit description of the neighbors</a></h4>
+<p>Let <span class="tex">L_0=\mathcal Oe_1\oplus\mathcal Oe_2.</span> The lines in <span class="tex">L_0/\varpi L_0\cong k^2</span> are parametrized by <span class="tex">\mathbb P^1(k).</span> For example, the line <span class="tex">k\bar e_1</span> gives the lattice <span class="tex">L_1=\mathcal Oe_1\oplus\mathcal O\varpi e_2.</span> Indeed, <span class="tex">\varpi L_0 \subsetneq L_1 \subsetneq L_0</span> and <span class="tex">L_0/L_1\cong k.</span> More generally, for <span class="tex">a\in k</span>, choosing a lift <span class="tex">\widetilde a\in\mathcal O</span>, the line <span class="tex">k(\bar e_2+a\bar e_1)</span> gives the neighboring lattice</p>
+<div class="display"><span class="tex">L_a
+=
+\mathcal O(\widetilde a e_1+e_2)
+\oplus
+\mathcal O\varpi e_1.</span></div>
+<p>Hence the neighbors of <span class="tex">v_0</span> are naturally parametrized by</p>
+<div class="display"><span class="tex">\boxed{
+\mathbb P^1(k).
+}</span></div>
+<p>This is the first place where the finite-dimensional geometry over the residue field appears inside the Bruhat–Tits tree.</p>
+<h4 id="topic-8-28"><a href="#topic-8-28">5. The action of <span class="tex">\mathrm{SL}_2(K)</span></a></h4>
+<p>The group <span class="tex">G=\mathrm{SL}_2(K)</span> acts on lattices by <span class="tex">g:L\longmapsto gL.</span> Since <span class="tex">g(aL)=a(gL),</span> this action descends to homothety classes:</p>
+<div class="display"><span class="tex">\boxed{
+g\cdot[L]=[gL].
+}</span></div>
+<p>Moreover, the adjacency relation is preserved. Indeed, <span class="tex">\varpi L\subsetneq L'\subsetneq L</span> implies <span class="tex">\varpi(gL)\subsetneq gL'\subsetneq gL.</span> Thus <span class="tex">G</span> acts by automorphisms of the Bruhat–Tits tree.</p>
+<h4 id="topic-8-29"><a href="#topic-8-29">6. The standard maximal compact subgroup</a></h4>
+<p>Let <span class="tex">K_0=\mathrm{SL}_2(\mathcal O).</span> Then</p>
+<div class="display"><span class="tex">\boxed{
+K_0=\operatorname{Stab}_G(v_0).
+}</span></div>
+<p>Indeed, <span class="tex">g\in\mathrm{SL}_2(\mathcal O)</span> if and only if <span class="tex">gL_0=L_0.</span> Thus <span class="tex">G/K_0</span> can be identified with the <span class="tex">G</span>-orbit of the standard vertex.</p>
+<p>There is one subtlety for <span class="tex">\mathrm{SL}_2</span>.</p>
+<div class="statement rmk" id="result-8-19"><div class="label"><a href="#result-8-19">Remark 8.19</a></div>
+<p>Unlike <span class="tex">\mathrm{GL}_2(K)</span> or <span class="tex">\mathrm{PGL}_2(K)</span>, <span class="tex">\mathrm{SL}_2(K)</span> is not transitive on all vertices of the tree.</p>
+<p>The tree is naturally bipartite. The two types of vertices are preserved by <span class="tex">\mathrm{SL}_2(K)</span>.</p>
+<p>Equivalently, there are two <span class="tex">\mathrm{SL}_2(K)</span>-orbits of vertices. The group <span class="tex">\mathrm{SL}_2(K)</span> is transitive on each type.</p>
+<p>This is exactly why, in the Cartan decomposition for <span class="tex">\mathrm{SL}_2</span>, only the vertices at even distance from <span class="tex">v_0</span> appear in <span class="tex">G/K_0.</span></p>
+</div>
+<p>To see the parity explicitly, let <span class="tex">L=\mathcal O v_1\oplus\mathcal O v_2</span> and define the type of <span class="tex">[L]</span> by <span class="tex">\operatorname{type}([L]) = v(\det(v_1,v_2))\pmod 2.</span> Changing the basis of <span class="tex">L</span> multiplies the determinant by an element of <span class="tex">\mathcal O^\times</span>, so this parity is well-defined. Multiplication by an element of <span class="tex">\mathrm{SL}_2(K)</span> does not change the determinant. Hence <span class="tex">\mathrm{SL}_2(K)</span> preserves the two types.</p>
+<p>Adjacent vertices have opposite types.</p>
+<p>Therefore the tree is bipartite.</p>
+<h4 id="topic-8-30"><a href="#topic-8-30">7. The <span class="tex">\mathrm{SL}_2(\mathcal O)</span>-orbits</a></h4>
+<p>Because <span class="tex">K_0=\mathrm{SL}_2(\mathcal O)</span> fixes <span class="tex">v_0</span>, it preserves the distance from <span class="tex">v_0</span>.</p>
+<p>In fact, <span class="tex">K_0</span> acts transitively on the vertices at each fixed distance from <span class="tex">v_0</span>.</p>
+<p>Thus</p>
+<div class="display"><span class="tex">\boxed{
+K_0\backslash\mathcal V(\mathcal T)
+\cong
+\mathbb Z_{\geq0},
+}</span></div>
+<p>where the integer is the distance from <span class="tex">v_0</span>.</p>
+<p>More explicitly, representatives may be chosen as</p>
+<div class="display"><span class="tex">v_m
+=
+\left[
+\mathcal Oe_1\oplus
+\mathcal O\varpi^m e_2
+\right],
+\qquad
+m\geq0.</span></div>
+<p>Then <span class="tex">d(v_0,v_m)=m.</span> Consequently</p>
+<div class="display"><span class="tex">\boxed{
+K_0\cdot v_m
+=
+\{v\in\mathcal V(\mathcal T):
+d(v,v_0)=m\}.
+}</span></div>
+<p>Thus the <span class="tex">K_0</span>-orbits are precisely the spheres around <span class="tex">v_0</span>.</p>
+<div class="statement rmk" id="result-8-20"><div class="label"><a href="#result-8-20">Remark 8.20</a></div>
+<p>This is the geometric meaning of the phrase</p>
+<div class="display"><span class="tex">\text{``$K$ is the maximal compact subgroup.''}</span></div>
+<p>It fixes a vertex, and its orbits spread out from that vertex according to distance.</p>
+</div>
+<h4 id="topic-8-31"><a href="#topic-8-31">8. The standard apartment</a></h4>
+<p>Consider the diagonal torus</p>
+<div class="display"><span class="tex">T=
+\left\{
+\begin{pmatrix}
+a&amp;0\\
+0&amp;a^{-1}
+\end{pmatrix}
+:a\in K^\times
+\right\}.</span></div>
+<p>Let</p>
+<div class="display"><span class="tex">a_n=
+\begin{pmatrix}
+\varpi^n&amp;0\\
+0&amp;\varpi^{-n}
+\end{pmatrix}.</span></div>
+<p>Then</p>
+<div class="display"><span class="tex">a_nL_0
+=
+\mathcal O\varpi^ne_1
+\oplus
+\mathcal O\varpi^{-n}e_2.</span></div>
+<p>Multiplying this lattice by the scalar <span class="tex">\varpi^n</span> does not change its vertex, so</p>
+<div class="display"><span class="tex">[a_nL_0]
+=
+\left[
+\mathcal O\varpi^{2n}e_1
+\oplus
+\mathcal Oe_2
+\right].</span></div>
+<p>Hence <span class="tex">d(v_0,a_nv_0)=2|n|.</span> The vertices <span class="tex">\ldots, a_{-2}v_0, a_{-1}v_0, v_0, a_1v_0, a_2v_0, \ldots</span> form a bi-infinite geodesic.</p>
+<p>This is the standard apartment.</p>
+<div class="display"><span class="tex">\boxed{
+\mathcal A
+=
+\{\text{vertices on the standard geodesic}\}.
+}</span></div>
+<p>Geometrically, the diagonal torus acts on this apartment by translations.</p>
+<div class="statement rmk" id="result-8-21"><div class="label"><a href="#result-8-21">Remark 8.21</a></div>
+<p>Notice the factor <span class="tex">2</span>.</p>
+<p>For <span class="tex">\mathrm{SL}_2</span> the cocharacter is</p>
+<div class="display"><span class="tex">\lambda_n(z)
+=
+\begin{pmatrix}
+z^n&amp;0\\
+0&amp;z^{-n}
+\end{pmatrix},</span></div>
+<p>so <span class="tex">\lambda_n(\varpi)=a_n</span> moves the standard vertex by distance <span class="tex">2n</span>.</p>
+<p>This is another manifestation of the fact that <span class="tex">\mathrm{SL}_2(K)</span> preserves the two vertex types.</p>
+</div>
+<h3 id="topic-8-32"><a href="#topic-8-32">9. Cartan decomposition as geometry of the tree</a></h3>
+<p>We now return to the Cartan decomposition.</p>
+<p>For <span class="tex">G=\mathrm{SL}_2(K), \qquad K_0=\mathrm{SL}_2(\mathcal O),</span> we have</p>
+<div class="display"><span class="tex">\boxed{
+G
+=
+\bigsqcup_{n\geq0}
+K_0
+\begin{pmatrix}
+\varpi^n&amp;0\\
+0&amp;\varpi^{-n}
+\end{pmatrix}
+K_0.
+}</span></div>
+<p>Let</p>
+<div class="display"><span class="tex">a_n=
+\begin{pmatrix}
+\varpi^n&amp;0\\
+0&amp;\varpi^{-n}
+\end{pmatrix}.</span></div>
+<p>Then <span class="tex">a_nv_0</span> is the vertex at distance <span class="tex">2n</span> from <span class="tex">v_0</span> in the standard apartment.</p>
+<p>Therefore</p>
+<div class="display"><span class="tex">\boxed{
+K_0a_nK_0
+}</span></div>
+<p>corresponds exactly to the vertices at distance <span class="tex">2n</span> from <span class="tex">v_0</span>.</p>
+<p>Indeed, <span class="tex">g\in K_0a_nK_0</span> if and only if <span class="tex">gv_0\in K_0a_nv_0,</span> and the latter is precisely the sphere <span class="tex">\{v:d(v,v_0)=2n\}.</span> Thus</p>
+<div class="display"><span class="tex">\boxed{
+\text{Cartan decomposition}
+=
+\text{classification of vertices by distance from }v_0.
+}</span></div>
+<p>This gives a very concrete interpretation of the double cosets:</p>
+<div class="display"><span class="tex">\boxed{
+K_0\backslash G/K_0
+\longleftrightarrow
+\{\text{even distances from }v_0\}.
+}</span></div>
+<figure><a href="diagrams/cartan.jpg" target="_blank" rel="noopener"><img src="diagrams/cartan.jpg" alt="Cartan decomposition" loading="lazy"></a><figcaption>Cartan decomposition</figcaption></figure>
+<div class="statement rmk" id="result-8-22"><div class="label"><a href="#result-8-22">Remark 8.22</a></div>
+<p>For <span class="tex">\mathrm{PGL}_2(K)</span> the parity issue disappears, and one gets</p>
+<div class="display"><span class="tex">\mathrm{PGL}_2(K)
+=
+\bigsqcup_{m\geq0}
+K
+\begin{pmatrix}
+\varpi^m&amp;0\\
+0&amp;1
+\end{pmatrix}
+K.</span></div>
+<p>Then the parameter <span class="tex">m</span> is literally the distance from the standard vertex.</p>
+<p>For <span class="tex">\mathrm{SL}_2</span>, the natural Cartan parameter <span class="tex">n</span> corresponds to distance <span class="tex">2n</span>.</p>
+</div>
+<h3 id="topic-8-33"><a href="#topic-8-33">10. From distance to an end</a></h3>
+<p>There is another important way to measure position in the tree.</p>
+<p>Choose the end <span class="tex">\xi_+</span> corresponding to the ray <span class="tex">v_0,v_1,v_2,\ldots</span> in the standard apartment in the direction of the line <span class="tex">Ke_1.</span> The group</p>
+<div class="display"><span class="tex">N(K)
+=
+\left\{
+\begin{pmatrix}
+1&amp;x\\
+0&amp;1
+\end{pmatrix}
+:x\in K
+\right\}</span></div>
+<p>fixes this end.</p>
+<p>Indeed,</p>
+<div class="display"><span class="tex">\begin{pmatrix}
+1&amp;x\\
+0&amp;1
+\end{pmatrix}
+e_1=e_1,</span></div>
+<p>so it fixes the line <span class="tex">Ke_1.</span> This gives a second way to measure the position of a vertex: instead of measuring distance from the fixed vertex <span class="tex">v_0</span>, we measure its relative position with respect to the fixed end <span class="tex">\xi_+</span>.</p>
+<h4 id="topic-8-34"><a href="#topic-8-34">11. Horocycles</a></h4>
+<p>Fix the end <span class="tex">\xi_+</span>.</p>
+<p>Choose a Busemann function <span class="tex">b_{\xi_+}: \mathcal V(\mathcal T)\longrightarrow\mathbb Z</span> normalized by <span class="tex">b_{\xi_+}(v_0)=0</span> and increasing by <span class="tex">1</span> when moving one step towards <span class="tex">\xi_+</span>.</p>
+<p>For the standard apartment we may choose <span class="tex">b_{\xi_+}(v_m)=m.</span> The sets</p>
+<div class="display"><span class="tex">\boxed{
+H_r
+=
+\{v\in\mathcal V(\mathcal T):
+b_{\xi_+}(v)=r\}
+}</span></div>
+<p>are called <em>horocycles</em>.</p>
+<p>They are the non-archimedean analogue of horocycles in the hyperbolic plane.</p>
+<p>The group <span class="tex">N(K)</span> fixes <span class="tex">\xi_+</span> and, with the above normalization, acts transitively on every horocycle:</p>
+<div class="display"><span class="tex">\boxed{
+N(K)\cdot v_r
+=
+H_r.
+}</span></div>
+<p>Thus</p>
+<div class="display"><span class="tex">\boxed{
+N(K)\backslash\mathcal V(\mathcal T)
+\cong
+\mathbb Z.
+}</span></div>
+<p>This is the geometric origin of the semi-infinite decomposition.</p>
+<div class="statement rmk" id="result-8-23"><div class="label"><a href="#result-8-23">Remark 8.23</a></div>
+<p>Compare the two pictures:</p>
+<div class="display"><span class="tex">\begin{array}{c|c}
+K_0=\mathrm{SL}_2(\mathcal O)
+&amp;
+N(K)
+\\[4pt]
+\hline
+\text{fixes a vertex }v_0
+&amp;
+\text{fixes an end }\xi_+
+\\
+\text{orbits = spheres}
+&amp;
+\text{orbits = horocycles}
+\\
+\text{distance from }v_0
+&amp;
+\text{Busemann function}
+\\
+\text{Cartan decomposition}
+&amp;
+\text{Iwasawa / semi-infinite decomposition}
+\end{array}</span></div>
+</div>
+<h3 id="topic-8-35"><a href="#topic-8-35">12. Semi-infinite orbits</a></h3>
+<p>The affine Grassmannian is</p>
+<div class="display"><span class="tex">\operatorname{Gr}_{\mathrm{SL}_2}
+=
+\mathrm{SL}_2(K)/\mathrm{SL}_2(\mathcal O).</span></div>
+<p>It can be viewed as the set of vertices of one fixed type in the Bruhat–Tits tree.</p>
+<p>Let</p>
+<div class="display"><span class="tex">\lambda_n(z)
+=
+\begin{pmatrix}
+z^n&amp;0\\
+0&amp;z^{-n}
+\end{pmatrix},
+\qquad n\in\mathbb Z.</span></div>
+<p>Then</p>
+<div class="display"><span class="tex">t^n
+:=
+\lambda_n(\varpi)
+=
+\begin{pmatrix}
+\varpi^n&amp;0\\
+0&amp;\varpi^{-n}
+\end{pmatrix}</span></div>
+<p>defines a point of the affine Grassmannian.</p>
+<div class="statement df" id="result-8-24"><div class="label"><a href="#result-8-24">Definition 8.24</a></div>
+<p>The <em>semi-infinite orbit</em> corresponding to <span class="tex">n\in\mathbb Z</span> is</p>
+<div class="display"><span class="tex">\boxed{
+S_n
+=
+N(K)t^n\mathrm{SL}_2(\mathcal O)
+/\mathrm{SL}_2(\mathcal O).
+}</span></div>
+<p>Equivalently,</p>
+<div class="display"><span class="tex">S_n
+=
+N(K)\cdot[t^n].</span></div>
+</div>
+<p>The Iwasawa decomposition says</p>
+<div class="display"><span class="tex">\boxed{
+\mathrm{SL}_2(K)
+=
+\bigsqcup_{n\in\mathbb Z}
+N(K)t^n\mathrm{SL}_2(\mathcal O).
+}</span></div>
+<p>Therefore</p>
+<div class="display"><span class="tex">\boxed{
+\operatorname{Gr}_{\mathrm{SL}_2}
+=
+\bigsqcup_{n\in\mathbb Z}S_n.
+}</span></div>
+<p>In the tree picture, this simply says:</p>
+<div class="display"><span class="tex">\boxed{
+\text{the vertices of the chosen type are partitioned into
+horocycles around }\xi_+.
+}</span></div>
+<p>Thus the integer <span class="tex">n</span> is not measuring ordinary distance from <span class="tex">v_0</span>. It is measuring the position relative to the chosen end <span class="tex">\xi_+</span>.</p>
+<figure><a href="diagrams/semi-infinite.jpg" target="_blank" rel="noopener"><img src="diagrams/semi-infinite.jpg" alt="Semi-infinite orbits" loading="lazy"></a><figcaption>Semi-infinite orbits</figcaption></figure>
+<h3 id="topic-8-36"><a href="#topic-8-36">13. Cartan versus semi-infinite decomposition</a></h3>
+<p>We can now see the difference very clearly.</p>
+<p>The Cartan decomposition uses <span class="tex">K_0=\mathrm{SL}_2(\mathcal O)</span> and a maximal torus <span class="tex">T</span>:</p>
+<div class="display"><span class="tex">\boxed{
+G
+=
+\bigsqcup_{n\geq0}
+K_0t^nK_0.
+}</span></div>
+<p>Geometrically:</p>
+<div class="display"><span class="tex">\boxed{
+\text{Cartan}
+\quad\Longleftrightarrow\quad
+\text{spheres around }v_0.
+}</span></div>
+<p>On the other hand, the Iwasawa decomposition uses <span class="tex">N(K)</span> and <span class="tex">T</span>:</p>
+<div class="display"><span class="tex">\boxed{
+G
+=
+\bigsqcup_{n\in\mathbb Z}
+N(K)t^nK_0.
+}</span></div>
+<p>Geometrically:</p>
+<div class="display"><span class="tex">\boxed{
+\text{Iwasawa}
+\quad\Longleftrightarrow\quad
+\text{horocycles around }\xi_+.
+}</span></div>
+<p>The two decompositions are therefore analogous to the following two ways of describing a point in a tree:</p>
+<div class="display"><span class="tex">\boxed{
+\begin{array}{ccc}
+\text{fixed vertex }v_0
+&amp;\longrightarrow&amp;
+\text{distance from }v_0
+\\[3pt]
+&amp;&amp;\Downarrow\\[-2pt]
+&amp;&amp;\text{Cartan}
+\end{array}}</span></div>
+<p>whereas</p>
+<div class="display"><span class="tex">\boxed{
+\begin{array}{ccc}
+\text{fixed end }\xi_+
+&amp;\longrightarrow&amp;
+\text{Busemann coordinate}
+\\[3pt]
+&amp;&amp;\Downarrow\\[-2pt]
+&amp;&amp;\text{Iwasawa / semi-infinite}
+\end{array}}</span></div>
+<div class="statement rmk" id="result-8-25"><div class="label"><a href="#result-8-25">Remark 8.25</a></div>
+<p>This is the rank-one prototype of the general theory.</p>
+<p>For a general reductive group <span class="tex">G</span> over a non-archimedean local field, the affine building replaces the tree.</p>
+<p>The Cartan decomposition is</p>
+<div class="display"><span class="tex">G(K)
+=
+\bigsqcup_{\lambda\in X_*(T)^+}
+G(\mathcal O)\lambda(\varpi)G(\mathcal O),</span></div>
+<p>while the semi-infinite decomposition is</p>
+<div class="display"><span class="tex">G(K)
+=
+\bigsqcup_{\lambda\in X_*(T)}
+N(K)\lambda(\varpi)G(\mathcal O).</span></div>
+<p>Thus</p>
+<div class="display"><span class="tex">\boxed{
+\begin{aligned}
+\text{Cartan:}&amp;\quad
+\lambda\in X_*(T)^+,
+\\
+\text{semi-infinite:}&amp;\quad
+\lambda\in X_*(T).
+\end{aligned}
+}</span></div>
+<p>The first is a “finite-distance” decomposition governed by the dominant chamber, while the second is a decomposition according to a chosen direction towards infinity.</p>
+</div>
+<h3 id="s-8-4"><span class="number">8.4</span> <a href="#s-8-4">A question in Yau's contest: an intersection of Cartan and semi-infinite orbits</a></h3>
+<p>Let <span class="tex">A</span> be a discrete valuation ring, <span class="tex">K=\operatorname{Frac}(A)</span>, and let <span class="tex">\pi</span> be a uniformizer. Put <span class="tex">G=\rmGL_n(K),\qquad K_0=\rmGL_n(A),</span> and let</p>
+<div class="display"><span class="tex">U(K)=
+\left\{
+\begin{pmatrix}
+1&amp;*&amp;\cdots&amp;*\\
+0&amp;1&amp;\cdots&amp;*\\
+\vdots&amp;\ddots&amp;\ddots&amp;\vdots\\
+0&amp;\cdots&amp;0&amp;1
+\end{pmatrix}
+\right\}.</span></div>
+<p>For <span class="tex">\lambda=(\lambda_1,\ldots,\lambda_n)\in\mathbb Z^n,</span> write</p>
+<div class="display"><span class="tex">D_\lambda
+=
+\operatorname{diag}
+(\pi^{\lambda_1},\ldots,\pi^{\lambda_n}).</span></div>
+<p>We want to understand when <span class="tex">K_0D_\mu K_0\cap U(K)D_\lambda</span> is non-empty.</p>
+<h3 id="topic-8-37"><a href="#topic-8-37">1. Geometric interpretation</a></h3>
+<p>Let <span class="tex">L_0=Ae_1\oplus\cdots\oplus Ae_n \subset K^n</span> be the standard lattice.</p>
+<p>Recall that a lattice in <span class="tex">K^n</span> means a free <span class="tex">A</span>-submodule <span class="tex">L\subset K^n</span> of rank <span class="tex">n</span> such that <span class="tex">L\otimes_A K=K^n.</span> Two lattices are considered equivalent if they differ by a scalar multiple:</p>
+<div class="display"><span class="tex">L\sim \pi^mL,\qquad m\in\mathbb Z.</span></div>
+<p>The vertices of the Bruhat–Tits building of <span class="tex">\rmGL_n(K)</span> can be described as homothety classes <span class="tex">[L]</span> of lattices <span class="tex">L\subset K^n</span>.</p>
+<p>The group <span class="tex">G=\rmGL_n(K)</span> acts by <span class="tex">g[L]=[gL].</span> In particular,</p>
+<div class="display"><span class="tex">D_\lambda L_0
+=
+\pi^{\lambda_1}Ae_1\oplus\cdots
+\oplus \pi^{\lambda_n}Ae_n.</span></div>
+<p>Thus <span class="tex">D_\lambda</span> gives a distinguished vertex <span class="tex">[D_\lambda L_0].</span> The subgroup <span class="tex">K_0=\rmGL_n(A)</span> is precisely the stabilizer of the standard vertex:</p>
+<div class="display"><span class="tex">K_0=\operatorname{Stab}_G([L_0]).</span></div>
+<p>Hence <span class="tex">K_0D_\mu K_0</span> describes vertices whose relative position with respect to <span class="tex">[L_0]</span> is <span class="tex">\mu_{\mathrm{dom}}</span>.</p>
+<p>On the other hand, <span class="tex">U(K)D_\lambda L_0</span> is the <span class="tex">U(K)</span>-orbit of the vertex <span class="tex">[D_\lambda L_0].</span> This is the corresponding <em>semi-infinite orbit</em>.</p>
+<p>Thus the question <span class="tex">K_0D_\mu K_0\cap U(K)D_\lambda\neq\varnothing</span> asks:</p>
+<div class="center">
+<p>Does the semi-infinite orbit through <span class="tex">D_\lambda L_0</span> meet the Cartan stratum of relative position <span class="tex">\mu</span>?</p>
+</div>
+<p>The answer is</p>
+<div class="display"><span class="tex">\boxed{
+K_0D_\mu K_0\cap U(K)D_\lambda\neq\varnothing
+\iff
+\lambda_{\mathrm{dom}}\leq\mu_{\mathrm{dom}}.
+}</span></div>
+<p>Here</p>
+<div class="display"><span class="tex">\lambda_{\mathrm{dom}}
+=
+(\lambda'_1,\ldots,\lambda'_n),
+\qquad
+\lambda'_1\geq\cdots\geq\lambda'_n</span></div>
+<p>is obtained by rearranging the entries of <span class="tex">\lambda</span>, and <span class="tex">\lambda_{\mathrm{dom}}\leq\mu_{\mathrm{dom}}</span> means</p>
+<div class="display"><span class="tex">\sum_{i=1}^k\lambda'_i
+\leq
+\sum_{i=1}^k\mu'_i
+\qquad(1\leq k\leq n),</span></div>
+<p>with equality for <span class="tex">k=n</span>.</p>
+<p>Geometrically, <span class="tex">\mu_{\mathrm{dom}}</span> measures how far the vertex is from the standard vertex in the Cartan direction, while <span class="tex">U(K)D_\lambda</span> is a semi-infinite direction.</p>
+<p>The above dominance inequalities say exactly that the Cartan position <span class="tex">\mu_{\mathrm{dom}}</span> is large enough to contain the semi-infinite position <span class="tex">\lambda</span>.</p>
+<h3 id="topic-8-38"><a href="#topic-8-38">2. Elementary proof</a></h3>
+<p>We use the following elementary fact about matrices over a DVR.</p>
+<div class="statement df" id="result-8-26"><div class="label"><a href="#result-8-26">Definition 8.26</a></div>
+<p>For <span class="tex">M\in\rmGL_n(K)</span>, its elementary divisors are the integers</p>
+<div class="display"><span class="tex">\nu_1,\ldots,\nu_n</span></div>
+<p>such that</p>
+<div class="display"><span class="tex">M=k_1D_\nu k_2,
+\qquad
+k_1,k_2\in\rmGL_n(A).</span></div>
+<p>After rearranging them, we may assume</p>
+<div class="display"><span class="tex">\nu_1\geq\cdots\geq\nu_n.</span></div>
+<p>This is the Smith normal form of <span class="tex">M</span>.</p>
+</div>
+<div class="statement lem" id="result-8-27"><div class="label"><a href="#result-8-27">Lemma 8.27</a></div>
+<p>Let</p>
+<div class="display"><span class="tex">M\in K_0D_\mu K_0,
+\qquad
+\mu_1\geq\cdots\geq\mu_n.</span></div>
+<p>Then for every <span class="tex">1\leq k\leq n</span>, every <span class="tex">k\times k</span> minor of <span class="tex">M</span> has valuation at least</p>
+<div class="display"><span class="tex">\mu_{n-k+1}+\cdots+\mu_n.</span></div>
+<p>Equivalently, if <span class="tex">M^{-1}</span> is considered, every <span class="tex">k\times k</span> minor of <span class="tex">M^{-1}</span> has valuation at least</p>
+<div class="display"><span class="tex">-\mu_1-\cdots-\mu_k.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Since <span class="tex">M=k_1D_\mu k_2, \qquad k_1,k_2\in\rmGL_n(A),</span> every <span class="tex">k\times k</span> minor of <span class="tex">M</span> is an <span class="tex">A</span>-linear combination of products <span class="tex">\pi^{\mu_{i_1}}\cdots\pi^{\mu_{i_k}}</span> with <span class="tex">1\leq i_1&lt;\cdots&lt;i_k\leq n.</span> The smallest possible valuation is obtained by taking the <span class="tex">k</span> smallest <span class="tex">\mu_i</span>'s. Hence</p>
+<div class="display"><span class="tex">v(\text{\(k\times k\) minor of }M)
+\geq
+\mu_{n-k+1}+\cdots+\mu_n.</span></div>
+<p>Similarly, <span class="tex">M^{-1}\in K_0D_{-\mu}K_0,</span> and the decreasing rearrangement of <span class="tex">(-\mu_1,\ldots,-\mu_n)</span> is <span class="tex">(-\mu_n,\ldots,-\mu_1).</span> Therefore every <span class="tex">k\times k</span> minor of <span class="tex">M^{-1}</span> has valuation at least <span class="tex">-\mu_1-\cdots-\mu_k.</span></p>
+</div></details>
+<details class="proof" open><summary>Proof of the “only if” direction</summary><div>
+<p>Suppose <span class="tex">K_0D_\mu K_0\cap U(K)D_\lambda\neq\varnothing.</span> Then there exist <span class="tex">g\in K_0D_\mu K_0, \qquad u\in U(K)</span> such that <span class="tex">g=uD_\lambda.</span> Hence <span class="tex">g^{-1}=D_{-\lambda}u^{-1}.</span> Fix a subset <span class="tex">I=\{i_1&lt;\cdots&lt;i_k\}\subset\{1,\ldots,n\}.</span> Consider the principal <span class="tex">k\times k</span> minor of <span class="tex">g^{-1}</span> with rows and columns indexed by <span class="tex">I</span>. Since <span class="tex">u^{-1}</span> is upper triangular with diagonal entries <span class="tex">1</span>, this minor is <span class="tex">\pi^{-\lambda_{i_1}-\cdots-\lambda_{i_k}}.</span> Thus</p>
+<div class="display"><span class="tex">v(\text{this minor})
+=
+-\sum_{i\in I}\lambda_i.</span></div>
+<p>But <span class="tex">g^{-1}\in K_0D_{-\mu}K_0.</span> By the lem,</p>
+<div class="display"><span class="tex">-\sum_{i\in I}\lambda_i
+\geq
+-\sum_{i=1}^k\mu_i.</span></div>
+<p>Therefore</p>
+<div class="display"><span class="tex">\sum_{i\in I}\lambda_i
+\leq
+\sum_{i=1}^k\mu_i.</span></div>
+<p>Now choose <span class="tex">I</span> to consist of the indices of the <span class="tex">k</span> largest entries of <span class="tex">\lambda</span>. Then</p>
+<div class="display"><span class="tex">\sum_{i=1}^k\lambda_i^{\mathrm{dom}}
+\leq
+\sum_{i=1}^k\mu_i^{\mathrm{dom}}.</span></div>
+<p>Hence <span class="tex">\lambda_{\mathrm{dom}} \leq \mu_{\mathrm{dom}}.</span></p>
+</div></details>
+<div class="statement rmk" id="result-8-28"><div class="label"><a href="#result-8-28">Remark 8.28</a></div>
+<p>The reason we use <span class="tex">g^{-1}</span>, rather than <span class="tex">g</span>, is important.</p>
+<p>For <span class="tex">g=uD_\lambda</span>, the principal minors of <span class="tex">g^{-1}</span> are</p>
+<div class="display"><span class="tex">\pi^{-\sum_{i\in I}\lambda_i}.</span></div>
+<p>Taking <span class="tex">I</span> to be the indices of the <span class="tex">k</span> largest <span class="tex">\lambda_i</span>'s gives exactly the dominance inequalities.</p>
+</div>
+<div class="statement lem" id="result-8-29"><div class="label"><a href="#result-8-29">Lemma 8.29 (Elementary <span class="tex">2\times2</span> move)</a></div>
+<p>Suppose <span class="tex">a\geq b</span> and <span class="tex">r\geq0</span>. Put</p>
+<div class="display"><span class="tex">u
+=
+\begin{pmatrix}
+1&amp;\pi^{-r}\\
+0&amp;1
+\end{pmatrix}.</span></div>
+<p>Then</p>
+<div class="display"><span class="tex">u
+\begin{pmatrix}
+\pi^a&amp;0\\
+0&amp;\pi^b
+\end{pmatrix}
+=
+\begin{pmatrix}
+\pi^a&amp;\pi^{b-r}\\
+0&amp;\pi^b
+\end{pmatrix}.</span></div>
+<p>The smallest valuation among its entries is <span class="tex">b-r</span>, while its determinant has valuation <span class="tex">a+b</span>. Hence its Smith invariants are</p>
+<div class="display"><span class="tex">(a+r,b-r).</span></div>
+<p>Therefore</p>
+<div class="display"><span class="tex">(a,b)\longmapsto(a+r,b-r)</span></div>
+<p>can be realized by left multiplication by an upper-unipotent matrix.</p>
+</div>
+<div class="statement rmk" id="result-8-30"><div class="label"><a href="#result-8-30">Remark 8.30</a></div>
+<p>The operation <span class="tex">(a,b)\longmapsto(a+r,b-r)</span> preserves the total sum and makes the two entries more unequal. Thus it moves a vector upward in the dominance order.</p>
+</div>
+<div class="statement lem" id="result-8-31"><div class="label"><a href="#result-8-31">Lemma 8.31 (Elementary majorization)</a></div>
+<p>Let</p>
+<div class="display"><span class="tex">\lambda_{\mathrm{dom}},\mu_{\mathrm{dom}}</span></div>
+<p>be decreasing integer sequences with the same total sum. If</p>
+<div class="display"><span class="tex">\lambda_{\mathrm{dom}}\leq\mu_{\mathrm{dom}},</span></div>
+<p>then <span class="tex">\mu_{\mathrm{dom}}</span> can be obtained from <span class="tex">\lambda_{\mathrm{dom}}</span> by finitely many operations of the form</p>
+<div class="display"><span class="tex">(a,b)\longmapsto(a+r,b-r),
+\qquad r\geq0,</span></div>
+<p>together with permutations of the entries.</p>
+</div>
+<details class="proof" open><summary>Proof of the “if” direction</summary><div>
+<p>Assume <span class="tex">\lambda_{\mathrm{dom}}\leq\mu_{\mathrm{dom}}.</span> By the elementary majorization lem, starting from <span class="tex">\lambda_{\mathrm{dom}}</span>, we may obtain <span class="tex">\mu_{\mathrm{dom}}</span> by a finite sequence of operations <span class="tex">(a,b)\longmapsto(a+r,b-r)</span> and permutations.</p>
+<p>A permutation is represented by a permutation matrix, which lies in <span class="tex">\rmGL_n(A)</span>.</p>
+<p>By the <span class="tex">2\times2</span> lem, each elementary operation <span class="tex">(a,b)\longmapsto(a+r,b-r)</span> can be realized by left multiplication by an upper-unipotent matrix.</p>
+<p>Therefore there exists <span class="tex">u\in U(K)</span> such that <span class="tex">uD_\lambda \in K_0D_\mu K_0.</span> Hence <span class="tex">K_0D_\mu K_0\cap U(K)D_\lambda\neq\varnothing.</span></p>
+</div></details>
+<p>In conclusion, we prove the following.</p>
+<div class="statement prop" id="result-8-32"><div class="label"><a href="#result-8-32">Proposition 8.32</a></div>
+<p>For <span class="tex">\lambda,\mu\in\mathbb Z^n</span>,</p>
+<div class="display"><span class="tex">\boxed{
+\rmGL_n(A)D_\mu\rmGL_n(A)
+\cap
+U(K)D_\lambda
+\neq\varnothing
+}</span></div>
+<p>if and only if</p>
+<div class="display"><span class="tex">\boxed{
+\lambda_{\mathrm{dom}}
+\leq
+\mu_{\mathrm{dom}}.
+}</span></div>
+<p>Equivalently,</p>
+<div class="display"><span class="tex">\sum_{i=1}^k\lambda_i^{\mathrm{dom}}
+\leq
+\sum_{i=1}^k\mu_i^{\mathrm{dom}}
+\qquad(1\leq k\leq n),</span></div>
+<p>with equality for <span class="tex">k=n</span>.</p>
+</div>
+<h3 id="s-8-5"><span class="number">8.5</span> <a href="#s-8-5">Another question in Yau's contest: double cosets of congruence subgroups in <span class="tex">\rmSL_2(\BBZ)</span></a></h3>
+<p>Let <span class="tex">p</span> be a prime and let <span class="tex">n\geq 1</span> be an integer such that <span class="tex">(n,p)=1.</span> Put</p>
+<div class="display"><span class="tex">\Gamma_0(p)
+=
+\left\{
+\begin{pmatrix}
+a&amp;b\\
+c&amp;d
+\end{pmatrix}
+\in \rmSL_2(\mathbb Z)
+\;\middle|\;
+c\equiv 0\pmod p
+\right\},</span></div>
+<p>and let</p>
+<div class="display"><span class="tex">\alpha=
+\begin{pmatrix}
+1&amp;0\\
+0&amp;n
+\end{pmatrix}.</span></div>
+<p>We will prove the double coset decomposition</p>
+<div class="display"><span class="tex">\Gamma_0(p)\alpha\Gamma_0(p)
+=
+\bigsqcup_{r\in R}\Gamma_0(p)r,</span></div>
+<p>where</p>
+<div class="display"><span class="tex">R=
+\left\{
+\begin{pmatrix}
+a&amp;b\\
+0&amp;d
+\end{pmatrix}
+\;\middle|\;
+ad=n,\quad
+a&gt;0,\quad
+0\leq b&lt;d,\quad
+\gcd(a,b,d)=1
+\right\}.</span></div>
+<p>Equivalently,</p>
+<div class="display"><span class="tex">\Gamma_0(p)\alpha\Gamma_0(p)
+=
+\bigsqcup_{\substack{ad=n\\a&gt;0}}
+\;
+\bigsqcup_{\substack{0\leq b&lt;d\\
+\gcd(a,b,d)=1}}
+\Gamma_0(p)
+\begin{pmatrix}
+a&amp;b\\
+0&amp;d
+\end{pmatrix}.</span></div>
+<h4 id="topic-8-39"><a href="#topic-8-39">Step 1: Every element of <span class="tex">R</span> lies in <span class="tex">\Gamma_0(p)\alpha\Gamma_0(p)</span></a></h4>
+<p>Take</p>
+<div class="display"><span class="tex">r=
+\begin{pmatrix}
+a&amp;b\\
+0&amp;d
+\end{pmatrix}
+\in R.</span></div>
+<p>Thus <span class="tex">ad=n, \qquad \gcd(a,b,d)=1.</span> We first choose an integer <span class="tex">v</span> satisfying</p>
+<div class="display"><span class="tex">v\equiv b\pmod d
+\qquad\text{and}\qquad
+\gcd(a,v)=1.</span></div>
+<p>Indeed, this can be done prime by prime: for every prime <span class="tex">\ell\mid a</span>, choose <span class="tex">v</span> in the congruence class <span class="tex">b\pmod d</span> so that <span class="tex">\ell\nmid v</span> whenever this is necessary. Since <span class="tex">\gcd(a,b,d)=1</span>, this is possible.</p>
+<p>By Bézout's identity, there exist <span class="tex">s,t\in\mathbb Z</span> such that <span class="tex">as-pvt=1.</span> Set</p>
+<div class="display"><span class="tex">r_2=
+\begin{pmatrix}
+a&amp;v\\
+pt&amp;s
+\end{pmatrix}.</span></div>
+<p>Then <span class="tex">\det(r_2)=as-pvt=1,</span> and hence <span class="tex">r_2\in\Gamma_0(p).</span> Now put</p>
+<div class="display"><span class="tex">r_1=
+\begin{pmatrix}
+1&amp;0\\
+-dpt&amp;1
+\end{pmatrix}
+\in\Gamma_0(p).</span></div>
+<p>We compute</p>
+<div class="display"><span class="tex">\alpha r_2
+=
+\begin{pmatrix}
+1&amp;0\\
+0&amp;n
+\end{pmatrix}
+\begin{pmatrix}
+a&amp;v\\
+pt&amp;s
+\end{pmatrix}
+=
+\begin{pmatrix}
+a&amp;v\\
+npt&amp;ns
+\end{pmatrix}.</span></div>
+<p>Therefore</p>
+<div class="display"><span class="tex">r_1\alpha r_2
+=
+\begin{pmatrix}
+1&amp;0\\
+-dpt&amp;1
+\end{pmatrix}
+\begin{pmatrix}
+a&amp;v\\
+npt&amp;ns
+\end{pmatrix}.</span></div>
+<p>Since <span class="tex">n=ad</span>, the lower-left entry is <span class="tex">-dpta+npt = pt(-da+n) = 0.</span> For the lower-right entry, using <span class="tex">as-pvt=1</span>, <span class="tex">-dptv+ns = d(as-pvt) = d.</span> Hence</p>
+<div class="display"><span class="tex">r_1\alpha r_2
+=
+\begin{pmatrix}
+a&amp;v\\
+0&amp;d
+\end{pmatrix}.</span></div>
+<p>Since <span class="tex">v\equiv b\pmod d</span>, we have</p>
+<div class="display"><span class="tex">\begin{pmatrix}
+a&amp;v\\
+0&amp;d
+\end{pmatrix}
+=
+\begin{pmatrix}
+1&amp;k\\
+0&amp;1
+\end{pmatrix}
+\begin{pmatrix}
+a&amp;b\\
+0&amp;d
+\end{pmatrix}</span></div>
+<p>for some <span class="tex">k\in\mathbb Z</span>. The matrix</p>
+<div class="display"><span class="tex">\begin{pmatrix}
+1&amp;k\\
+0&amp;1
+\end{pmatrix}
+\in\Gamma_0(p),</span></div>
+<p>so <span class="tex">r\in\Gamma_0(p)\alpha\Gamma_0(p).</span> Thus <span class="tex">R\subseteq \Gamma_0(p)\alpha\Gamma_0(p).</span></p>
+<h4 id="topic-8-40"><a href="#topic-8-40">Step 2: The representatives in <span class="tex">R</span> are distinct</a></h4>
+<p>Suppose</p>
+<div class="display"><span class="tex">\Gamma_0(p)
+\begin{pmatrix}
+a&amp;b\\
+0&amp;d
+\end{pmatrix}
+=
+\Gamma_0(p)
+\begin{pmatrix}
+a'&amp;b'\\
+0&amp;d'
+\end{pmatrix}.</span></div>
+<p>Then there exists</p>
+<div class="display"><span class="tex">\gamma=
+\begin{pmatrix}
+x&amp;y\\
+pz&amp;w
+\end{pmatrix}
+\in\Gamma_0(p)</span></div>
+<p>such that</p>
+<div class="display"><span class="tex">\gamma
+\begin{pmatrix}
+a'&amp;b'\\
+0&amp;d'
+\end{pmatrix}
+=
+\begin{pmatrix}
+a&amp;b\\
+0&amp;d
+\end{pmatrix}.</span></div>
+<p>Comparing the lower-left entries gives <span class="tex">pza'=0.</span> Since <span class="tex">a'\neq0</span>, we obtain <span class="tex">z=0.</span> Thus <span class="tex">\gamma</span> is upper triangular:</p>
+<div class="display"><span class="tex">\gamma=
+\begin{pmatrix}
+x&amp;y\\
+0&amp;w
+\end{pmatrix},
+\qquad
+xw=1.</span></div>
+<p>Since <span class="tex">x,w\in\mathbb Z</span>, we have <span class="tex">x=w=\pm1.</span> Comparing the diagonal entries gives <span class="tex">a=\pm a', \qquad d=\pm d'.</span> Because <span class="tex">a,a',d,d'&gt;0</span>, necessarily <span class="tex">a=a', \qquad d=d'.</span> Finally, comparing the upper-right entries, <span class="tex">b=xb'+yd.</span> Since <span class="tex">x=\pm1</span> and <span class="tex">0\leq b,b'&lt;d</span>, this forces <span class="tex">b=b'.</span> Hence the elements of <span class="tex">R</span> give distinct left cosets.</p>
+<h4 id="topic-8-41"><a href="#topic-8-41">Step 3: Compute the stabilizer</a></h4>
+<p>Let <span class="tex">H= \Gamma_0(p)\cap \alpha^{-1}\Gamma_0(p)\alpha.</span> We claim that <span class="tex">H=\Gamma_0(np).</span> Indeed, let</p>
+<div class="display"><span class="tex">g=
+\begin{pmatrix}
+A&amp;B\\
+C&amp;D
+\end{pmatrix}
+\in\Gamma_0(p).</span></div>
+<p>Then</p>
+<div class="display"><span class="tex">\alpha^{-1}g\alpha
+=
+\begin{pmatrix}
+1&amp;0\\
+0&amp;n^{-1}
+\end{pmatrix}
+\begin{pmatrix}
+A&amp;B\\
+C&amp;D
+\end{pmatrix}
+\begin{pmatrix}
+1&amp;0\\
+0&amp;n
+\end{pmatrix}
+=
+\begin{pmatrix}
+A&amp;nB\\
+C/n&amp;D
+\end{pmatrix}.</span></div>
+<p>Thus <span class="tex">\alpha^{-1}g\alpha</span> is an integral matrix precisely when <span class="tex">n\mid C.</span> Since <span class="tex">g\in\Gamma_0(p)</span> already gives <span class="tex">p\mid C</span>, and <span class="tex">(n,p)=1</span>, we have</p>
+<div class="display"><span class="tex">p\mid C,\quad n\mid C
+\quad\Longleftrightarrow\quad
+np\mid C.</span></div>
+<p>Consequently <span class="tex">H=\Gamma_0(np).</span> Now the number of left cosets in the double coset is <span class="tex">[\Gamma_0(p):H] = [\Gamma_0(p):\Gamma_0(np)].</span></p>
+<h4 id="topic-8-42"><a href="#topic-8-42">Step 4: Reduce modulo <span class="tex">n</span></a></h4>
+<p>Consider the reduction map</p>
+<div class="display"><span class="tex">\rho:\Gamma_0(p)\longrightarrow \rmSL_2(\mathbb Z/n\mathbb Z).</span></div>
+<p>Because <span class="tex">(n,p)=1</span>, this map is surjective.</p>
+<p>Moreover,</p>
+<div class="display"><span class="tex">g=
+\begin{pmatrix}
+A&amp;B\\
+C&amp;D
+\end{pmatrix}
+\in H</span></div>
+<p>if and only if <span class="tex">n\mid C.</span> Therefore</p>
+<div class="display"><span class="tex">\rho(H)
+=
+\left\{
+\begin{pmatrix}
+u&amp;v\\
+0&amp;u^{-1}
+\end{pmatrix}
+\in
+\rmSL_2(\mathbb Z/n\mathbb Z)
+\right\}.</span></div>
+<p>Thus</p>
+<div class="display"><span class="tex">[\Gamma_0(p):H]
+=
+\left[
+\rmSL_2(\mathbb Z/n\mathbb Z):
+\rho(H)
+\right].</span></div>
+<p>We now compute this index.</p>
+<p>By the Chinese remainder theorem,</p>
+<div class="display"><span class="tex">\mathbb Z/n\mathbb Z
+\simeq
+\prod_{q^e\Vert n}\mathbb Z/q^e\mathbb Z.</span></div>
+<p>Hence</p>
+<div class="display"><span class="tex">\rmSL_2(\mathbb Z/n\mathbb Z)
+\simeq
+\prod_{q^e\Vert n}
+\rmSL_2(\mathbb Z/q^e\mathbb Z).</span></div>
+<p>For a prime power <span class="tex">q^e</span>,</p>
+<div class="display"><span class="tex">\left|
+\rmSL_2(\mathbb Z/q^e\mathbb Z)
+\right|
+=
+q^{3e-2}(q^2-1),</span></div>
+<p>while the upper triangular subgroup has order <span class="tex">q^e\varphi(q^e) = q^{2e-1}(q-1).</span> Therefore its index is</p>
+<div class="display"><span class="tex">\frac{q^{3e-2}(q^2-1)}
+     {q^{2e-1}(q-1)}
+=
+q^{e-1}(q+1).</span></div>
+<p>Multiplying over all prime powers <span class="tex">q^e\Vert n</span> gives</p>
+<div class="display"><span class="tex">[\Gamma_0(p):H]
+=
+\prod_{q^e\Vert n}q^{e-1}(q+1)
+=
+n\prod_{q\mid n}
+\left(1+\frac1q\right).</span></div>
+<p>On the other hand, the set <span class="tex">R</span> has exactly this cardinality. Indeed,</p>
+<div class="display"><span class="tex">\#R
+=
+\sum_{ad=n}
+\#\left\{
+0\leq b&lt;d:
+\gcd(a,b,d)=1
+\right\}
+=
+n\prod_{q\mid n}
+\left(1+\frac1q\right).</span></div>
+<p>Therefore the number of left cosets represented by <span class="tex">R</span> is exactly the index <span class="tex">[\Gamma_0(p):H].</span> Together with Steps 1 and 2, this proves</p>
+<div class="display"><span class="tex">\boxed{
+\Gamma_0(p)\alpha\Gamma_0(p)
+=
+\bigsqcup_{r\in R}\Gamma_0(p)r
+}.</span></div>
+<div class="statement rmk" id="result-8-33"><div class="label"><a href="#result-8-33">Remark 8.33</a></div>
+<p>The important point is that the proof has two logically different parts.</p>
+<p>First, the explicit matrix calculation shows that every matrix</p>
+<div class="display"><span class="tex">\begin{pmatrix}
+a&amp;b\\
+0&amp;d
+\end{pmatrix},
+\qquad ad=n,</span></div>
+<p>with the appropriate primitivity condition, actually occurs in the double coset.</p>
+<p>Second, the stabilizer calculation</p>
+<div class="display"><span class="tex">H
+=
+\Gamma_0(p)\cap\alpha^{-1}\Gamma_0(p)\alpha
+=
+\Gamma_0(np)</span></div>
+<p>tells us how many left cosets there can be. The equality of the two cardinalities then proves that no representatives are missing.</p>
+</div>
+<div class="statement rmk" id="result-8-34"><div class="label"><a href="#result-8-34">Remark 8.34 (Hecke operators and double cosets)</a></div>
+<p>The reason double cosets appear naturally in the theory of modular forms is that they give rise to <em>Hecke operators</em>.</p>
+<p>Let <span class="tex">\Gamma \subset SL_2(\mathbb Z)</span> be a congruence subgroup, and let <span class="tex">g\in GL_2^+(\mathbb Q).</span> Suppose that the double coset <span class="tex">\Gamma g\Gamma</span> is a finite union of right cosets:</p>
+<div class="display"><span class="tex">\Gamma g\Gamma
+=
+\bigsqcup_{i=1}^r \Gamma g_i.</span></div>
+<p>If <span class="tex">f</span> is a modular form for <span class="tex">\Gamma</span>, then one defines the corresponding Hecke operator by</p>
+<div class="display"><span class="tex">T_{\Gamma g\Gamma}f
+=
+\sum_{i=1}^r f\big|_k g_i,</span></div>
+<p>up to the usual normalization convention.</p>
+<p>Here <span class="tex">\big|_k</span> denotes the weight-<span class="tex">k</span> slash operator:</p>
+<div class="display"><span class="tex">(f|_k g)(z)
+=
+\det(g)^{k/2}(cz+d)^{-k}
+f\left(\frac{az+b}{cz+d}\right),
+\qquad
+g=
+\begin{pmatrix}
+a&amp;b\\ c&amp;d
+\end{pmatrix}.</span></div>
+<p>The important point is that the definition does not depend on the choice of representatives <span class="tex">g_i</span>, precisely because <span class="tex">f</span> is <span class="tex">\Gamma</span>-invariant.</p>
+<p>For example, for <span class="tex">\Gamma=SL_2(\mathbb Z)</span> and</p>
+<div class="display"><span class="tex">g=
+\begin{pmatrix}
+1&amp;0\\
+0&amp;p
+\end{pmatrix},
+\qquad p \text{ prime},</span></div>
+<p>one has the double-coset decomposition</p>
+<div class="display"><span class="tex">\Gamma g\Gamma
+=
+\left(
+\bigsqcup_{a=0}^{p-1}
+\Gamma
+\begin{pmatrix}
+1&amp;a\\
+0&amp;p
+\end{pmatrix}
+\right)
+\sqcup
+\Gamma
+\begin{pmatrix}
+p&amp;0\\
+0&amp;1
+\end{pmatrix}.</span></div>
+<p>Thus the corresponding Hecke operator is</p>
+<div class="display"><span class="tex">T_p f
+=
+\sum_{a=0}^{p-1}
+\left(
+f\bigg|_k
+\begin{pmatrix}
+1 &amp; a\\
+0 &amp; p
+\end{pmatrix}
+\right)
++
+f\bigg|_k
+\begin{pmatrix}
+p &amp; 0\\
+0 &amp; 1
+\end{pmatrix}.</span></div>
+<p>More generally, for a congruence subgroup <span class="tex">\Gamma</span>, the notation <span class="tex">[\Gamma g\Gamma]</span> is often used for the Hecke operator associated with the double coset <span class="tex">\Gamma g\Gamma</span>. Thus, from the point of view of Hecke theory, a double-coset decomposition is not merely a group-theoretic exercise: it gives an explicit formula for an operator acting on modular forms (or, more generally, on suitable spaces of functions on <span class="tex">\Gamma\backslash G</span>).</p>
+<p>For <span class="tex">\Gamma_0(N)</span>, when <span class="tex">p\nmid N</span>, the double coset associated with</p>
+<div class="display"><span class="tex">\begin{pmatrix}
+1&amp;0\\0&amp;p
+\end{pmatrix}</span></div>
+<p>gives the usual Hecke operator <span class="tex">T_p</span>. When <span class="tex">p\mid N</span>, the corresponding operator is usually denoted by <span class="tex">U_p</span>.</p>
+</div>
+</section>
+    </article>
+    <div class="sequence"><a href="classical-groups.html" rel="previous"><small>Previous</small>Examples of classical groups</a><a href="symmetric-group.html" rel="next"><small>Next</small>Representation theory of the symmetric group</a></div>
+    <footer><a href="#overview">Back to top</a><a href="../../index.html#teaching/honor-algebra-i-2026">All tutorials</a></footer>
+  </main>
+</div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>

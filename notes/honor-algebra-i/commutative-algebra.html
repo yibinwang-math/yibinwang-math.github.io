@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Polynomial rings, Nakayama’s lemma, integral extensions and the prime spectrum.">
+<meta name="referrer" content="no-referrer">
+<title>Commutative algebra · Honor Algebra I · Yibin Wang</title>
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../section-art.css">
+<link rel="stylesheet" href="tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../vendor/katex/katex.min.js"></script>
+<script defer src="macros.js"></script>
+<script defer src="../categorical-local-langlands/note.js?v=toc-1"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Fall 2026</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<details name="chapters"><summary><span>17</span>Polynomial algebra</summary><div class="branch">
+<a class="section-start" href="#s-17">Section 17</a>
+<a class="l3" href="#topic-17-1">Preparations used in the preceding proof</a>
+</div></details>
+<a class="toc-root" href="#s-18"><span>18</span>Nakayama&#x27;s trick: one classical example</a>
+<a class="toc-root" href="#s-19"><span>19</span>Integral extension</a>
+<a class="toc-root" href="#s-20"><span>20</span>A quick introduction to the prime spectrum</a></nav>
+  </aside>
+  <main id="overview" tabindex="-1">
+    <article>
+      <header class="opening">
+        <span class="kicker">Tutorial 5 · Nov 5, 2026</span>
+        <h1>Commutative algebra</h1>
+        <div class="reading-links">
+          <a href="../../assets/honor-algebra-i-tutorials-fall-2026.pdf?v=111" target="_blank" rel="noopener">Full notes (PDF)</a>
+          <a href="../../index.html#notes">All notes</a>
+        </div>
+        
+      </header>
+<section class="chapter" id="s-17">
+<h2><span class="kicker">Section 17</span><a href="#s-17">Polynomial algebra</a></h2>
+<div class="statement ex" id="result-17-1"><div class="label"><a href="#result-17-1">Exercise 17.1 (Manuscript Exercise 1)</a></div>
+<p>Let <span class="tex">A\ne0</span> be a commutative ring and <span class="tex">f=\sum_{i=0}^n a_i x^i\in A[x]</span>.</p>
+<ol>
+<li>
+<p><span class="tex">f</span> is a unit if and only if <span class="tex">a_0\in A^\times</span> and <span class="tex">a_i</span> is nilpotent for every <span class="tex">i\geq1</span>.</p>
+</li><li>
+<p><span class="tex">f</span> is nilpotent if and only if all its coefficients are nilpotent.</p>
+</li><li>
+<p>If a nonzero polynomial annihilates <span class="tex">f</span>, then some nonzero <span class="tex">a\in A</span> satisfies <span class="tex">af=0</span>; the converse is immediate.</p>
+</li><li>
+<p>A polynomial is called <em>primitive</em> when its coefficients generate the unit ideal. Then <span class="tex">fg</span> is primitive if and only if both <span class="tex">f,g</span> are primitive.</p>
+</li></ol>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>For (1), first suppose <span class="tex">a_0</span> is a unit and all higher coefficients are nilpotent. If <span class="tex">f</span> were not a unit, it would lie in a maximal ideal <span class="tex">\mathfrak m</span> of <span class="tex">A[x]</span>. Each <span class="tex">a_ix^i</span> for <span class="tex">i\geq1</span> is nilpotent and hence belongs to <span class="tex">\mathfrak m</span>. Then <span class="tex">a_0=f-\sum_{i\geq1}a_ix^i\in\mathfrak m</span>, contradicting its being a unit. More explicitly, for <span class="tex">u=\sum_{i\geq1}a_ix^i</span> and <span class="tex">u^N=0</span> the inverse is <span class="tex">a_0^{-1}\sum_{j=0}^{N-1}(-a_0^{-1}u)^j</span>.</p>
+<p>Conversely, suppose <span class="tex">fg=1</span>. Evaluation at zero gives <span class="tex">a_0b_0=1</span>. For any prime <span class="tex">\mathfrak p\subset A</span>, reduce the equation in <span class="tex">(A/\mathfrak p)[x]</span>. Over a domain the degree of a product of nonzero polynomials is the sum of their degrees, so the image of <span class="tex">f</span> must be constant. Thus every <span class="tex">a_i</span> for <span class="tex">i\geq1</span> belongs to every prime ideal and is nilpotent. We recall the nilradical argument below.</p>
+<p>For (2), reducing a nilpotent polynomial modulo every prime makes all its coefficients zero. Conversely, if <span class="tex">a_i^{e_i}=0</span>, every monomial in <span class="tex">f^{1+\sum_i(e_i-1)}</span> contains some factor <span class="tex">a_i^{e_i}</span>, so this power is zero. An elementary way to see this is: if <span class="tex">x^r=y^s=0</span> in a commutative ring, then <span class="tex">(x+y)^{r+s-1}=0</span>; apply this repeatedly to the finitely many coefficient terms.</p>
+<p>For (3), choose <span class="tex">0\ne g=\sum_{j=0}^m b_jx^j</span> of smallest degree with <span class="tex">fg=0</span>. The leading coefficient equation is <span class="tex">a_nb_m=0</span>. Hence <span class="tex">a_ng</span> either vanishes or has degree <span class="tex">&lt;m</span>; it also annihilates <span class="tex">f</span>, so minimality gives <span class="tex">a_ng=0</span>. Descending induction on <span class="tex">i</span> now gives <span class="tex">a_ig=0</span> for every <span class="tex">i</span>: after the higher terms are removed, the leading coefficient equation is <span class="tex">a_ib_m=0</span>. Any nonzero coefficient <span class="tex">b_j</span> of <span class="tex">g</span> therefore annihilates every <span class="tex">a_i</span>.</p>
+<p><em>Alternative proof of (3), following the localized-ideal argument.</em> We use the nilradical lemma and Nakayama's trick, recalled immediately after this exercise. Put <span class="tex">I=(a_0,\ldots,a_n)</span> and <span class="tex">J=(b_0,\ldots,b_m)\ne0</span> for any <span class="tex">0\ne g</span> with <span class="tex">fg=0</span>. We claim <span class="tex">I\subset\sqrt{\operatorname{Ann}_A(J)}</span>. If <span class="tex">\mathfrak p\supset\operatorname{Ann}_A(J)</span>, then <span class="tex">J_{\mathfrak p}\ne0</span>: otherwise finitely many denominators outside <span class="tex">\mathfrak p</span> would give <span class="tex">sJ=0</span> with <span class="tex">s\notin\mathfrak p</span>, a contradiction. Nakayama gives <span class="tex">V=J_{\mathfrak p}/\mathfrak pJ_{\mathfrak p}\ne0</span>. The polynomial <span class="tex">\overline g</span> has coefficients in the vector space <span class="tex">V</span>, and is nonzero because those coefficients span <span class="tex">V</span>. Multiplication by any nonzero polynomial in <span class="tex">\kappa(\mathfrak p)[x]</span> is injective on <span class="tex">V[x]</span> (compare leading coefficients). Since <span class="tex">\overline f\,\overline g=0</span>, we get <span class="tex">\overline f=0</span>, so <span class="tex">I\subset\mathfrak p</span>. Since <span class="tex">I</span> is finitely generated, <span class="tex">I^NJ=0</span> for some <span class="tex">N</span>. Choose the largest <span class="tex">r</span> with <span class="tex">I^rJ\ne0</span>; a nonzero element of <span class="tex">I^rJ</span> annihilates <span class="tex">I</span>, and therefore <span class="tex">f</span>. The space <span class="tex">V</span> need not be a field or even a ring; this is why the vector-space argument is necessary.</p>
+<p>For (4), if <span class="tex">f</span> is not primitive, its coefficients lie in a maximal ideal <span class="tex">\mathfrak m</span> and those of <span class="tex">fg</span> do as well. Conversely, if <span class="tex">fg</span> is not primitive, its reduction is zero in the domain <span class="tex">(A/\mathfrak m)[x]</span> for some maximal ideal <span class="tex">\mathfrak m</span>. One factor must vanish, so one factor is not primitive.</p>
+</div></details>
+<h3 id="topic-17-1"><a href="#topic-17-1">Preparations used in the preceding proof</a></h3>
+<p>The manuscript recalls the following facts after the exercise. We keep that order, while supplying the omitted proofs.</p>
+<div class="statement lem" id="result-17-2"><div class="label"><a href="#result-17-2">Lemma 17.2 (The nilradical)</a></div>
+<p><span class="tex">\sqrt{(0)}=\bigcap_{\mathfrak p\in\operatorname{Spec}A}\mathfrak p</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>A nilpotent belongs to every prime. If <span class="tex">a</span> is not nilpotent, choose by Zorn's lemma an ideal maximal among those disjoint from <span class="tex">\{1,a,a^2,\ldots\}</span>. It is prime: if <span class="tex">uv</span> belongs to it but neither <span class="tex">u</span> nor <span class="tex">v</span> does, the two larger ideals meet the multiplicative set; multiplying the two resulting relations contradicts disjointness. This prime does not contain <span class="tex">a</span>.</p>
+</div></details>
+<div class="statement prop" id="result-17-3"><div class="label"><a href="#result-17-3">Proposition 17.3 (Determinant trick)</a></div>
+<p>Let <span class="tex">M</span> be generated by <span class="tex">m_1,\ldots,m_r</span> over <span class="tex">A</span>, and let <span class="tex">\phi\in\operatorname{End}_A(M)</span> satisfy <span class="tex">\phi(M)\subset IM</span>. Then <span class="tex">\phi^r+c_1\phi^{r-1}+\cdots+c_r=0</span>, where <span class="tex">c_j\in I^j</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Write <span class="tex">\phi(m_i)=\sum_j a_{ij}m_j</span> with <span class="tex">a_{ij}\in I</span> and <span class="tex">B=(a_{ij})</span>. With <span class="tex">\mathbf m=(m_1,\ldots,m_r)^t</span>, the matrix equation is</p>
+<div class="display"><span class="tex">(\phi I_r-B)\mathbf m=0,\qquad
+\operatorname{adj}(\phi I_r-B)(\phi I_r-B)\mathbf m
+=\det(\phi I_r-B)\mathbf m=0.</span></div>
+<p>Here <span class="tex">I_r</span> is the identity matrix, to distinguish it from the ideal <span class="tex">I</span>. The matrix <span class="tex">\phi I_r-B</span> annihilates the column of generators. Its entries lie in the commutative subring <span class="tex">A[\phi]\subset\operatorname{End}_A(M)</span>, so the adjugate identity applies. Thus <span class="tex">\det(\phi I_r-B)</span> annihilates all generators, and hence <span class="tex">M</span>. Expanding the determinant gives <span class="tex">c_j\in I^j</span>.</p>
+</div></details>
+<div class="statement cor" id="result-17-4"><div class="label"><a href="#result-17-4">Corollary 17.4 (Nakayama's lemma)</a></div>
+<p>If <span class="tex">M</span> is finitely generated and <span class="tex">IM=M</span>, there is <span class="tex">a\in1+I</span> with <span class="tex">aM=0</span>. In particular, for a local ring <span class="tex">(A,\mathfrak m)</span>, <span class="tex">\mathfrak mM=M</span> implies <span class="tex">M=0</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Apply the determinant trick to <span class="tex">\phi=\mathrm{id}_M</span>. In the local case, every element of <span class="tex">1+\mathfrak m</span> is a unit.</p>
+</div></details>
+<div class="statement ex" id="result-17-5"><div class="label"><a href="#result-17-5">Exercise 17.5 (Manuscript Exercise 2; Xiao's exam, 2023)</a></div>
+<p>Let <span class="tex">R\ne0</span> and <span class="tex">N=\sqrt{(0)}</span>. The following are equivalent: (a) <span class="tex">R/N</span> is a field; (b) every element of <span class="tex">R</span> is a unit or nilpotent; (c) <span class="tex">N</span> is the only prime ideal of <span class="tex">R</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>For (a)<span class="tex">\Rightarrow</span>(b), a nonnilpotent <span class="tex">x</span> has an inverse modulo <span class="tex">N</span>: <span class="tex">xy=1+n</span>. Since <span class="tex">n</span> is nilpotent, <span class="tex">1+n</span> is a unit, and so is <span class="tex">x</span>. For (b)<span class="tex">\Rightarrow</span>(c), if <span class="tex">ab</span> is nilpotent and neither factor is nilpotent, both are units, impossible. Thus <span class="tex">N</span> is prime. Every prime contains <span class="tex">N</span> and contains no units, so equals <span class="tex">N</span>. For (c)<span class="tex">\Rightarrow</span>(a), the nonzero ring <span class="tex">R/N</span> has only the prime ideal <span class="tex">(0)</span>, which must be maximal; hence it is a field.</p>
+</div></details>
+<p>For <span class="tex">R=\mathbf Z[x]/(x^p-1,p^n)</span>, with <span class="tex">p</span> prime and <span class="tex">n\geq1</span>, the element <span class="tex">p</span> is nilpotent and <span class="tex">(x-1)^p\in pR</span>. Consequently <span class="tex">x-1</span> is nilpotent, and</p>
+<div class="display"><span class="tex">N=(p,x-1),\qquad R/N\cong\mathbf F_p.</span></div>
+<p>Indeed the displayed quotient is reduced, giving the reverse inclusion for <span class="tex">N</span>.</p>
+</section>
+<section class="chapter" id="s-18">
+<h2><span class="kicker">Section 18</span><a href="#s-18">Nakayama's trick: one classical example</a></h2>
+<div class="statement ex" id="result-18-1"><div class="label"><a href="#result-18-1">Exercise 18.1 (Manuscript Exercise 3)</a></div>
+<p>A surjective endomorphism <span class="tex">T:M\to M</span> of a finitely generated module over a commutative ring <span class="tex">R</span> is an isomorphism.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Make <span class="tex">M</span> an <span class="tex">R[t]</span>-module by letting <span class="tex">t</span> act as <span class="tex">T</span>. It is still finitely generated, and <span class="tex">tM=M</span>. Nakayama's determinant-trick form gives a polynomial <span class="tex">1-tq(t)</span> annihilating <span class="tex">M</span>. Thus <span class="tex">Tq(T)=q(T)T=\mathrm{id}_M</span>.</p>
+</div></details>
+</section>
+<section class="chapter" id="s-19">
+<h2><span class="kicker">Section 19</span><a href="#s-19">Integral extension</a></h2>
+<div class="statement ex" id="result-19-1"><div class="label"><a href="#result-19-1">Exercise 19.1 (Manuscript Exercise 4)</a></div>
+<p>Let <span class="tex">k</span> have characteristic zero and let <span class="tex">C</span> be a finite type integral <span class="tex">k</span>-algebra containing <span class="tex">k[t]</span>, with <span class="tex">\operatorname{Frac}(C)</span> finite over <span class="tex">k(t)</span>. There is a maximal ideal <span class="tex">\mathfrak m\subset C</span> such that <span class="tex">k[t]/(\mathfrak m\cap k[t])\to C/\mathfrak m</span> is an isomorphism.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Put <span class="tex">L=\operatorname{Frac}(C)</span>. Characteristic zero makes <span class="tex">L/k(t)</span> separable, so the primitive element theorem gives <span class="tex">L=k(t)(\alpha)</span>. Write <span class="tex">C=k[t][\alpha_1,\ldots,\alpha_m]</span> and, with <span class="tex">n=[L:k(t)]</span>,</p>
+<div class="display"><span class="tex">\alpha_i=\sum_{j=0}^{n-1}\frac{g_{ij}(t)}{f_{ij}(t)}\alpha^j,
+\qquad g_{ij},f_{ij}\in k[t],\quad f_{ij}\ne0.</span></div>
+<p>To make these denominators invertible we must localize; putting them only into the single element <span class="tex">\alpha/\prod f_{ij}</span> would not justify the desired inclusion. Choose a primitive irreducible relation <span class="tex">h(t,x)=\sum_{q=0}^n f_q(t)x^q</span> for <span class="tex">\alpha</span>, and choose <span class="tex">0\ne d(t)</span> divisible by all the denominators and by the leading coefficient <span class="tex">f_n(t)</span>. Then</p>
+<div class="display"><span class="tex">C\subset B=k[t,1/d,\alpha]
+\cong k[t,1/d,x]/(h(t,x)).</span></div>
+<p>Indeed Gauss's lemma identifies the kernel before localization, and the leading coefficient of <span class="tex">h</span> becomes a unit after localization. In particular <span class="tex">B</span> is integral and finite over <span class="tex">k[t,1/d]</span>.</p>
+<p><em>Case 1: all the <span class="tex">f_q</span> are constant.</em> Then <span class="tex">h=h(x)\in k[x]</span> is irreducible. The handwritten construction uses an ideal <span class="tex">(p(t),x-t)</span>. We retain it with a translation that avoids the denominators: choose <span class="tex">c\in k</span> so that the irreducible polynomial <span class="tex">p(t)=h(t+c)</span> does not divide <span class="tex">d(t)</span>, and use <span class="tex">\mathfrak n=(p(t),x-t-c)</span> in <span class="tex">B</span>. There are infinitely many distinct monic translates in characteristic zero: the coefficient of <span class="tex">t^{n-1}</span> changes by <span class="tex">nc</span>. Only finitely many can divide <span class="tex">d</span>. Hence this choice is possible and <span class="tex">B/\mathfrak n\cong k[t]/(p)</span>.</p>
+<p><em>Case 2: some <span class="tex">f_q</span> is nonconstant.</em> Choose <span class="tex">j&gt;0</span> such that the coefficients <span class="tex">v_q</span> of <span class="tex">t^j</span> in the <span class="tex">f_q(t)</span> are not all zero. We need <span class="tex">u\in k</span> for which <span class="tex">\sum_{q=0}^n v_qu^q\ne0</span>. The manuscript uses the Vandermonde matrix: for distinct <span class="tex">u_0,\ldots,u_n</span>,</p>
+<div class="display"><span class="tex">\det\begin{pmatrix}
+1&amp;u_0&amp;\cdots&amp;u_0^n\\
+1&amp;u_1&amp;\cdots&amp;u_1^n\\
+\vdots&amp;\vdots&amp;&amp;\vdots\\
+1&amp;u_n&amp;\cdots&amp;u_n^n
+\end{pmatrix}
+=\prod_{0\leq r&lt;s\leq n}(u_s-u_r)\ne0.</span></div>
+<p>Thus the nonzero vector <span class="tex">(v_0,\ldots,v_n)</span> cannot evaluate to zero at all these points. There is one additional condition: <span class="tex">h(t,u)</span> must be coprime to <span class="tex">d</span>. For each irreducible factor <span class="tex">r(t)</span> of <span class="tex">d</span>, primitivity of <span class="tex">h</span> means that its image in <span class="tex">(k[t]/(r))[x]</span> is a nonzero polynomial, so only finitely many <span class="tex">u\in k</span> make that image vanish. Choose the <span class="tex">n+1</span> distinct <span class="tex">u_i</span> outside this finite set; the Vandermonde argument then supplies a good <span class="tex">u</span> for which <span class="tex">h(t,u)</span> is also nonconstant. If <span class="tex">p(t)</span> is any irreducible factor of <span class="tex">h(t,u)</span>, the ideal <span class="tex">\mathfrak n=(p(t),x-u)</span> in <span class="tex">B</span> has residue field <span class="tex">k[t]/(p)</span>.</p>
+<p>In either case set <span class="tex">\mathfrak m=\mathfrak n\cap C</span>. The diagram is</p>
+<div class="display"><img src="diagrams/diagram-23.svg?v=svg3" width="313" height="81" alt="An integral extension and the induced maps of residue fields"></div>
+<p>The composite on the bottom row is an isomorphism. Therefore the middle ring is the same field: <span class="tex">\mathfrak m</span> is maximal and the residue field does not change. This completes the two-case argument.</p>
+</div></details>
+<div class="statement lem" id="result-19-2"><div class="label"><a href="#result-19-2">Lemma 19.2</a></div>
+<p>If <span class="tex">\varphi:A\to B</span> is a homomorphism of finite type <span class="tex">k</span>-algebras, the contraction of every maximal ideal <span class="tex">\mathfrak n\subset B</span> is maximal in <span class="tex">A</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Zariski's lemma says <span class="tex">B/\mathfrak n</span> is finite-dimensional over <span class="tex">k</span>. The domain <span class="tex">A/\varphi^{-1}(\mathfrak n)</span> is a <span class="tex">k</span>-subspace, hence also finite-dimensional. Multiplication by a nonzero element is injective and therefore surjective; the domain is a field.</p>
+</div></details>
+<div class="statement rmk" id="result-19-3"><div class="label"><a href="#result-19-3">Remark 19.3 (Geometric application)</a></div>
+<p>If <span class="tex">f:X\to Y</span> is a morphism of finite type <span class="tex">k</span>-schemes in characteristic zero and <span class="tex">\dim\overline{f(X)}\geq1</span>, there is a closed <span class="tex">x\in X</span> such that <span class="tex">\kappa(f(x))\to\kappa(x)</span> is an isomorphism. Here is the reduction to Exercise <a class="xref" href="#result-19-1">19.1</a>. Restrict to affine opens in a reduced irreducible component whose image has positive dimension, and replace the target by the reduced closure of its image. Thus <span class="tex">A\subset B</span> are finite type domains with <span class="tex">\dim A\geq1</span>. Choose <span class="tex">t\in A</span> transcendental over <span class="tex">k</span>. A maximal ideal of <span class="tex">B\otimes_{k[t]}k(t)</span> has residue field finite over <span class="tex">k(t)</span> by Zariski's lemma. Its contraction <span class="tex">\mathfrak q\subset B</span> gives <span class="tex">C=B/\mathfrak q</span> satisfying the exercise. The resulting closed point has residue field equal to that of its image in <span class="tex">\operatorname{Spec}k[t]</span>; the intermediate residue field of its image in <span class="tex">Y</span> must then be the same. This is the argument underlying the same-residue-field problem in D. Harari's 2013 algebraic geometry examination.</p>
+</div>
+</section>
+<section class="chapter" id="s-20">
+<h2><span class="kicker">Section 20</span><a href="#s-20">A quick introduction to the prime spectrum</a></h2>
+<div class="statement df" id="result-20-1"><div class="label"><a href="#result-20-1">Definition 20.1</a></div>
+<p>For a ring <span class="tex">A</span>, put <span class="tex">\operatorname{Spec}A=\{\mathfrak p\subset A:
+\mathfrak p\text{ is prime}\}</span>. Its Zariski closed subsets are <span class="tex">V(I)=\{\mathfrak p:I\subset\mathfrak p\}</span> for ideals <span class="tex">I\subset A</span>. The basic opens are <span class="tex">D(f)=\operatorname{Spec}A\setminus V((f))</span>.</p>
+</div>
+<p>The identities <span class="tex">V(0)=\operatorname{Spec}A</span>, <span class="tex">V(1)=\varnothing</span>, <span class="tex">V(I)\cup V(J)=V(IJ)</span> and <span class="tex">\bigcap_\lambda V(I_\lambda)=V(\sum I_\lambda)</span> verify the topology. There are five basic properties to keep in mind.</p>
+<ol>
+<li>
+<p>A ring map <span class="tex">\varphi:A\to B</span> gives a continuous map <span class="tex">\operatorname{Spec}B\to\operatorname{Spec}A</span>, <span class="tex">\mathfrak q\mapsto\varphi^{-1}(\mathfrak q)</span>, since the inverse image of <span class="tex">V(I)</span> is <span class="tex">V(IB)</span>. This makes <span class="tex">\operatorname{Spec}</span> contravariant.</p>
+</li><li>
+<p>The quotient map identifies <span class="tex">\operatorname{Spec}(A/I)</span> with the closed subspace <span class="tex">V(I)</span>: primes in the quotient correspond exactly to primes in <span class="tex">A</span> containing <span class="tex">I</span>.</p>
+</li><li>
+<p>Localization identifies <span class="tex">\operatorname{Spec}A_f</span> with the open subspace <span class="tex">D(f)</span>: its primes correspond to primes of <span class="tex">A</span> not containing <span class="tex">f</span>.</p>
+</li><li>
+<p>The sets <span class="tex">D(f)</span> (also denoted <span class="tex">X_f</span>) form a basis. Indeed <span class="tex">\operatorname{Spec}A\setminus V(I)=\bigcup_{f\in I}D(f)</span> and <span class="tex">D(f)\cap D(g)=D(fg)</span>.</p>
+</li><li>
+<p>The space <span class="tex">\operatorname{Spec}A</span> is quasi-compact. Refine a cover by basic opens <span class="tex">D(f_i)</span>. If they cover, no prime can contain every <span class="tex">f_i</span>; therefore the ideal they generate is <span class="tex">A</span>. An expression <span class="tex">1=\sum_{i\in J}a_if_i</span> uses only finitely many indices, and the opens <span class="tex">D(f_i)</span> for <span class="tex">i\in J</span> still cover.</p>
+</li></ol>
+<div class="statement eg" id="result-20-2"><div class="label"><a href="#result-20-2">Example 20.2 (A point)</a></div>
+<p>For a field <span class="tex">k</span>, the only prime ideal is <span class="tex">(0)</span>, so <span class="tex">\operatorname{Spec}k</span> is one point, with residue field <span class="tex">k</span>.</p>
+</div>
+<div class="statement eg" id="result-20-3"><div class="label"><a href="#result-20-3">Example 20.3 (The complex affine line)</a></div>
+<p>The points of <span class="tex">\operatorname{Spec}\mathbf C[t]</span> are <span class="tex">(t-a)</span> for <span class="tex">a\in\mathbf C</span> and the generic point <span class="tex">\eta=(0)</span>. In general <span class="tex">\overline{\{\mathfrak p\}}=V(\mathfrak p)</span>, so the closed points have singleton closures while <span class="tex">\overline{\{\eta\}}</span> is the whole line. Its closed-point topology is cofinite, rather than the Euclidean topology.</p>
+</div>
+<div class="statement eg" id="result-20-4"><div class="label"><a href="#result-20-4">Example 20.4 (The real affine line)</a></div>
+<p>In <span class="tex">\mathbf R[t]</span>, closed points come from linear polynomials <span class="tex">t-a</span> and irreducible quadratics <span class="tex">t^2+bt+c</span> with <span class="tex">b^2-4c&lt;0</span>. The latter record pairs of conjugate nonreal roots. Their residue fields are <span class="tex">\mathbf C</span>, while the real closed points have residue field <span class="tex">\mathbf R</span>. There is again a generic point <span class="tex">(0)</span>, with residue field <span class="tex">\mathbf R(t)</span>.</p>
+</div>
+<div class="statement eg" id="result-20-5"><div class="label"><a href="#result-20-5">Example 20.5 (The arithmetic line)</a></div>
+<p><span class="tex">\operatorname{Spec}\mathbf Z=\{(0)\}\cup\{(p):p\text{ prime}\}</span>. The residue field at <span class="tex">(p)</span> is <span class="tex">\mathbf F_p</span>; at the generic point it is <span class="tex">\mathbf Q</span>. This is the arithmetic analogue of the preceding pictures.</p>
+</div>
+<p>The sketches below indicate specializations, rather than Euclidean distances. The real-line sketch illustrates one quadratic closed point through its conjugate roots; those roots together represent a single point of the spectrum.</p>
+<div class="display"><img src="diagrams/diagram-24.svg?v=svg3" width="388" height="135" alt="Spectra of the complex and real polynomial rings in one variable"></div>
+<div class="display"><img src="diagrams/diagram-25.svg?v=svg3" width="337" height="108" alt="Spec ℤ with its generic point and closed points at primes"></div>
+</section>
+    </article>
+    <div class="sequence"><a href="category-theory.html" rel="previous"><small>Previous</small>Category theory</a><a href="sheaves-and-stacks.html" rel="next"><small>Next</small>Functors of points, sheaves and stacks</a></div>
+    <footer><a href="#overview">Back to top</a><a href="../../index.html#teaching/honor-algebra-i-2026">All tutorials</a></footer>
+  </main>
+</div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>

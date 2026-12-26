@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Matrix Lie groups, symplectic bases, compactness and the topology of SO(3).">
+<meta name="referrer" content="no-referrer">
+<title>Examples of classical groups · Honor Algebra I · Yibin Wang</title>
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../section-art.css">
+<link rel="stylesheet" href="tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../vendor/katex/katex.min.js"></script>
+<script defer src="macros.js"></script>
+<script defer src="../categorical-local-langlands/note.js?v=toc-1"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Fall 2026</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<details name="chapters"><summary><span>1</span>Matrix Lie Groups</summary><div class="branch">
+<a class="section-start" href="#s-1">Section 1</a>
+<a class="l3" href="#s-1-1"><span>1.1</span>General linear groups</a>
+<a class="l3" href="#s-1-2"><span>1.2</span>Matrix Lie groups</a>
+<a class="l3" href="#s-1-3"><span>1.3</span>Examples: classical groups</a>
+</div></details>
+<a class="toc-root" href="#s-2"><span>2</span>General linear group and special linear group</a>
+<details name="chapters"><summary><span>3</span>Unitary and Orthogonal Groups</summary><div class="branch">
+<a class="section-start" href="#s-3">Section 3</a>
+<a class="l3" href="#s-3-1"><span>3.1</span>Supplement: generalized orthogonal and Lorentz groups</a>
+</div></details>
+<details name="chapters"><summary><span>4</span>Symplectic Groups</summary><div class="branch">
+<a class="section-start" href="#s-4">Section 4</a>
+<a class="l3" href="#s-4-1"><span>4.1</span>The Standard Symplectic Form</a>
+<a class="l3" href="#s-4-2"><span>4.2</span>Symplectic Bases</a>
+<a class="l3" href="#s-4-3"><span>4.3</span>Compact Symplectic Group</a>
+<a class="l3" href="#s-4-4"><span>4.4</span>Quaternion Algebra</a>
+<a class="l3" href="#s-4-5"><span>4.5</span>Eigenvectors of Unitary Matrices</a>
+</div></details>
+<details name="chapters"><summary><span>5</span>Topological Properties of Lie Groups</summary><div class="branch">
+<a class="section-start" href="#s-5">Section 5</a>
+<a class="l3" href="#s-5-1"><span>5.1</span>Compactness</a>
+<a class="l3" href="#s-5-2"><span>5.2</span>Connectedness</a>
+</div></details>
+<details name="chapters"><summary><span>6</span>Example: the Topology of SO(3)</summary><div class="branch">
+<a class="section-start" href="#s-6">Section 6</a>
+<a class="l3" href="#s-6-1"><span>6.1</span>Orientability of Connected Lie Groups</a>
+</div></details></nav>
+  </aside>
+  <main id="overview" tabindex="-1">
+    <article>
+      <header class="opening">
+        <span class="kicker">Tutorial 1 · Sep 10, 2026</span>
+        <h1>Examples of classical groups</h1>
+        <div class="reading-links">
+          <a href="../../assets/honor-algebra-i-tutorials-fall-2026.pdf?v=111" target="_blank" rel="noopener">Full notes (PDF)</a>
+          <a href="../../index.html#notes">All notes</a>
+        </div>
+        <details id="abstract"><summary>Use of AI</summary><p>These notes were prepared from handwritten manuscripts and working notes by the author, with the assistance of AI tools.</p>
+<p>More concretely, the AI's tasks included</p>
+<ul>
+<li>
+<p>selecting, organizing, and presenting the relevant material in the present form;</p>
+</li><li>
+<p>supplementing mathematical details and intermediate arguments;</p>
+</li><li>
+<p>generating and refining the corresponding TeX source;</p>
+</li><li>
+<p>proofreading the exposition and assisting with subsequent revisions and expansions.</p>
+</li></ul>
+<p>The earlier edition records a human audit of its mathematical content. The continuation was transcribed and mathematically revised with AI assistance at the author's request; its corrections are documented in a separate report and remain subject to the author's review.</p></details>
+      </header>
+<section class="chapter" id="s-1">
+<h2><span class="kicker">Section 1</span><a href="#s-1">Matrix Lie Groups</a></h2>
+<h3 id="s-1-1"><span class="number">1.1</span> <a href="#s-1-1">General linear groups</a></h3>
+<p>The general linear groups are</p>
+<div class="display"><span class="tex">\mathrm{GL}_n(R)
+=
+\left\{A\in M_n(R)\mid A\text{ is invertible}\right\}.</span></div>
+<p>Equivalently, <span class="tex">\det(A)\in R^\times.</span> Here <span class="tex">R</span> is a (commutative) ring.</p>
+<h3 id="s-1-2"><span class="number">1.2</span> <a href="#s-1-2">Matrix Lie groups</a></h3>
+<div class="statement df" id="result-1-1"><div class="label"><a href="#result-1-1">Definition 1.1</a></div>
+<p>A matrix Lie group is a subgroup</p>
+<div class="display"><span class="tex">G\subseteq \mathrm{GL}_n(\mathbb C)</span></div>
+<p>that is closed (in the topology induced from <span class="tex">\mathrm{GL}_n(\mathbb C)</span>). Equivalently, if <span class="tex">A_m\in G</span> and <span class="tex">A_m\to A</span> (under the Euclidean topology) with <span class="tex">A\in\mathrm{GL}_n(\mathbb C)</span>, then <span class="tex">A\in G</span>.</p>
+</div>
+<div class="statement eg" id="result-1-2"><div class="label"><a href="#result-1-2">Example 1.2</a></div>
+<ul>
+<li>
+<p><span class="tex">\mathrm{GL}_n(\mathbb C)</span> is not closed as a subset of <span class="tex">M_n(\mathbb C)</span>.</p>
+</li><li>
+<p><span class="tex">\mathbb C^\times</span> is not closed as a subset of <span class="tex">\mathbb C</span>.</p>
+</li><li>
+<div class="display"><span class="tex">G=
+\left\{
+\begin{pmatrix}
+e^{it} &amp; 0\\
+0 &amp; e^{i\theta t}
+\end{pmatrix}
+\;\middle|\; t\in\mathbb R
+\right\},</span></div>
+<p>with <span class="tex">\theta\in\mathbb R\setminus\mathbb Q</span>. Its closure is the torus</p>
+<div class="display"><span class="tex">G=
+\left\{
+\begin{pmatrix}
+e^{ix} &amp; 0\\
+0 &amp; e^{iy}
+\end{pmatrix}
+\;\middle|\; x,y\in\mathbb R
+\right\},</span></div>
+</li></ul>
+</div>
+<h3 id="s-1-3"><span class="number">1.3</span> <a href="#s-1-3">Examples: classical groups</a></h3>
+<p>Three types are listed:</p>
+<ul>
+<li>
+<p>general and special linear groups;</p>
+</li><li>
+<p>unitary and orthogonal groups;</p>
+</li><li>
+<p>symplectic groups.</p>
+</li></ul>
+<p>In the rest sections, we will talk about these groups in detail.</p>
+</section>
+<section class="chapter" id="s-2">
+<h2><span class="kicker">Section 2</span><a href="#s-2">General linear group and special linear group</a></h2>
+<div class="statement df" id="result-2-1"><div class="label"><a href="#result-2-1">Definition 2.1</a></div>
+<p>Let <span class="tex">R</span> be a ring (e.g. <span class="tex">R=\BBR,\BBC</span>). The <i>general linear group</i> is</p>
+<div class="display"><span class="tex">\mathrm{GL}_n(R)
+=
+\left\{A\in M_n(R)\mid \det A\in R^\times\right\}.</span></div>
+<p>The <i>special linear group</i> is</p>
+<div class="display"><span class="tex">\mathrm{SL}_n(R)
+=
+\left\{A\in M_n(R)\mid \det A=1\right\}.</span></div>
+</div>
+</section>
+<section class="chapter" id="s-3">
+<h2><span class="kicker">Section 3</span><a href="#s-3">Unitary and Orthogonal Groups</a></h2>
+<p>First, recall that the columns of a matrix <span class="tex">A\in M_n(\mathbb C)</span> are orthonormal if and only if</p>
+<div class="display"><span class="tex">\sum_{k=1}^n \overline{A_{ki}}A_{kj}=\delta_{ij}.</span></div>
+<p>Equivalently,</p>
+<div class="display"><span class="tex">\sum_{k=1}^n (A^*)_{ik}A_{kj}=\delta_{ij},
+\qquad\text{or}\qquad
+A^*A=I,</span></div>
+<p>where <span class="tex">A^*=\overline{A}^{\,t}</span> is the adjoint (conjugate-transpose) matrix.</p>
+<div class="statement df" id="result-3-1"><div class="label"><a href="#result-3-1">Definition 3.1</a></div>
+<p>The <i>unitary group</i> is</p>
+<div class="display"><span class="tex">\rmU(n)=\{A\in\mathrm{GL}_n(\mathbb C)\mid A^*=A^{-1}\}.</span></div>
+<p>The <i>special unitary group</i> is</p>
+<div class="display"><span class="tex">\rmSU(n)=\rmU(n)\cap\mathrm{SL}_n(\mathbb C).</span></div>
+<p>We sometimes also write them as <span class="tex">\rmU_n(\BBC)</span> and <span class="tex">\rmSU_n(\BBC)</span>.</p>
+</div>
+<p>Next, recall that a real matrix is orthogonal if and only if <span class="tex">A^t=A^{-1}.</span> Thus we may define the <i>orthogonal group</i>(resp. <i>special orthogonal group</i>) to be</p>
+<div class="display"><span class="tex">\rmO(n)=\{A\in\mathrm{GL}_n(\mathbb R)\mid A^t=A^{-1}\},
+\qquad
+\rmSO(n)=\rmO(n)\cap\mathrm{SL}_n(\mathbb R).</span></div>
+<p>As usual, we sometimes write them as <span class="tex">\rmO_n(\BBR)</span> and <span class="tex">\rmSO_n(\BBR)</span>.</p>
+<div class="statement rmk" id="result-3-2"><div class="label"><a href="#result-3-2">Remark 3.2</a></div>
+<p>Consider the following bilinear form on <span class="tex">\mathbb R^n</span>:</p>
+<div class="display"><span class="tex">\langle-,-\rangle:\mathbb R^n\times\mathbb R^n\longrightarrow\mathbb R</span></div>
+<p>of the form</p>
+<div class="display"><span class="tex">\langle x,y\rangle=\sum_{i=1}^n x_i y_i</span></div>
+<p>in the standard Euclidean case. In matrix notation, this is <span class="tex">\langle x,y\rangle=x^t y.</span> For <span class="tex">A\in\mathrm{GL}_n(\mathbb R)</span>, the condition</p>
+<div class="display"><span class="tex">\langle Ax,Ay\rangle=\langle x,y\rangle
+\quad\text{for all }x,y\in\mathbb R^n</span></div>
+<p>is equivalent to <span class="tex">A^tA=I.</span> Hence <span class="tex">\rmO(n)</span> is the group of linear transformations preserving the standard Euclidean bilinear form, i.e., the group of isometries of <span class="tex">\BBR^n</span>.</p>
+<p>If one replaces <span class="tex">\langle-,-\rangle</span> with the standard inner product on <span class="tex">\BBC^n</span>, one finds <span class="tex">\rmU(n)</span> is the group of linear transformations preserving complex inner product.</p>
+</div>
+<h3 id="s-3-1"><span class="number">3.1</span> <a href="#s-3-1">Supplement: generalized orthogonal and Lorentz groups</a></h3>
+<p>For <span class="tex">n,k\in\mathbb N</span>, define a symmetric bilinear form on <span class="tex">\mathbb R^{n+k}</span> by</p>
+<div class="display"><span class="tex">[x,y]
+=
+\sum_{i=1}^{n}x_i y_i-\sum_{i=n+1}^{n+k}x_i y_i.</span></div>
+<p>Its matrix is</p>
+<div class="display"><span class="tex">J_{n,k}=
+\begin{pmatrix}
+I_n&amp;0\\
+0&amp;-I_k
+\end{pmatrix},
+\qquad
+[x,y]=x^t J_{n,k}y.</span></div>
+<p>The <i>generalized orthogonal group</i> is</p>
+<div class="display"><span class="tex">\rmO(n,k)
+=
+\{A\in M_{n+k}(\mathbb R)\mid A^t J_{n,k}A=J_{n,k}\}.</span></div>
+<p>The <i>special generalized orthogonal group</i> is <span class="tex">\rmSO(n,k)=\rmO(n,k)\cap\mathrm{SL}_{n+k}(\mathbb R).</span> In particular, <span class="tex">\rmO(3,1)</span> is sometimes called the <i>Lorentz group</i>.</p>
+</section>
+<section class="chapter" id="s-4">
+<h2><span class="kicker">Section 4</span><a href="#s-4">Symplectic Groups</a></h2>
+<h3 id="s-4-1"><span class="number">4.1</span> <a href="#s-4-1">The Standard Symplectic Form</a></h3>
+<div class="statement df" id="result-4-1"><div class="label"><a href="#result-4-1">Definition 4.1</a></div>
+<p>The standard skew-symmetric bilinear form on <span class="tex">\R^{2n}</span> is</p>
+<div class="display"><span class="tex">\omega(x,y)
+=
+\sum_{j=1}^{n}
+\left(
+x_jy_{n+j}-x_{n+j}y_j
+\right).</span></div>
+</div>
+<p>Let</p>
+<div class="display"><span class="tex">\Omega
+=
+\begin{pmatrix}
+0&amp;I_n\\
+-I_n&amp;0
+\end{pmatrix}.</span></div>
+<p>Then <span class="tex">\Omega^2=-I_{2n}</span> and <span class="tex">\omega(x,y)=x^t\Omega y.</span></p>
+<div class="statement df" id="result-4-2"><div class="label"><a href="#result-4-2">Definition 4.2</a></div>
+<p>The <i>symplectic group</i> is</p>
+<div class="display"><span class="tex">\rmSp(n,\R)
+=
+\left\{
+A\in M_{2n}(\R)
+\;\middle|\;
+\omega(Ax,Ay)=\omega(x,y)
+\right\}.</span></div>
+<p>Equivalently,</p>
+<div class="display"><span class="tex">\rmSp(n,\R)
+=
+\left\{
+A\in\rmGL_{2n}(\R)
+\;\middle|\;
+A^t\Omega A=\Omega
+\right\}.</span></div>
+<p>Sometimes, we write it as <span class="tex">\rmSp_n(\BBR)</span>. If one replaces <span class="tex">M_{2n}(\BBR)</span> with <span class="tex">M_{2n}(\BBC)</span>, then one get <span class="tex">\rmSp_n(\BBC)</span>.</p>
+</div>
+<div class="statement prop" id="result-4-3"><div class="label"><a href="#result-4-3">Proposition 4.3</a></div>
+<p>For every</p>
+<div class="display"><span class="tex">A\in\rmSp(n,\C),</span></div>
+<p>one has</p>
+<div class="display"><span class="tex">\det A=1.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>First, from <span class="tex">A^t\Omega A=\Omega</span> we obtain <span class="tex">(\det A)^2\det\Omega=\det\Omega.</span> Hence <span class="tex">(\det A)^2=1,</span> so <span class="tex">\det A=\pm1.</span> Let <span class="tex">e_1,\ldots,e_n,f_1,\ldots,f_n</span> be the standard basis. Then</p>
+<div class="display"><span class="tex">\omega(e_i,e_j)=0,
+\qquad
+\omega(f_i,f_j)=0,
+\qquad
+\omega(e_i,f_j)=\delta_{ij}.</span></div>
+<p>Consider <span class="tex">\omega^n</span>. Viewed as an element in <span class="tex">\bigwedge^2 V^*</span>, we know</p>
+<div class="display"><span class="tex">\omega
+=
+\sum_{i=1}^{n}e_i^*\wedge f_i^*,</span></div>
+<p>hence we have</p>
+<div class="display"><span class="tex">\omega^n
+=
+n!
+\left(
+e_1^*\wedge f_1^*
+\wedge\cdots\wedge
+e_n^*\wedge f_n^*
+\right)
+\neq0.</span></div>
+<p>Since <span class="tex">A</span> preserves <span class="tex">\omega</span>, <span class="tex">A^*\omega=\omega,</span> and therefore <span class="tex">A^*(\omega^n)=\omega^n.</span> On the other hand, for any linear transformation <span class="tex">A</span>, <span class="tex">A^*(\omega^n)=(\det A)\omega^n.</span> Since <span class="tex">\omega^n\neq0</span>, it follows that <span class="tex">\det A=1.</span></p>
+</div></details>
+<h3 id="s-4-2"><span class="number">4.2</span> <a href="#s-4-2">Symplectic Bases</a></h3>
+<div class="statement df" id="result-4-4"><div class="label"><a href="#result-4-4">Definition 4.4</a></div>
+<p>A basis</p>
+<div class="display"><span class="tex">(e_1,\ldots,e_n,f_1,\ldots,f_n)</span></div>
+<p>of <span class="tex">\R^{2n}</span> is called a <i>symplectic basis</i> if</p>
+<div class="display"><span class="tex">\omega(e_i,e_j)=0,
+\qquad
+\omega(f_i,f_j)=0,
+\qquad
+\omega(e_i,f_j)=\delta_{ij}.</span></div>
+</div>
+<div class="statement prop" id="result-4-5"><div class="label"><a href="#result-4-5">Proposition 4.5</a></div>
+<p>If</p>
+<div class="display"><span class="tex">A\in\rmSp(n,\R),</span></div>
+<p>then <span class="tex">A</span> sends a symplectic basis to a symplectic basis.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>This follows immediately from <span class="tex">\omega(Ax,Ay)=\omega(x,y).</span></p>
+</div></details>
+<h3 id="s-4-3"><span class="number">4.3</span> <a href="#s-4-3">Compact Symplectic Group</a></h3>
+<div class="statement df" id="result-4-6"><div class="label"><a href="#result-4-6">Definition 4.6</a></div>
+<p>The <i>compact symplectic group</i> is</p>
+<div class="display"><span class="tex">\rmSp(n)
+=
+\rmSp(n,\C)\cap\rmU(2n).</span></div>
+<p>Thus <span class="tex">\rmSp(n)</span> preserves both the symplectic form <span class="tex">\omega</span> and the standard Hermitian inner product <span class="tex">\langle-,-\rangle</span>.</p>
+</div>
+<p>Recall that <span class="tex">\rmSp(n)=\rmSp(n,\C)\cap\rmU(2n)</span> in the standard complex realization.</p>
+<p>Define the conjugate-linear map <span class="tex">J:\C^{2n}\longrightarrow\C^{2n}</span> by</p>
+<div class="display"><span class="tex">J(\alpha,\beta)=(-\overline{\beta},\overline{\alpha}),
+\qquad
+\alpha,\beta\in\C^n.</span></div>
+<p>Thus <span class="tex">J^2=-I_{2n}.</span> For <span class="tex">z,w\in\C^{2n}</span>, <span class="tex">\omega(z,w)=\langle Jz,w\rangle.</span> Moreover,</p>
+<div class="display"><span class="tex">\langle Jz,w\rangle
+=
+-\langle z,Jw\rangle
+=
+-\overline{\langle Jw,z\rangle}.</span></div>
+<div class="statement prop" id="result-4-7"><div class="label"><a href="#result-4-7">Proposition 4.7</a></div>
+<p>If</p>
+<div class="display"><span class="tex">U\in\rmU(2n),</span></div>
+<p>then</p>
+<div class="display"><span class="tex">U\in\rmSp(n)
+\quad\Longleftrightarrow\quad
+UJ=JU.</span></div>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Suppose first that <span class="tex">U\in\rmU(2n)\cap\rmSp(n).</span> For <span class="tex">z,w\in\C^{2n}</span>, <span class="tex">\omega(Uz,Uw)=\omega(z,w).</span> Using <span class="tex">\omega(z,w)=\langle Jz,w\rangle,</span> we obtain <span class="tex">\langle JUz,Uw\rangle = \langle Jz,w\rangle.</span> Since <span class="tex">U</span> is unitary, <span class="tex">\langle U^{-1}JU z,w\rangle = \langle Jz,w\rangle.</span> Hence <span class="tex">U^{-1}JU=J,</span> and therefore <span class="tex">UJ=JU.</span> Conversely, if <span class="tex">U</span> is unitary and commutes with <span class="tex">J</span>, then</p>
+<div class="display"><span class="tex">\omega(Uz,Uw)
+=
+\langle JUz,Uw\rangle
+=
+\langle UJz,Uw\rangle
+=
+\langle Jz,w\rangle
+=
+\omega(z,w).</span></div>
+<p>Thus <span class="tex">U\in\rmSp(n).</span></p>
+</div></details>
+<h3 id="s-4-4"><span class="number">4.4</span> <a href="#s-4-4">Quaternion Algebra</a></h3>
+<div class="statement df" id="result-4-8"><div class="label"><a href="#result-4-8">Definition 4.8</a></div>
+<p>The <i>quaternion algebra</i> <span class="tex">\mathbb H</span> is the <span class="tex">4</span>-dimensional <span class="tex">\R</span>-algebra generated by</p>
+<div class="display"><span class="tex">1,i,j,k</span></div>
+<p>subject to the relations</p>
+<div class="display"><span class="tex">i^2=j^2=k^2=-1,</span></div>
+<div class="display"><span class="tex">ij=k,\qquad ji=-k,</span></div>
+<div class="display"><span class="tex">jk=i,\qquad kj=-i,</span></div>
+<div class="display"><span class="tex">ki=j,\qquad ik=-j.</span></div>
+</div>
+<p>Thus <span class="tex">\mathbb H = \R\langle 1,i,j,k\rangle.</span></p>
+<div class="statement rmk" id="result-4-9"><div class="label"><a href="#result-4-9">Remark 4.9</a></div>
+<p>The <i>quaternion group</i> is <span class="tex">Q_8=\{\pm1,\pm i,\pm j,\pm k\}.</span> This is a finite group of order <span class="tex">8</span>.</p>
+</div>
+<div class="statement rmk" id="result-4-10"><div class="label"><a href="#result-4-10">Remark 4.10</a></div>
+<p>The conjugate-linear map <span class="tex">J</span> satisfies <span class="tex">J(i z)=iJ(z), \qquad J^2=-I.</span> In particular, <span class="tex">J</span> behaves like multiplication by a quaternionic unit.</p>
+<p>Define <span class="tex">K=iJ.</span> Since <span class="tex">J</span> is conjugate-linear, <span class="tex">K^2 = (iJ)(iJ) = i\overline{i}\,J^2 = -i^2 = -1.</span> Hence <span class="tex">iI,\ J,\ K</span> satisfy the same relations as <span class="tex">i,j,k.</span> Consequently, <span class="tex">\C^{2n}</span> becomes a left <span class="tex">\mathbb H</span>-module by <span class="tex">i\cdot z=iz, \qquad j\cdot z=Jz, \qquad k\cdot z=Kz=iJz.</span></p>
+</div>
+<p>Thus, for <span class="tex">U\in\rmSp(n),</span> we have <span class="tex">UJ=JU</span> and hence <span class="tex">UK=KU.</span> Therefore <span class="tex">U\in\rmSp(n)</span> if and only if <span class="tex">U</span> is quaternion-linear and preserves the Hermitian form.</p>
+<h3 id="s-4-5"><span class="number">4.5</span> <a href="#s-4-5">Eigenvectors of Unitary Matrices</a></h3>
+<div class="statement fact" id="fact-1"><div class="label"><a href="#fact-1">Fact</a></div>
+<p>Every <span class="tex">U\in \rmU(2n)</span> has an orthonormal basis of eigenvectors, with all eigenvalues having absolute value <span class="tex">1</span>.</p>
+</div>
+<div class="statement thm" id="result-4-11"><div class="label"><a href="#result-4-11">Theorem 4.11</a></div>
+<p>Let</p>
+<div class="display"><span class="tex">U\in\rmSp(n).</span></div>
+<p>Then there exist orthonormal vectors</p>
+<div class="display"><span class="tex">u_1,\ldots,u_n,v_1,\ldots,v_n\in\C^{2n}</span></div>
+<p>such that:</p>
+<ol class="parentheses">
+<li>
+<div class="display"><span class="tex">Ju_j=v_j;</span></div>
+</li><li>
+<p>there exist</p>
+<div class="display"><span class="tex">\theta_1,\ldots,\theta_n\in\R</span></div>
+<p>such that</p>
+<div class="display"><span class="tex">\begin{cases}
+Uu_j=e^{i\theta_j}u_j,\\[2mm]
+Uv_j=e^{-i\theta_j}v_j;
+\end{cases}</span></div>
+</li><li>
+<div class="display"><span class="tex">\omega(u_j,u_k)=0,
+\qquad
+\omega(v_j,v_k)=0,</span></div>
+<p>and</p>
+<div class="display"><span class="tex">\omega(u_j,v_k)=\delta_{jk}.</span></div>
+</li></ol>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>We first prove the following lem.</p>
+<div class="statement lem" id="result-4-12"><div class="label"><a href="#result-4-12">Lemma 4.12</a></div>
+<p>Suppose</p>
+<div class="display"><span class="tex">V\subseteq\C^{2n}</span></div>
+<p>is invariant under <span class="tex">J</span>. Then <span class="tex">V^\perp</span> is also invariant under <span class="tex">J</span>, where <span class="tex">\perp</span> is taken with respect to the standard Hermitian inner product. Furthermore, <span class="tex">V</span> and <span class="tex">V^\perp</span> are orthogonal with respect to <span class="tex">\omega</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Let <span class="tex">w\in V^\perp,\qquad z\in V.</span> Since <span class="tex">V</span> is <span class="tex">J</span>-invariant, <span class="tex">Jz\in V.</span> Using <span class="tex">\langle Jw,z\rangle = -\langle w,Jz\rangle,</span> we obtain <span class="tex">\langle Jw,z\rangle=0.</span> Thus <span class="tex">Jw\in V^\perp.</span> Hence <span class="tex">V^\perp</span> is <span class="tex">J</span>-invariant.</p>
+<p>Moreover, <span class="tex">\omega(z,w) = \langle Jz,w\rangle = 0,</span> since <span class="tex">Jz\in V</span> and <span class="tex">w\in V^\perp</span>. Thus <span class="tex">V</span> and <span class="tex">V^\perp</span> are orthogonal with respect to <span class="tex">\omega</span>.</p>
+</div></details>
+<p>Now let <span class="tex">U\in\rmU(2n)\cap\rmSp(n).</span> Choose a normalized eigenvector <span class="tex">u_1</span> of <span class="tex">U</span>:</p>
+<div class="display"><span class="tex">Uu_1=e^{i\theta_1}u_1.</span></div>
+<p>Put <span class="tex">v_1=Ju_1.</span> Since <span class="tex">UJ=JU</span> and <span class="tex">J</span> is conjugate-linear,</p>
+<div class="display"><span class="tex">Uv_1
+=
+UJu_1
+=
+JUu_1
+=
+J(e^{i\theta_1}u_1)
+=
+e^{-i\theta_1}Ju_1
+=
+e^{-i\theta_1}v_1.</span></div>
+<p>Consider <span class="tex">\langle u_1,v_1\rangle^\perp.</span> The lem shows that this orthogonal complement is invariant under <span class="tex">J</span>. Since <span class="tex">U</span> is unitary, it is also invariant under <span class="tex">U</span>.</p>
+<p>We may therefore repeat the argument inductively and obtain <span class="tex">u_1,\ldots,u_n,v_1,\ldots,v_n</span> with the required properties.</p>
+</div></details>
+</section>
+<section class="chapter" id="s-5">
+<h2><span class="kicker">Section 5</span><a href="#s-5">Topological Properties of Lie Groups</a></h2>
+<h3 id="s-5-1"><span class="number">5.1</span> <a href="#s-5-1">Compactness</a></h3>
+<div class="statement df" id="result-5-1"><div class="label"><a href="#result-5-1">Definition 5.1</a></div>
+<p>A subgroup</p>
+<div class="display"><span class="tex">G\subseteq\rmGL_n(\C)</span></div>
+<p>is called <i>compact</i> if it is compact in the usual topology inherited from <span class="tex">M_n(\C)\cong\R^{2n^2}</span>.</p>
+</div>
+<div class="statement fact" id="fact-2"><div class="label"><a href="#fact-2">Fact (Heine–Borel)</a></div>
+<p>A subset of a finite-dimensional real vector space is compact if and only if it is closed and bounded.</p>
+</div>
+<div class="statement eg" id="result-5-2"><div class="label"><a href="#result-5-2">Example 5.2</a></div>
+<p>The groups</p>
+<div class="display"><span class="tex">\rmO(n),\qquad \rmSO(n),\qquad \rmU(n),\qquad \rmSU(n),\qquad \rmSp(n)</span></div>
+<p>are compact.</p>
+</div>
+<p>For example, for <span class="tex">O(n)</span>, <span class="tex">A^tA=I</span> implies that the entries of <span class="tex">A</span> are bounded, while the defining equation shows that <span class="tex">O(n)</span> is closed.</p>
+<div class="statement eg" id="result-5-3"><div class="label"><a href="#result-5-3">Example 5.3</a></div>
+<p>The group <span class="tex">\rmSL_n(\R)</span> is not compact. Indeed,</p>
+<div class="display"><span class="tex">\begin{pmatrix}
+t&amp; &amp; &amp;\\
+&amp; t^{-1}&amp; &amp;\\
+&amp; &amp;1&amp;\\
+&amp; &amp; &amp;\ddots
+\end{pmatrix}
+\in\rmSL_n(\R)</span></div>
+<p>for <span class="tex">t&gt;0</span>, and this family is unbounded as <span class="tex">t\longrightarrow\infty.</span></p>
+</div>
+<h3 id="s-5-2"><span class="number">5.2</span> <a href="#s-5-2">Connectedness</a></h3>
+<div class="statement df" id="result-5-4"><div class="label"><a href="#result-5-4">Definition 5.4</a></div>
+<p>A topological group <span class="tex">G</span> is called <i>connected</i> if it is connected as a topological space.</p>
+<p>Equivalently, in the setting considered here, we will often use path-connectedness: for every <span class="tex">A,B\in G</span>, there exists a continuous path</p>
+<div class="display"><span class="tex">A(t):[0,1]\longrightarrow G</span></div>
+<p>such that</p>
+<div class="display"><span class="tex">A(0)=A,\qquad A(1)=B.</span></div>
+</div>
+<div class="statement df" id="result-5-5"><div class="label"><a href="#result-5-5">Definition 5.5</a></div>
+<p>The <i>identity component</i> of <span class="tex">G</span>, denoted</p>
+<div class="display"><span class="tex">G^\circ,</span></div>
+<p>is the connected component of the identity element.</p>
+</div>
+<div class="statement prop" id="result-5-6"><div class="label"><a href="#result-5-6">Proposition 5.6</a></div>
+<p>The identity component</p>
+<div class="display"><span class="tex">G^\circ</span></div>
+<p>is a normal subgroup of <span class="tex">G</span>.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Since multiplication and inversion are continuous, <span class="tex">G^\circ</span> is a subgroup. For any <span class="tex">g\in G</span>, the conjugation map <span class="tex">x\longmapsto gxg^{-1}</span> is a homeomorphism fixing the identity. Therefore it preserves the connected component of the identity:</p>
+<div class="display"><span class="tex">gG^\circ g^{-1}=G^\circ.</span></div>
+<p>Hence <span class="tex">G^\circ\triangleleft G.</span></p>
+</div></details>
+<div class="statement prop" id="result-5-7"><div class="label"><a href="#result-5-7">Proposition 5.7</a></div>
+<p>For <span class="tex">n\geq1</span>,</p>
+<div class="display"><span class="tex">\rmGL_n(\C)</span></div>
+<p>is connected, and</p>
+<div class="display"><span class="tex">\rmSL_n(\C)</span></div>
+<p>is connected for <span class="tex">n\geq1</span>.</p>
+</div>
+<div class="statement prop" id="result-5-8"><div class="label"><a href="#result-5-8">Proposition 5.8</a></div>
+<p>The groups</p>
+<div class="display"><span class="tex">\rmU(n)
+\qquad\text{and}\qquad
+\rmSU(n)</span></div>
+<p>are connected.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>For <span class="tex">\rmU(n)</span>, let <span class="tex">U\in \rmU(n).</span> By the spectral theorem,</p>
+<div class="display"><span class="tex">U
+=
+V
+\operatorname{diag}
+(e^{i\theta_1},\ldots,e^{i\theta_n})
+V^{-1}.</span></div>
+<p>Define</p>
+<div class="display"><span class="tex">U(t)
+=
+V
+\operatorname{diag}
+(e^{it\theta_1},\ldots,e^{it\theta_n})
+V^{-1},
+\qquad
+0\leq t\leq1.</span></div>
+<p>Then <span class="tex">U(0)=I,\qquad U(1)=U,</span> and <span class="tex">U(t)\in U(n).</span> Thus <span class="tex">U(n)</span> is path-connected.</p>
+<p>The same argument, with the condition</p>
+<div class="display"><span class="tex">\sum_j\theta_j\equiv0\pmod{2\pi},</span></div>
+<p>gives the connectedness of <span class="tex">SU(n)</span>.</p>
+</div></details>
+<div class="statement prop" id="result-5-9"><div class="label"><a href="#result-5-9">Proposition 5.9</a></div>
+<p>The group</p>
+<div class="display"><span class="tex">SO(n)</span></div>
+<p>is connected.</p>
+</div>
+<details class="proof" open><summary>Sketch</summary><div>
+<p>Use rotations in two-dimensional coordinate planes to move the columns of an element of <span class="tex">SO(n)</span> successively to the standard basis vectors. This gives a path from any element of <span class="tex">SO(n)</span> to the identity.</p>
+</div></details>
+</section>
+<section class="chapter" id="s-6">
+<h2><span class="kicker">Section 6</span><a href="#s-6">Example: the Topology of <span class="tex">SO(3)</span></a></h2>
+<div class="statement eg" id="result-6-1"><div class="label"><a href="#result-6-1">Example 6.1</a></div>
+<p>There is a homeomorphism <span class="tex">SO(3)\cong\BBR\BBP^3.</span></p>
+</div>
+<div class="statement rmk" id="result-6-2"><div class="label"><a href="#result-6-2">Remark 6.2</a></div>
+<p>In particular, <span class="tex">\BBR\BBP^3</span> is a <span class="tex">3</span>-dimensional manifold, and it can be embedded into <span class="tex">\R^5</span>. Moreover, <span class="tex">\BBR\BBP^3</span> is orientable.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Let <span class="tex">S^2\subseteq\R^3.</span> For <span class="tex">v\in S^2,</span> choose <span class="tex">R_{v,\theta}\in SO(3)</span> to be the rotation by angle <span class="tex">\theta</span> in the plane orthogonal to <span class="tex">v</span>, with the prescribed orientation.</p>
+<p>Choose an oriented orthonormal basis <span class="tex">(u_1,u_2)</span> of <span class="tex">v^\perp</span> such that <span class="tex">\det(u_1,u_2,v)&gt;0.</span> Then <span class="tex">R_{v,\theta}</span> is the corresponding rotation in the plane <span class="tex">v^\perp</span>.</p>
+<p>The rotation satisfies <span class="tex">R_{v,\theta}=R_{-v,-\theta}.</span> Moreover, every element of <span class="tex">SO(3)</span> can be expressed as <span class="tex">R_{v,\theta}</span> for some <span class="tex">v\in S^2, \qquad \theta\in[-\pi,\pi].</span> At <span class="tex">\theta=\pi</span> and <span class="tex">\theta=-\pi</span> the points</p>
+<div class="display"><span class="tex">(v,\pi)
+\qquad\text{and}\qquad
+(-v,-\pi)</span></div>
+<p>give the same rotation.</p>
+<p>Thus the quotient description gives <span class="tex">S^3/\{\pm1\} \cong SO(3).</span> Since <span class="tex">S^3/\{\pm1\}\cong\BBR\BBP^3,</span> we obtain <span class="tex">SO(3)\cong\BBR\BBP^3.</span></p>
+</div></details>
+<div class="statement rmk" id="result-6-3"><div class="label"><a href="#result-6-3">Remark 6.3</a></div>
+<p>The identification gives <span class="tex">\BBR\BBP^3 \cong SO(3) \subseteq M_3(\R) \cong\R^9.</span></p>
+</div>
+<h3 id="s-6-1"><span class="number">6.1</span> <a href="#s-6-1">Orientability of Connected Lie Groups</a></h3>
+<div class="statement fact" id="fact-3"><div class="label"><a href="#fact-3">Fact</a></div>
+<p>Every connected Lie group is orientable.</p>
+</div>
+<details class="proof" open><summary>Proof</summary><div>
+<p>Let <span class="tex">G</span> be a connected Lie group and choose a basis <span class="tex">v_1,\ldots,v_n</span> of the tangent space <span class="tex">T_eG.</span> For every <span class="tex">g\in G</span>, left translation <span class="tex">L_g:G\longrightarrow G, \qquad x\longmapsto gx</span> induces an isomorphism <span class="tex">dL_g:T_eG\longrightarrow T_gG.</span> Thus <span class="tex">dL_g(v_1),\ldots,dL_g(v_n)</span> gives a basis of <span class="tex">T_gG</span>.</p>
+<p>Define a global volume form <span class="tex">\omega</span> by requiring <span class="tex">\omega_g \bigl( dL_g(v_1),\ldots,dL_g(v_n) \bigr) =1.</span> This is a nowhere-vanishing global <span class="tex">n</span>-form, hence determines an orientation of <span class="tex">G</span>.</p>
+</div></details>
+<div class="statement cor" id="result-6-4"><div class="label"><a href="#result-6-4">Corollary 6.4</a></div>
+<p><span class="tex">\BBR\BBP^3\cong \rmSO(3)</span> is orientable.</p>
+</div>
+</section>
+    </article>
+    <div class="sequence"><a href="decompositions.html" rel="next"><small>Next</small>Decompositions of algebraic groups</a></div>
+    <footer><a href="#overview">Back to top</a><a href="../../index.html#teaching/honor-algebra-i-2026">All tutorials</a></footer>
+  </main>
+</div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>

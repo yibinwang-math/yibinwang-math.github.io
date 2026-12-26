@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Alternative Final · Version B · Fall 2022 · Honor Algebra I · Peking University · Unofficial exam solutions.">
+<meta name="referrer" content="no-referrer">
+<title>Alternative Final · Version B · Fall 2022 · Honor Algebra I · Peking University</title>
+<link rel="icon" href="../../../assets/logo.svg">
+<link rel="stylesheet" href="../../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../categorical-local-langlands/note.css?v=toc-1">
+<link rel="stylesheet" href="../../../section-art.css">
+<link rel="stylesheet" href="../tutorial.css">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('math:theme')||'light'} catch{}</script>
+<script defer src="../../../vendor/katex/katex.min.js"></script>
+<script defer src="../macros.js"></script>
+<script defer src="../../categorical-local-langlands/note.js?v=answers-1"></script>
+<link rel="stylesheet" href="../homework.css">
+<script defer src="../homework.js"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="toolbar">
+  <div class="frame">
+    <a class="back" href="../../../index.html#teaching/honor-algebra-i-2026"><svg class="icon book" width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tutorials</a>
+    <span class="subject">Honor Algebra I · Peking University</span>
+    <button type="button" id="contents-toggle" aria-controls="rail" aria-expanded="false"><svg class="icon list" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>Contents</button>
+    <div class="tools">
+      <button id="search" title="Find in this note (⌘/Ctrl + K)" aria-label="Search this note"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg></button>
+      <button id="print" title="Print" aria-label="Print"><svg class="icon print" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></button>
+      <button id="theme" title="Toggle color theme" aria-label="Dark mode"><svg class="icon moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.1A9 9 0 0 1 10 3.1a9 9 0 1 0 10.8 11Z"/></svg><svg class="icon sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="frame spread">
+  <aside id="rail">
+    <h2><button type="button" id="rail-toggle" aria-controls="chapter-list" aria-expanded="true" aria-label="Collapse table of contents" title="Collapse table of contents">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path class="chevron" d="m16.5 9-3 3 3 3"/></svg>
+      <span>Contents</span>
+    </button></h2>
+    <nav id="chapter-list" aria-label="Table of contents"><a class="toc-root" href="#overview">Overview</a>
+<details name="chapters"><summary><span>1</span>True or false</summary><div class="branch">
+<a class="section-start" href="#s-1">Section 1</a>
+<a href="#q-B.1.1"><span>1</span> One-dimensional representations</a>
+<a href="#q-B.1.2"><span>2</span> Equality at one point</a>
+<a href="#q-B.1.3"><span>3</span> Central elements</a>
+<a href="#q-B.1.4"><span>4</span> Products of domains</a>
+<a href="#q-B.1.5"><span>5</span> Sums of prime ideals</a>
+<a href="#q-B.1.6"><span>6</span> Simple extensions</a>
+<a href="#q-B.1.7"><span>7</span> Splitting fields</a>
+<a href="#q-B.1.8"><span>8</span> Quadratic extensions</a>
+<a href="#q-B.1.9"><span>9</span> Degree prime to the characteristic</a>
+<a href="#q-B.1.10"><span>10</span> Separability in a tower</a>
+</div></details>
+<details name="chapters"><summary><span>2</span>Problems</summary><div class="branch">
+<a class="section-start" href="#s-2">Section 2</a>
+<a href="#q-B.2.1"><span>I</span> Embedding in an alternating group</a>
+<a href="#q-B.2.2"><span>II</span> The splitting field of a sextic</a>
+<a href="#q-B.2.3"><span>III</span> Irreducibility after a field extension</a>
+<a href="#q-B.2.4"><span>IV</span> Counting Sylow subgroups containing a given subgroup</a>
+<a href="#q-B.2.5"><span>V</span> Eisenstein integers</a>
+<a href="#q-B.2.6"><span>VI</span> Subgroups of a finitely generated abelian group</a>
+<a href="#q-B.2.7"><span>VII</span> A quintic with symmetric Galois group</a>
+<a href="#q-B.2.8"><span>VIII</span> A least intermediate field</a>
+</div></details></nav></aside><main id="overview" tabindex="-1"><article>
+<header class="opening">
+<span class="kicker">Honor Algebra I · Peking University · Fall 2022</span>
+<h1>Alternative Final · Version B</h1>
+<p class="credit">Unofficial solutions to the Fall 2022 paper from the Peking University course archive.</p>
+<div class="reading-links"><a href="solutions.pdf" target="_blank" rel="noopener noreferrer">Solutions (PDF)</a><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf" target="_blank" rel="noopener noreferrer">Problem sheet (PDF)</a><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/2022fall.htm" target="_blank" rel="noopener noreferrer">Course archive</a></div>
+<div class="answer-controls"><span>18 problems</span><button type="button" id="toggle-answers" hidden>Expand all solutions</button></div>
+</header>
+<details class="proof key"><summary>True or false · Answer key</summary><div><p>F F T F F T F F T T</p></div></details>
+<section class="chapter hw-group" id="s-1"><h2><a href="#s-1"><span class="number">1</span> True or false</a></h2>
+<div class="exercise">
+<h3 id="q-B.1.1"><a href="#q-B.1.1"><span class="number">1</span> One-dimensional representations</a></h3>
+<p>Every complex character of degree one of a finite simple group is trivial.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Take <span class="tex">G=C_2=\langle s\rangle</span>. The map <span class="tex">s\mapsto-1</span> gives a nontrivial one-dimensional representation.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.1.2"><a href="#q-B.1.2"><span class="number">2</span> Equality at one point</a></h3>
+<p>For a group action, <span class="tex">g_1x=g_2x</span> at one point implies <span class="tex">g_1=g_2</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Let <span class="tex">C_2</span> act on a singleton <span class="tex">\{x\}</span>. Then <span class="tex">1x=sx=x</span> for the nonidentity element <span class="tex">s</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.1.3"><a href="#q-B.1.3"><span class="number">3</span> Central elements</a></h3>
+<p>In a finite-dimensional irreducible complex representation of a finite group, each central element acts by a scalar.</p><div class="annotation"><strong>Note on the problem sheet</strong><p>The English statement assumes irreducibility. The Chinese statement omits it.</p></div>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>For <span class="tex">z\in Z(G)</span> we have</p><div class="display"><span class="tex">\rho(z)\rho(g)=\rho(g)\rho(z)\qquad(g\in G).</span></div><p>By Schur&#x27;s lemma, <span class="tex">\rho(z)=\lambda I</span>. Without irreducibility the assertion is false. For example, on <span class="tex">C_2=\langle s\rangle</span> take</p><div class="display"><span class="tex">\rho(s)=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}.</span></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.1.4"><a href="#q-B.1.4"><span class="number">4</span> Products of domains</a></h3>
+<p>The product of two integral domains is a domain.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Both factors below are nonzero, but</p><div class="display"><span class="tex">(1,0)(0,1)=(0,0).</span></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.1.5"><a href="#q-B.1.5"><span class="number">5</span> Sums of prime ideals</a></h3>
+<p>In a commutative ring, the sum of two prime ideals is prime.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>In <span class="tex">\mathbb Z</span> both <span class="tex">(2)</span> and <span class="tex">(3)</span> are prime, whereas <span class="tex">(2)+(3)=\mathbb Z</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.1.6"><a href="#q-B.1.6"><span class="number">6</span> Simple extensions</a></h3>
+<p>Every finite extension of a characteristic-zero field is simple.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>The extension is separable in characteristic zero. Apply the primitive element theorem.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.1.7"><a href="#q-B.1.7"><span class="number">7</span> Splitting fields</a></h3>
+<p>Distinct monic irreducibles of equal degree over <span class="tex">F</span> have nonisomorphic splitting fields.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Over <span class="tex">\mathbb Q</span> take <span class="tex">X^2-2</span> and <span class="tex">X^2-8</span>. Both are irreducible, and</p><div class="display"><span class="tex">\mathbb Q(\sqrt8)=\mathbb Q(\sqrt2).</span></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.1.8"><a href="#q-B.1.8"><span class="number">8</span> Quadratic extensions</a></h3>
+<p>Every extension of degree two is Galois.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>False.</strong></p><p>Let <span class="tex">F=\mathbb F_2(t)</span> and <span class="tex">E=F(\sqrt t)</span>. The polynomial <span class="tex">X^2-t</span> is irreducible by Eisenstein at <span class="tex">t</span>, but</p><div class="display"><span class="tex">X^2-t=(X-\sqrt t)^2\quad\text{in }E[X].</span></div><p>Thus <span class="tex">[E:F]=2</span> and <span class="tex">E/F</span> is inseparable.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=1" target="_blank" rel="noopener noreferrer">PDF p. 1</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.1.9"><a href="#q-B.1.9"><span class="number">9</span> Degree prime to the characteristic</a></h3>
+<p>An irreducible <span class="tex">f\in F[X]</span> of degree prime to <span class="tex">p=\operatorname{char}F&gt;0</span> is separable.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>If <span class="tex">f=a_nX^n+\cdots</span>, then <span class="tex">na_n\ne0</span>. Hence <span class="tex">f'\ne0</span>. Since <span class="tex">\deg f'&lt;\deg f</span> and <span class="tex">f</span> is irreducible, <span class="tex">\gcd(f,f')=1</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.1.10"><a href="#q-B.1.10"><span class="number">10</span> Separability in a tower</a></h3>
+<p>Let <span class="tex">K/E/F</span> be a finite tower with <span class="tex">E/F</span> separable. If <span class="tex">x\in K</span> is separable over <span class="tex">E</span>, it is separable over <span class="tex">F</span>.</p>
+<details class="proof"><summary>Solution</summary><div><p><strong>True.</strong></p><p>Both <span class="tex">E(x)/E</span> and <span class="tex">E/F</span> are separable. By transitivity <span class="tex">E(x)/F</span> is separable, so <span class="tex">x</span> is separable over <span class="tex">F</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+</section>
+<section class="chapter hw-group" id="s-2"><h2><a href="#s-2"><span class="number">2</span> Problems</a></h2>
+<div class="exercise">
+<h3 id="q-B.2.1"><a href="#q-B.2.1"><span class="number">I</span> Embedding in an alternating group</a></h3>
+<p>Embed an arbitrary finite group <span class="tex">G</span> into some <span class="tex">A_n</span>. (10 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>Let <span class="tex">m=|G|</span>. By Cayley&#x27;s theorem <span class="tex">G\hookrightarrow S_m</span>. Put <span class="tex">\tau=(m+1\;\;m+2)</span>. Define</p><div class="display"><span class="tex">S_m\longrightarrow A_{m+2},\qquad \sigma\longmapsto\sigma\tau^{(1-\operatorname{sgn}\sigma)/2}.</span></div><p>The image is even. Since <span class="tex">\tau</span> commutes with <span class="tex">S_m</span> and <span class="tex">\tau^2=1</span>, this is a homomorphism. Restriction to the first <span class="tex">m</span> letters recovers <span class="tex">\sigma</span>, so the map is injective.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.2.2"><a href="#q-B.2.2"><span class="number">II</span> The splitting field of a sextic</a></h3>
+<p>Compute the Galois group of <span class="tex">X^6+3</span> over <span class="tex">\mathbb Q</span>. (15 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>Choose a root <span class="tex">\alpha</span>. The polynomial is Eisenstein at <span class="tex">3</span>. Since <span class="tex">\alpha^3=\sqrt{-3}</span> for a choice of square root,</p><div class="display"><span class="tex">\zeta=\frac{1+\alpha^3}{2},\qquad \zeta^2-\zeta+1=0.</span></div><p>Thus <span class="tex">\zeta</span> is a primitive sixth root of unity. All six roots <span class="tex">\zeta^i\alpha</span> lie in <span class="tex">K=\mathbb Q(\alpha)</span>, so <span class="tex">K</span> is the splitting field and <span class="tex">[K:\mathbb Q]=6</span>.</p><p>Take <span class="tex">r,s\in\operatorname{Gal}(K/\mathbb Q)</span> given by</p><div class="display"><span class="tex">r(\alpha)=\zeta^2\alpha,\qquad s(\alpha)=-\alpha.</span></div><p>Then <span class="tex">r(\zeta)=\zeta</span> and <span class="tex">s(\zeta)=\zeta^{-1}</span> by the formula for <span class="tex">\zeta</span>. Hence</p><div class="display"><span class="tex">|r|=3,\qquad |s|=2,\qquad srs^{-1}(\alpha)=\zeta^{-2}\alpha=r^{-1}(\alpha).</span></div><p>It follows that <span class="tex">\operatorname{Gal}(K/\mathbb Q)=\langle r,s\rangle\simeq S_3</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.2.3"><a href="#q-B.2.3"><span class="number">III</span> Irreducibility after a field extension</a></h3>
+<p>Let <span class="tex">f\in K[X]</span> be irreducible of degree <span class="tex">n</span>, and let <span class="tex">[L:K]=m</span> with <span class="tex">\gcd(m,n)=1</span>. Prove irreducibility over <span class="tex">L</span>. (10 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>Let <span class="tex">\alpha</span> be a root and put <span class="tex">d=[L(\alpha):L]</span>. By the tower law,</p><div class="display"><span class="tex">md=[L(\alpha):K]=[L(\alpha):K(\alpha)]\,n.</span></div><p>Since <span class="tex">(m,n)=1</span>, we have <span class="tex">n\mid d</span>. But <span class="tex">d\le\deg f=n</span>, so <span class="tex">d=n</span>. Thus <span class="tex">f</span> is irreducible over <span class="tex">L</span>.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.2.4"><a href="#q-B.2.4"><span class="number">IV</span> Counting Sylow subgroups containing a given subgroup</a></h3>
+<p>For a finite group <span class="tex">G</span> and a <span class="tex">p</span>-subgroup <span class="tex">H</span>, let <span class="tex">f(H)</span> count the Sylow <span class="tex">p</span>-subgroups containing <span class="tex">H</span>. Prove <span class="tex">f(H)\equiv1\pmod p</span>. (15 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>Let <span class="tex">H</span> act by conjugation on <span class="tex">X=\operatorname{Syl}_p(G)</span>. For <span class="tex">P\in X</span>,</p><div class="display"><span class="tex">P\in X^H\quad\Longleftrightarrow\quad H\le N_G(P)\quad\Longleftrightarrow\quad H\le P.</span></div><p>Indeed, if <span class="tex">H</span> normalizes <span class="tex">P</span>, then <span class="tex">HP</span> is a <span class="tex">p</span>-subgroup containing <span class="tex">P</span>, so <span class="tex">HP=P</span>. Every nontrivial orbit has size divisible by <span class="tex">p</span>. Hence</p><div class="display"><span class="tex">f(H)=|X^H|\equiv|X|\equiv1\pmod p</span></div><p>by Sylow&#x27;s theorem.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.2.5"><a href="#q-B.2.5"><span class="number">V</span> Eisenstein integers</a></h3>
+<p>Let <span class="tex">\omega=e^{2\pi i/3}</span> and <span class="tex">R=\mathbb Z[\omega]</span>. (15 points)</p>
+<p class="prompt" id="q-B.2.5-1"><a class="part-num" href="#q-B.2.5-1">(1)</a> Show that <span class="tex">N(z)=z\bar z</span> makes <span class="tex">R</span> Euclidean.</p><details class="proof"><summary>Solution (1)</summary><div><p>We have <span class="tex">N(a+b\omega)=a^2-ab+b^2</span>. For <span class="tex">z,w\in R</span>, <span class="tex">w\ne0</span>, write <span class="tex">z/w=x+y\omega</span> with <span class="tex">x,y\in\mathbb R</span>. Choose integers <span class="tex">a,b</span> such that</p><div class="display"><span class="tex">|u|=|x-a|\le\tfrac12,\qquad |v|=|y-b|\le\tfrac12,</span></div><p>where <span class="tex">u=x-a</span>, <span class="tex">v=y-b</span>. Put <span class="tex">q=a+b\omega</span> and <span class="tex">r=z-qw</span>. Then</p><div class="display"><span class="tex">N(r)=N(w)(u^2-uv+v^2)\le\tfrac34N(w)&lt;N(w).</span></div></div></details>
+<p class="prompt" id="q-B.2.5-2"><a class="part-num" href="#q-B.2.5-2">(2)</a> Show that the norm of a prime <span class="tex">\pi</span> is a rational prime or its square.</p><details class="proof"><summary>Solution (2)</summary><div><p>Since <span class="tex">\pi\mid\pi\bar\pi=N(\pi)</span>, some rational prime <span class="tex">p</span> dividing <span class="tex">N(\pi)</span> satisfies <span class="tex">\pi\mid p</span> in <span class="tex">R</span>. Hence</p><div class="display"><span class="tex">1&lt;N(\pi),\qquad N(\pi)\mid N(p)=p^2.</span></div><p>Thus <span class="tex">N(\pi)=p</span> or <span class="tex">p^2</span>.</p></div></details>
+<p class="prompt" id="q-B.2.5-3"><a class="part-num" href="#q-B.2.5-3">(3)</a> For a prime <span class="tex">p\equiv1\pmod3</span> prove <span class="tex">p=a^2+ab+b^2</span> for some integers <span class="tex">a,b</span>.</p><details class="proof"><summary>Solution (3)</summary><div><p>Choose <span class="tex">t\in\mathbb F_p^\times</span> of order <span class="tex">3</span>. Then</p><div class="display"><span class="tex">R/(p)\simeq\mathbb F_p[X]/((X-t)(X-t^2))\simeq\mathbb F_p\times\mathbb F_p.</span></div><p>Thus <span class="tex">p</span> is not prime in the PID <span class="tex">R</span>. Write <span class="tex">p=\alpha\beta</span> with both factors nonunits. Since <span class="tex">N(\alpha)N(\beta)=p^2</span>, both norms are <span class="tex">p</span>. Write <span class="tex">\alpha=a-b\omega</span>. Then</p><div class="display"><span class="tex">p=N(a-b\omega)=a^2+ab+b^2.</span></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=2" target="_blank" rel="noopener noreferrer">PDF p. 2</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.2.6"><a href="#q-B.2.6"><span class="number">VI</span> Subgroups of a finitely generated abelian group</a></h3>
+<p>Suppose <span class="tex">G</span> is abelian and generated by at most <span class="tex">n</span> elements. Show each <span class="tex">H\le G</span> has at most <span class="tex">n</span> generators. (15 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>Choose a surjection <span class="tex">\pi:\mathbb Z^n\to G</span>. Since <span class="tex">\mathbb Z</span> is a PID, the submodule <span class="tex">\pi^{-1}(H)</span> is free of rank <span class="tex">r\le n</span>. If <span class="tex">e_1,\ldots,e_r</span> is a basis, then</p><div class="display"><span class="tex">H=\pi(\pi^{-1}(H))=\langle\pi(e_1),\ldots,\pi(e_r)\rangle.</span></div></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.2.7"><a href="#q-B.2.7"><span class="number">VII</span> A quintic with symmetric Galois group</a></h3>
+<p>Let <span class="tex">K</span> be the splitting field of an irreducible quintic <span class="tex">f\in\mathbb Q[X]</span> with roots <span class="tex">\alpha_1,\ldots,\alpha_5</span>. (10 points)</p>
+<p class="prompt" id="q-B.2.7-1"><a class="part-num" href="#q-B.2.7-1">(1)</a> If <span class="tex">\mathbb Q(\alpha_1,\alpha_2,\alpha_3)\ne K</span>, prove <span class="tex">\operatorname{Gal}(K/\mathbb Q)\simeq S_5</span>.</p><details class="proof"><summary>Solution (1)</summary><div><p>Put <span class="tex">G=\operatorname{Gal}(K/\mathbb Q)\le S_5</span>. A nonidentity automorphism fixing the first three roots must interchange the remaining two. Hence <span class="tex">G</span> contains a transposition. Also <span class="tex">5\mid |G|</span> by transitivity, so <span class="tex">G</span> contains a <span class="tex">5</span>-cycle.</p><p>Label the roots by <span class="tex">\mathbb Z/5</span> so the cycle acts by <span class="tex">i\mapsto i+1</span>. Conjugating the transposition by its powers gives</p><div class="display"><span class="tex">(i,\ i+d)\in G\qquad(i\in\mathbb Z/5)</span></div><p>for some <span class="tex">d\ne0</span>. These include the adjacent transpositions in the order <span class="tex">0,d,2d,3d,4d</span>. Hence <span class="tex">G=S_5</span>.</p></div></details>
+<p class="prompt" id="q-B.2.7-2"><a class="part-num" href="#q-B.2.7-2">(2)</a> Exhibit such a quintic with exactly three real roots.</p><details class="proof"><summary>Solution (2)</summary><div><p>Take <span class="tex">f(X)=X^5-4X+2</span>, Eisenstein at <span class="tex">2</span>. We have</p><div class="display"><span class="tex">f(-2)=-22,\quad f(-1)=5,\quad f(0)=2,\quad f(1)=-1,\quad f(2)=26.</span></div><p>There is a root in each of <span class="tex">(-2,-1),(0,1),(1,2)</span>. Since <span class="tex">f'(X)=5X^4-4</span> has only two real zeros, Rolle&#x27;s theorem gives at most three real roots. Label them <span class="tex">\alpha_1,\alpha_2,\alpha_3</span>. Then</p><div class="display"><span class="tex">\mathbb Q(\alpha_1,\alpha_2,\alpha_3)\subseteq\mathbb R,\qquad K\not\subseteq\mathbb R.</span></div><p>Apply (1).</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+<div class="exercise">
+<h3 id="q-B.2.8"><a href="#q-B.2.8"><span class="number">VIII</span> A least intermediate field</a></h3>
+<p>Suppose <span class="tex">K/F</span> is finite Galois. An intermediate field <span class="tex">E\ne F</span> lies in every intermediate field other than <span class="tex">F</span>. Show <span class="tex">\operatorname{Gal}(K/F)</span> is cyclic of prime-power order. (10 points)</p>
+<details class="proof"><summary>Solution</summary><div><p>Put <span class="tex">G=\operatorname{Gal}(K/F)</span> and <span class="tex">H=\operatorname{Gal}(K/E)</span>. By Galois correspondence,</p><div class="display"><span class="tex">H\subsetneq G,\qquad J\subsetneq G\ \Longrightarrow\ K^J\supseteq E\ \Longrightarrow\ J\le H.</span></div><p>Take <span class="tex">g\in G\setminus H</span>. Then <span class="tex">\langle g\rangle</span> cannot be proper, so <span class="tex">G=\langle g\rangle</span>.</p><p>If distinct primes <span class="tex">p,q</span> divide <span class="tex">|G|</span>, then <span class="tex">\langle g^p\rangle</span> and <span class="tex">\langle g^q\rangle</span> are both proper. Hence</p><div class="display"><span class="tex">G=\langle g^{\gcd(p,q)}\rangle=\langle g^p,g^q\rangle\le H,</span></div><p>a contradiction. Therefore <span class="tex">|G|</span> is a power of one prime.</p></div></details>
+<div class="sheet-ref"><a href="https://faculty.bicmr.pku.edu.cn/~lxiao/2022fall/Final-exam-alternative.pdf#page=3" target="_blank" rel="noopener noreferrer">PDF p. 3</a></div></div>
+
+</section></article><div class="sequence"><a href="../../../index.html#teaching/honor-algebra-i-2026/exams">Both exams</a><a href="../practice-final-2021/index.html">Practice Final →</a></div><footer><a href="#overview">Back to top</a><a href="../../../index.html#teaching/honor-algebra-i-2026">Course page</a></footer></main></div>
+<dialog id="find" aria-label="Search this note">
+  <div class="query"><svg class="icon search" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.2 5.2"/></svg><input type="search" id="query" autocomplete="off" placeholder="Search this note" aria-label="Search this note"><button aria-label="Close search" id="close-search"><svg class="icon close" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>
